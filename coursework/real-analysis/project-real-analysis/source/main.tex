@@ -1,0 +1,172 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{mathrsfs}
+
+\title{Metric Spaces}
+\author{Brian Martínez}
+
+\begin{document}
+
+\maketitle
+\section*{Understanding Metric Spaces: History, Definitions, and Key Theorems} 
+Outline 
+\\
+\\
+Introduction 
+\\
+\\
+Historical Background of Metric Spaces 
+\\
+\\
+Biography of René Maurice Fréchet 
+\\
+\\
+Biography of Felix Hausdorff 
+\\
+\\
+Introduction to Metric Spaces 
+\\
+\\
+Definition of a Metric Space 
+\\
+\\
+Examples of Metric Spaces 
+\\
+\\
+Definition and Examples of Bounded Metric Spaces 
+\\
+\\
+Continuity in Metric Spaces 
+\\
+\\
+Definition of Continuity 
+\\
+\\
+Equivalent Definitions (e.g., using ε-δ, open sets, etc.) 
+\\
+\\
+Complete Metric Spaces 
+\\
+\\
+Definition of Completeness 
+\\
+\\
+Examples: Complete and Incomplete Metric Spaces 
+\\
+\\
+Key Theorems and Proofs 
+\\
+\\
+Theorem 1: A closed subset of a complete metric space is complete 
+\\
+\\
+Theorem 2: Every compact metric space is complete and totally bounded 
+\\
+\\
+Conclusion 
+\\
+\\
+References 
+
+\newpage
+Introduction 
+\\
+\\
+%Geometria es una palabra que proviene del griego y una parte de esta palabra: -metria, hace alusion a medir. En Egipto, en los primeros tiempos de la geometria, uno de los problemas geometricos fue la medicion de terrenos de labor que se inundaban en las crecidas del Nilo. En la geometria actual medir sigue siendo uno de los puntos y objetivos centrales y el espacio metrico es la estructura que se usa en matematicas para medir. Además, de en Geometria los espacios métricos aparecen en muchos campos de las matemáticas. 
+The word "geometry" comes from the Greek, with the suffix "-metry" referring to the concept of measurement. In ancient Egypt, geometry was primarily used to solve practical problems, such as measuring agricultural land that was flooded by the Nile. Since then, measurement has remained a central focus in various branches of mathematics.
+\\
+\\
+In modern mathematics, however, the concept of "measuring" has evolved into more abstract structures, such as metric spaces. A metric space consists of a set and a distance function (called a metric), which formalizes the idea of measuring distance and closeness between points. Measuring in this context goes beyond the length of a segment to include more general notions of proximity between elements in a set.
+\\
+\\
+Metric spaces have become fundamental in many areas of mathematics. They appear in fields like functional analysis, topology, graph theory, and differential geometry. The metric allows us to define important concepts such as convergence, continuity, and compactness, which are crucial in solving mathematical problems across different domains.
+\\
+\\
+For example, metric spaces are used to study the convergence of sequences of functions in analysis and to formalize ideas of neighborhoods and proximity in topology. In areas like computer science and network theory, the metric plays a key role in optimizing algorithms and studying connectivity in graphs.
+\\
+\\
+Thus, the concept of measuring has transcended its geometric origins to become a central tool in understanding abstract mathematical structures and in the development of complex theories across various scientific fields.
+ 
+\newpage
+\section*{Historical Background of Metric Spaces}
+Biography of René Maurice Fréchet
+\\
+\\
+René Maurice Fréchet (1878–1973) was a French mathematician best known for his foundational contributions to topology and functional analysis. He is particularly recognized for developing the concept of a Fréchet space, which generalizes the notion of a metric space and plays a central role in functional analysis. Fréchet's work laid important groundwork for the study of infinite-dimensional spaces, and his ideas continue to influence modern mathematics. Throughout his career, Fréchet made significant contributions to various areas, including set theory and the theory of vector spaces, establishing himself as a pivotal figure in 20th-century mathematics.
+
+\newpage
+Biography of Felix Hausdorff 
+\\
+\\
+Felix Hausdorff (1868–1942) was a German mathematician known for his pioneering work in set theory, topology, and functional analysis. Hausdorff made significant contributions to the understanding of the structure of topological spaces, most notably through the development of Hausdorff spaces, which are fundamental in modern topology. His work on measure theory and topological groups also had a lasting impact on the field. Hausdorff's research extended into the study of real functions, and he introduced the concept of Hausdorff dimension, a key concept in fractal geometry. Despite facing personal and professional hardships, including the rise of the Nazi regime, Hausdorff's work continues to influence various branches of mathematics today. He tragically died in 1942, taking his own life during World War II.
+
+\newpage
+\section*{Introduction to metric spaces}
+\textbf{Definition 1:} Let $M$ be a nonempty set. A function.
+\[\varsigma : M \times M \to \mathbb{R}\]
+This function is called metric or distance over $M$ if satisfies the follow three conditions for \(x, y, z \in M\).
+\\
+\\
+1. \(\varsigma(x, y) > 0 \text{ if } x \not= y, \text{ and } \varsigma(x, x) = 0\);
+\\
+\\
+2. \(\varsigma(x, y) = \varsigma(y, x)\), \textbf{(Synnetry)};
+\\
+\\
+3. \(\varsigma(x, y) \leq \varsigma(x, z) + \varsigma(z, y)\), \textbf{(Triangle inequality)};
+
+\subsection*{Example}
+Here is an example over $\mathbb{R}^2$. It could be called the \textbf{rectangular metric}
+\[
+d_R(x, y) = |x_1 - y_1| + |x_2 - y_2|.
+\]
+%\textbf{Theorem} Si \((M, \varsigma)\) es un espacio metrico
+
+\newpage
+\section*{Definition and Examples of Bounded Metric Spaces}
+A metric space \( (X, d) \) is called bounded if there exists some real number \( M \) such that for all \( x, y \in X \), the distance \( d(x, y) \leq M \). An example of a bounded metric space is \( \mathbb{R}^n \) with the Euclidean metric, where the distance between any two points is always finite.
+
+\section*{Continuity in Metric Spaces}
+In the context of metric spaces, continuity refers to how the function behaves with respect to the distances between points. A function \( f: (X, d_X) \to (Y, d_Y) \) between two metric spaces is continuous if for every \( \epsilon > 0 \), there exists a \( \delta > 0 \) such that for all \( x_1, x_2 \in X \), if \( d_X(x_1, x_2) < \delta \), then \( d_Y(f(x_1), f(x_2)) < \epsilon \).
+
+\subsection*{Definition of Continuity}
+A function \( f \) is continuous at a point \( x_0 \in X \) if for every \( \epsilon > 0 \), there exists a \( \delta > 0 \) such that whenever \( d_X(x, x_0) < \delta \), we have \( d_Y(f(x), f(x_0)) < \epsilon \).
+
+\subsection*{Equivalent Definitions}
+Continuity in metric spaces can also be defined in terms of open sets. A function \( f \) is continuous if for every open set \( U \subseteq Y \), the preimage \( f^{-1}(U) \) is open in \( X \). Another equivalent definition involves sequences: \( f \) is continuous if for every sequence \( \{x_n\} \) in \( X \) that converges to \( x_0 \), the sequence \( \{f(x_n)\} \) converges to \( f(x_0) \).
+
+\newpage
+\section*{Complete Metric Spaces}
+A metric space is said to be complete if every Cauchy sequence in the space converges to a point within the space.
+
+\subsection*{Definition of Completeness}
+A metric space \( (X, d) \) is complete if every Cauchy sequence \( \{x_n\} \) in \( X \) converges to a point \( x \in X \), i.e., \( \lim_{n \to \infty} x_n = x \).
+
+\subsection*{Examples: Complete and Incomplete Metric Spaces}
+- \( \mathbb{R} \) with the usual Euclidean metric is a complete metric space.
+- The space of rational numbers \( \mathbb{Q} \) with the Euclidean metric is incomplete because there exist Cauchy sequences that do not converge to a rational number.
+
+\newpage
+\section*{Key Theorems and Proofs}
+
+\subsection*{Theorem 1: A closed subset of a complete metric space is complete}
+\textbf{Proof:} Let \( (X, d) \) be a complete metric space, and let \( A \subseteq X \) be a closed subset. If \( \{a_n\} \) is a Cauchy sequence in \( A \), then since \( A \) is closed and \( \{a_n\} \) converges in \( X \), it must converge to a point in \( A \). Hence, \( A \) is complete.
+
+\subsection*{Theorem 2: Every compact metric space is complete and totally bounded}
+\textbf{Proof:} Let \( (X, d) \) be a compact metric space. By the Heine-Borel theorem, every sequence in \( X \) has a convergent subsequence, implying that \( X \) is complete. Additionally, since \( X \) is compact, it is totally bounded by definition.
+
+\newpage
+\section*{Conclusion}
+In summary, boundedness, continuity, and completeness are fundamental concepts in the study of metric spaces. The theorems discussed demonstrate key properties of complete and compact metric spaces, providing insights into their structure and behavior. Understanding these concepts is essential for further study in areas like functional analysis and topology.
+
+\newpage
+\section*{Reference}
+Buser, P., \& Costa Gonz\'alez, A. F. (2018). \textit{Geometr\'ia b\'asica}. Editorial Sanz y Torres.
+
+
+\end{document}

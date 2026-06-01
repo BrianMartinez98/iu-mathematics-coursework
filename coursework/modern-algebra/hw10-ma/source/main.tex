@@ -1,0 +1,322 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+\title{HW10 MA}
+\author{Brian Martínez}
+\date{March 2024}
+
+\begin{document}
+
+\maketitle
+
+\section*{Section 22}
+\subsection*{Problem 6}
+Compute the product in the given ring.
+\((-3, 5)(2, -4)\) in \(\mathbb{Z}_{4} \times \mathbb{Z}_{11}\).
+\subsection*{Sol:}
+First, we need to compute the product.
+\\
+\\
+\[(-3, 5)(2, -4) = (-6, -20)\]
+\\
+\\
+Now, we need to compute the modulus. On one hand \(-6 mod 4 = -2 mod 4 = 2\). On the other hand, \(-20 mod 11 = -9 mod 11 = 2\).
+\\
+\\
+Therefore, \((-3, 5)(2, -4) = (2, )\) in \(\mathbb{Z}_{4} \times \mathbb{Z}_{11}\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 11}
+\(R = \{a + b\sqrt{2}|a, b \in \mathbb{Z}\}\) with the usual addition and multiplication.
+\subsection*{Proof:}
+We have to prove all the properties.
+\\
+\\
+(1) Let \(a_1 + b_1\sqrt{2}\), \(a_2 + b_2\sqrt{2}\) and \(a_3 + b_3\sqrt{2} \in R\) then \((a_1 + b_1\sqrt{2}) + (a_2 + b_2\sqrt{2}) = (a_1 + a_2) + (b_1 + b_2)\sqrt{2} \in R\). Therefore, it is close under \(+\).
+\\
+\\
+(2) Let \(a_1 + b_1\sqrt{2}\), \(a_2 + b_2\sqrt{2}\) and \(a_3 + b_3\sqrt{2} \in R\).
+\\
+\\
+Then \[(a_1 + b_1\sqrt{2} + a_2 + b_2\sqrt{2}) + a_3 + b_3\sqrt{2} = (a_1 + a_2 + a_3) + (b_1 + b_2 + b_3)\sqrt{2}\]
+\[ = a_1 + b_1\sqrt{2} + (a_2 + b_2\sqrt{2} + a_3 + b_3\sqrt{2})\] therefore, it is associative.
+\\
+\\
+(3) Since \(0 = 0 + 0\sqrt{2}\), we have that \(0 \in R\).
+\\
+\\
+(4) if \(a + b\sqrt{2}\), then there are \(-a, -b \in \mathbb{Z}\) such that \(-a -b\sqrt{2} \in R\).
+\\
+\\
+(5) \((a_1 + b_1\sqrt{2}) + (a_2 + b_2\sqrt{2}) = (a_1 + a_2) + (b_1 + b_2)\sqrt{2} = (a_2 + a_1) + (b_2 + b_1)\sqrt{2} = (a_2 + b_2\sqrt{2}) + (a_1 + b_1\sqrt{2})\).
+\\
+\\
+Therefore, \(\langle R, + \rangle\) is abelian.
+\\
+\\
+(6) Let \(a_1 + b_1\sqrt{2}\) and \(a_2 + b_2\sqrt{2} \in R\) then \((a_1 + b_1\sqrt{2})(a_2 + b_2\sqrt{2}) = (a_1a_2 + 2b_1b_2) + (a_1b_2 + b_1a_2)\sqrt{2} \in R\). Therefore, it is close under multiplication.
+\\
+\\
+(7) Let \(a_1 + b_1\sqrt{2}\), \(a_2 + b_2\sqrt{2}\) and \(a_3 + b_3\sqrt{2} \in R\). 
+\\
+\\
+Then \(((a_1 + b_1\sqrt{2})(a_2 + b_2\sqrt{2}))a_3 + b_3\sqrt{2} =\)
+\\
+\\
+\(= a_3(a_1a_2 + sb_1b_2) + 2b_3(a_1b_2 + b_1a_2) + (b_3(a_1a_2 + 2b_1b_2) + a_3(a_1b_2 + b_1a_2))\sqrt{2}\)
+\\
+\\
+\(= (a_1a_2a_3 + sb_1b_2a_3 + 2a_1b_2b_3 + 2b_1a_2b_3) + (a_1a_2b_3 + 2b_1b_2b_3 + a_3a_1b_2 + a_3b_1a_2)\sqrt{2}\)
+\\
+\\
+and \((a_1 + b_1\sqrt{2})((a_2 + b_2\sqrt{2})a_3 + b_3\sqrt{2}) = (a_1 + b_1\sqrt{2})(a_2a_3 + 2b_2b_3 + (a_2b_3 + a_3b_2)\sqrt{2})\)
+\\
+\\
+\( = a_1(a_2a_3 + 2b_2b_3) + 2b_1(a_2b_3 + a_3b_2) + (a_1(a_2b_3 + a_3b_3) + b1(a_2a_3 + 2b_2b_3))\sqrt{2})\).
+\\
+\( = (a_1a_2a_3 + 2b_2b_3a_1 + 2b_1a_2b_3 + 2b_1a_3b_2) + (a_1a_2b_3 + a_1a_3b_3) + b1a_2a_3 + 2b_1b_2b_3))\sqrt{2})\).
+\\
+\\
+Therefore, \(R\) is associative.
+\\
+\\
+(8) Let \(a_1 + b_1\sqrt{2}\), \(a_2 + b_2\sqrt{2}\) and \(a_3 + b_3\sqrt{2} \in R\)
+\\
+\\
+\((a_1 + b_1\sqrt{2})(a_2 + b_2\sqrt{2} + a_3 + b_3\sqrt{2}) = (a_1 + b_1\sqrt{2})(a_2 + a_3 + b_2\sqrt{2} + b_3\sqrt{2}) =\)
+\\
+\\
+\(( + b_1\sqrt{2}) = a_1a_2 + a_1a_3 + a_1b_2\sqrt{2} + a_1b_3\sqrt{2} + b_1\sqrt{2}a_2 + b_1\sqrt{2}a_3 + 2b_1b_2 + 2b_1b_3\)
+\\
+\\
+That is the same as \((a_1 + b_1\sqrt{2})(a_2 + b_2\sqrt{2}) + (a_1 + b_1\sqrt{2})(a_3 + b_3\sqrt{2}) = a_1a_2 + a_1a_3 + a_1b_2\sqrt{2} + a_1b_3\sqrt{2} + b_1\sqrt{2}a_2 + b_1\sqrt{2}a_3 + 2b_1b_2 + 2b_1b_3\)
+\\
+\\
+Therefore, the distributive law holds.
+\\
+\\
+(9) Let \(a_1 + b_1\sqrt{2}\) and \(a_2 + b_2\sqrt{2} \in R\)
+\\
+\\
+\((a_1 + b_1\sqrt{2})(a_2 + b_2\sqrt{2}) = a_1a_2 + a_1b_2\sqrt{2} + b_1\sqrt{2}a_2 + 2b_1b_2 =\)
+\\
+\\
+\(a_1a_2 + a_1b_2\sqrt{2} + b_1\sqrt{2}a_2 + 2b_1b_2 = a_2a_1 + b_2\sqrt{2}a_1 + a_2b_1\sqrt{2} + 2b_2b_1 = (a_2 + b_2\sqrt{2})(a_1 + b_1\sqrt{2})\)
+\\
+\\
+Therefore, the commutative property holds.
+\\
+\\
+(10) Since \(a, b \in \mathbb{Z}\) we can take \(a = 1\) and \(b = 0\).
+\\
+\\
+Therefore, we have \(1 + 0\sqrt{2} = 1 \in R\).
+\\
+\\
+(11) Consider \(b = 0\), then we have \(a + 0\sqrt{2} = a \in R\), but \(a\) is an integer and there are not multiplicative inverse in the integers. Therefore, \(R\) cannot be a field.
+\\
+\\
+We conclude that \(R\) is a ring. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 12}
+\(R = \{a + b\sqrt{2}|a, b \in \mathbb{Q}\}\) with the usual addition and multiplication.
+\subsection*{Proof:}
+(1) Let \(a_1 + b_1\sqrt{2}\), \(a_2 + b_2\sqrt{2}\) and \(a_3 + b_3\sqrt{2} \in R\) then \((a_1 + b_1\sqrt{2}) + (a_2 + b_2\sqrt{2}) = (a_1 + a_2) + (b_1 + b_2)\sqrt{2} \in R\). Therefore, it is close under \(+\).
+\\
+\\
+(2) Let \(a_1 + b_1\sqrt{2}\), \(a_2 + b_2\sqrt{2}\) and \(a_3 + b_3\sqrt{2} \in R\).
+\\
+\\
+Then \[(a_1 + b_1\sqrt{2} + a_2 + b_2\sqrt{2}) + a_3 + b_3\sqrt{2} = (a_1 + a_2 + a_3) + (b_1 + b_2 + b_3)\sqrt{2}\]
+\[ = a_1 + b_1\sqrt{2} + (a_2 + b_2\sqrt{2} + a_3 + b_3\sqrt{2})\] therefore, it is associative.
+\\
+\\
+(3) Since \(0 = 0 + 0\sqrt{2}\), we have that \(0 \in R\).
+\\
+\\
+(4) if \(a + b\sqrt{2}\), then there are \(-a, -b \in \mathbb{Q}\) such that \(-a -b\sqrt{2} \in R\).
+\\
+\\
+(5) \((a_1 + b_1\sqrt{2}) + (a_2 + b_2\sqrt{2}) = (a_1 + a_2) + (b_1 + b_2)\sqrt{2} = (a_2 + a_1) + (b_2 + b_1)\sqrt{2} = (a_2 + b_2\sqrt{2}) + (a_1 + b_1\sqrt{2})\).
+\\
+\\
+Therefore, \(\langle R, + \rangle\) is abelian.
+\\
+\\
+(6) Let \(a_1 + b_1\sqrt{2}\) and \(a_2 + b_2\sqrt{2} \in R\) then \((a_1 + b_1\sqrt{2})(a_2 + b_2\sqrt{2}) = (a_1a_2 + 2b_1b_2) + (a_1b_2 + b_1a_2)\sqrt{2} \in R\). Therefore, it is close under multiplication.
+\\
+\\
+(7) Let \(a_1 + b_1\sqrt{2}\), \(a_2 + b_2\sqrt{2}\) and \(a_3 + b_3\sqrt{2} \in R\). 
+\\
+\\
+Then \(((a_1 + b_1\sqrt{2})(a_2 + b_2\sqrt{2}))a_3 + b_3\sqrt{2} =\)
+\\
+\\
+\(= a_3(a_1a_2 + sb_1b_2) + 2b_3(a_1b_2 + b_1a_2) + (b_3(a_1a_2 + 2b_1b_2) + a_3(a_1b_2 + b_1a_2))\sqrt{2}\)
+\\
+\\
+\(= (a_1a_2a_3 + sb_1b_2a_3 + 2a_1b_2b_3 + 2b_1a_2b_3) + (a_1a_2b_3 + 2b_1b_2b_3 + a_3a_1b_2 + a_3b_1a_2)\sqrt{2}\)
+\\
+\\
+and \((a_1 + b_1\sqrt{2})((a_2 + b_2\sqrt{2})a_3 + b_3\sqrt{2}) = (a_1 + b_1\sqrt{2})(a_2a_3 + 2b_2b_3 + (a_2b_3 + a_3b_2)\sqrt{2})\)
+\\
+\\
+\( = a_1(a_2a_3 + 2b_2b_3) + 2b_1(a_2b_3 + a_3b_2) + (a_1(a_2b_3 + a_3b_3) + b1(a_2a_3 + 2b_2b_3))\sqrt{2})\).
+\\
+\( = (a_1a_2a_3 + 2b_2b_3a_1 + 2b_1a_2b_3 + 2b_1a_3b_2) + (a_1a_2b_3 + a_1a_3b_3) + b1a_2a_3 + 2b_1b_2b_3))\sqrt{2})\).
+\\
+\\
+Therefore, \(R\) is associative.
+\\
+\\
+(8) Let \(a_1 + b_1\sqrt{2}\), \(a_2 + b_2\sqrt{2}\) and \(a_3 + b_3\sqrt{2} \in R\)
+\\
+\\
+\((a_1 + b_1\sqrt{2})(a_2 + b_2\sqrt{2} + a_3 + b_3\sqrt{2}) = (a_1 + b_1\sqrt{2})(a_2 + a_3 + b_2\sqrt{2} + b_3\sqrt{2}) =\)
+\\
+\\
+\(( + b_1\sqrt{2}) = a_1a_2 + a_1a_3 + a_1b_2\sqrt{2} + a_1b_3\sqrt{2} + b_1\sqrt{2}a_2 + b_1\sqrt{2}a_3 + 2b_1b_2 + 2b_1b_3\)
+\\
+\\
+That is the same as \((a_1 + b_1\sqrt{2})(a_2 + b_2\sqrt{2}) + (a_1 + b_1\sqrt{2})(a_3 + b_3\sqrt{2}) = a_1a_2 + a_1a_3 + a_1b_2\sqrt{2} + a_1b_3\sqrt{2} + b_1\sqrt{2}a_2 + b_1\sqrt{2}a_3 + 2b_1b_2 + 2b_1b_3\)
+\\
+\\
+Therefore, the distributive law holds.
+\\
+\\
+(9) Let \(a_1 + b_1\sqrt{2}\) and \(a_2 + b_2\sqrt{2} \in R\)
+\\
+\\
+\((a_1 + b_1\sqrt{2})(a_2 + b_2\sqrt{2}) = a_1a_2 + a_1b_2\sqrt{2} + b_1\sqrt{2}a_2 + 2b_1b_2 =\)
+\\
+\\
+\(a_1a_2 + a_1b_2\sqrt{2} + b_1\sqrt{2}a_2 + 2b_1b_2 = a_2a_1 + b_2\sqrt{2}a_1 + a_2b_1\sqrt{2} + 2b_2b_1 = (a_2 + b_2\sqrt{2})(a_1 + b_1\sqrt{2})\)
+\\
+\\
+Therefore, the commutative property holds.
+\\
+\\
+(10) Since \(a, b \in \mathbb{Z}\) we can take \(a = 1\) and \(b = 0\).
+\\
+\\
+Therefore, we have \(1 + 0\sqrt{2} = 1 \in R\).
+\\
+\\
+(11) Consider  \(0 \neq a + b\sqrt{2} \in R\).
+\\
+\\
+Then \((a + b\sqrt{2})^{-1} = \frac{1}{a + b\sqrt{2}} = \frac{a + b\sqrt{2}}{a^2 - 2b^2}\).
+\\
+\\
+Since \(a, b \in \mathbb{Q}\), it is clear that \(\frac{a + b\sqrt{2}}{a^2 - 2b^2} \in R\).
+\\
+\\
+Therefore, since it holds all the properties, \(R\) is a field. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 42}
+Show that the rings \(2\mathbb{Z}\) and \(3\mathbb{Z}\) are not isomorphic. Show that the fields \(\mathbb{R}\) and \(\mathbb{C}\) are not isomorphic.
+\subsection*{Proof:}
+\textbf{(I)} We are going to proceed by counterexample.
+\\
+\\
+Consider \(\phi 2\mathbb{Z} \rightarrow 3\mathbb{Z}\) Such that \(\phi(x) = \frac{3}{2}x\).
+\\
+\\
+Thus, \(\phi(2\times2) = \phi(4) = \frac{3}{2}2 = 3\)
+\\
+\\
+On the other hand, \(\phi(2)\phi(2) = \frac{3}{2}2 \times \frac{3}{2}2= 3 \times 3 = 9\).
+\\
+\\
+Therefore, the rings \(2\mathbb{Z}\) and \(3\mathbb{Z}\) are not isomorphic.
+\\
+\\
+\textbf{(II)} We are going to proceed by counterexample.
+\\
+\\
+Consider an isomorphism \(\phi : \mathbb{C} \rightarrow \mathbb{R}\).
+\\
+\\
+Then \(\phi(1) = 1\) and \(\phi(-1) = -1\).
+\\
+\\
+Suppose, whitout lost of generality, that \(\phi(i) = a\)
+\\
+\\
+On the other hand, \(\phi(i \times i) = \phi(-1) = -1 \neq a^2\)
+\\
+\\
+Therefore, the fields \(\mathbb{R}\) and \(\mathbb{C}\) are not isomorphic. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 46}
+An element \(a\) of a ring \(R\) is idempotent if \(a^2 = a\).
+    \\I. Show that the set of all idempotent elements of a commutative ring is closed under multiplication.
+    \\II. Find all idempotents in the ring \(\mathbb{Z}_6 \mathbb{Z}_{12}\).
+\subsection*{Proof:}
+\textbf{(I)} Consider \(a, b \in R\) both idempotents and \(R\) is a commutative ring,
+\\
+\\
+Then \((ab)^2 = (ab)(ab) = a(ab)b = a^2b^2 = ab\), if \(a^2 = a\) and \(b^2 = b\). \(blacksquare\)
+\\
+\\
+\textbf{(II)} First, we need the find the idempotents elements of each ring.
+\\
+\\
+For \(\mathbb{Z}_6\) we have \(\{0, 1, 3, 4\}\).
+\\
+\\
+On the other hand, for \(\mathbb{Z}_{12}\) we have \(\{0, 1, 4, 9\}\).
+\\
+\\
+Therefore, the indempotents elements of \(\mathbb{Z}_6 \mathbb{Z}_{12}\) are the combination of both,
+\\
+\\
+\[\{(0, 0), (0, 1), (0, 4), (0, 9), (1, 0), (1, 1), (1, 4), (1, 9), (3, 0), (3, 1), (3, 4), (3, 9), (4, 0), (4, 1), (4, 4), (4, 9)\}\] \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 57}
+A ring \(R\) is a boolean ring if \(a^2 = a\) for all \(a \in R\), so that every element is idempotent. Show that every Boolean ring is commutative.
+\subsection*{Proof:}
+We need to prove that \(ab = ba \forall a, b \in R\).
+\\
+\\
+Let \(a \in R\), then \(a^2 = a\) since \(R\) is idempotent.
+\\
+\\
+Now, consider \(a + a = (a + a)^2 \forall a \in R\).
+\\
+\\
+Hence, \[(a + a)^2 = (a + a)(a + a) = a + a\]
+
+\[a^2 + a^2 + a^2 + a^2 = a + a\]
+
+\[a + a + a + a = a + a\]
+
+\[a + a = 0\]
+
+\[a = -a\]
+
+On the other hand, \((a + b)^2 = a + b \forall a, b \in R\) and follows that \((a + b) \in R\).
+\\
+\\
+Therefore, \[(a + b)^2 = (a + b)(a + b) = a + b\]
+
+\[a^2 + ba + ab + b^2 = a + b\]
+
+\[a + ba + ab + b = a + b\]
+
+\[ba + ab = 0\]
+
+and since \(a = -a\) \[ba = -ab = (-a)b = ab\]
+
+Therefore, \(ba = ab\), and we have proved that a boolean ring is commutative.\(\blacksquare\)
+
+\end{document}

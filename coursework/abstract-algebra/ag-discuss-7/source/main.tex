@@ -1,0 +1,100 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+\title{HW5}
+\author{Brian Martínez}
+\date{Sep 2025}
+
+\begin{document}
+\begin{center}
+\textbf{Exercise: Robot Arm with Two Links as an Affine Variety}
+\end{center}
+
+I’m going to use the example on page 10 to show how exercise 1.2–13 should be done.
+
+Consider a robot arm in $\mathbb{R}^2$ consisting of two linked rods of lengths 2 and 1, respectively. The rod of length 2 is anchored at the origin, and the rod of length 1 is attached to the free end of the rod of length 2. The "hand" of the robot arm is at the end of the rod of length 1.
+
+a. Draw a picture of the robot arm.
+
+The first rod of length 2 is fixed at the origin $(0,0)$ and extends to a point $(x, y)$.
+The second rod of length 1 is attached to $(x, y)$ and extends to a point $(z, w)$, representing the hand.
+
+b. How many variables does it take to determine the "state" of the robot arm?
+
+The state of the robot arm is determined by the coordinates of the endpoints of each rod: $(x, y)$ for the first rod and $(z, w)$ for the second rod. Therefore, it takes \boxed{4} variables to determine the state of the robot arm.
+
+c. Give the equations for the variety of possible states.
+
+The possible states of the robot arm are constrained by the lengths of the rods. The equations for the variety of possible states are:
+\[
+x^2 + y^2 = 4, \\
+(z - x)^2 + (w - y)^2 = 1.
+\]
+This defines an affine variety in $\mathbb{R}^4$:
+\[
+\mathbf{V}(x^2 + y^2 - 4, (z - x)^2 + (w - y)^2 - 1).
+\]
+
+d. Using the intuitive notion of dimension, guess what the dimension of the variety of states should be.
+
+Each rod contributes one degree of freedom (rotation around its attachment point). Therefore, the dimension of the variety of states is \boxed{2}.
+
+\newpage
+We will study the division of \( f = x^2y + xy^2 + y \) by \( f_1 = xy - 1 \) and \( f_2 = y^2 - y \).
+\\
+\\
+a Compute using grlex order:
+\\
+\\
+\( r_1 = \) remainder of \( f \) on division by \( (f_1, f_2) \).
+\\
+\\
+\( r_2 = \) remainder of \( f \) on division by \( (f_2, f_1) \).
+\\
+\\
+Your results should be different. Where in the division algorithm did the difference occur?
+\section*{Solution}
+
+We want to find the remainder \( r_1 \) of \( f \) on division by \( f_1 \).
+
+\[
+q_1 = \frac{\text{leading term of } f}{\text{leading term of } f_1} = \frac{x^2y}{xy} = x
+\]
+
+Now, multiply \( q_1 \) by \( f_1 \) and subtract from \( f \) to find the remainder \( r_1 \):
+
+\[r_1 = f - q_1 \times f_1\]
+\[= (x^2y + xy^2 + y) - x \times (xy - 1)\]
+\[= xy^2 + x + y\]
+
+Since none of the terms in \( xy^2 + x + y \) are divisible by the leading term of \( f_1 \), the remainder is:
+
+\[
+r_1 = xy^2 + x + y
+\]
+Now, we want to find the remainder \( r_2 \) of \( f \) on division by \( f_2 \).
+
+\[
+q_1 = \frac{\text{leading term of } f}{\text{leading term of } f_2} = \frac{xy^2}{y^2} = x
+\]
+
+Now, multiply \( q_1 \) by \( f_2 \) and subtract from \( f \) to find the remainder \( r_2 \):
+
+
+\[r_2 = f - q_1 \times f_2\]
+\[= (x^2y + xy^2 + y) - x \times (y^2 - y)\]
+\[= x^2y + xy + y\]
+
+
+Since none of the terms in \( x^2y + xy + y \) are divisible by the leading term of \( f_2 \), the remainder is:
+
+\[
+r_2 = x^2y + xy + y
+\]
+
+\end{document}

@@ -1,0 +1,138 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{xcolor} % For colored backgrounds
+
+
+\title{HW2 Second Draft}
+\author{Brian Martínez}
+\date{Feb 2025}
+
+\begin{document}
+
+\maketitle
+
+\section{Section 3.4}
+\subsection*{Problem 3.4.3 (a)}
+Find the interior of
+\\
+\\
+\(S = \{\frac{1}{n}:n\in \mathbb{N}\}\)
+\subsection*{Sol:}
+Since the points in \( S \) are isolated and there are no accumulation points in the set, each point in \( S \) has a neighborhood that does not contain any other points of \( S \). 
+\\
+\\
+For example, consider any point \(\frac{1}{n} \in S\). There is a neighborhood around \(\frac{1}{n}\), like the open interval \((\frac{1}{n} - \epsilon, \frac{1}{n} + \epsilon)\) where \(\epsilon > 0\), that will not contain any other points of \(S\).
+\\
+\\
+As a result, there is no open set contained within \( S \). Therefore, the interior of \( S \) is empty, meaning \( \text{int}(S) = \emptyset \).
+
+\newpage
+\subsection*{Problem 3.4.3 (b)}
+Find the interior of
+\\
+\\
+\( S = [0, 3] \cup (3, 5) = \colorbox{yellow}{[0, 5)} \)
+\subsection*{Sol:}
+\colorbox{yellow}{
+\parbox{\dimexpr\linewidth-2\fboxsep}{
+In the set \(S = [0, 5)\), we consider the interior points.
+\\
+\\
+First, observe that \(0\) is a boundary point. This is because for every \(\varepsilon > 0\), the neighborhood \(N(0, \varepsilon)\) contains points that are not in \(S\). Since no neighborhood around \(0\) is fully contained in \(S\), \(0\) is not an interior point.
+\\
+\\
+Now, consider any \(x \in (0,5)\). For every such \(x\), we can find a small enough \(\varepsilon > 0\) such that \(N(x, \varepsilon) \subseteq S\). Since every point in \((0,5)\) has an open neighborhood contained in \( S \), all of these points are interior points.
+\\
+\\
+By definition of the interior, we conclude that:
+\[
+\text{Int}(S) = (0,5).
+\]
+}
+}
+
+\newpage
+\subsection*{Problem 3.4.4 (a)}
+Find the boundary of
+\\
+\\
+The set \(S = \{ \frac{1}{n} : n \in \mathbb{N}\}\) consists of isolated points that accumulate at \(0\).
+\subsection*{Sol:}
+Since \(S\) does not contain \(0\), but every neighborhood of \(0\) contains points from \(S\), \(0\) is part of the boundary.
+\\
+\\
+Every point in \(S\) is isolated, and there is no interior to \(S\) (no open neighborhoods contained in \(S\)).
+\\
+\\
+\colorbox{yellow}{
+\parbox{\dimexpr\linewidth-2\fboxsep}{Therefore, for any \(n \in \mathbb{N}\), we can find an enough small \(\varepsilon > 0\) such that \(N(1/n, \varepsilon)\) is not in \(S\). That means that every point in \(S\) is a boundary point of \(S\).
+\\
+\\
+Thus, the boundary of \(S\) is \(S\) itself
+
+\[
+\partial S = S
+\]
+}}
+
+\newpage
+\subsection*{Problem 3.4.4 (b)}
+Find the boundary of
+\\
+\\
+\(S = [0, 3]\cup(3, 5)\) \colorbox{yellow}{\(= [0, 5)\)}
+\subsection*{Sol:}
+\colorbox{yellow}{Since \(Int(S) = (0, 5)\)}
+\\
+\\
+\colorbox{yellow}{
+\parbox{\dimexpr\linewidth-2\fboxsep}{
+it is clear that for every \(x \in (0, 5)\), we have that \(0 < x < 5\). Thus, for an arbitrary small \(\varepsilon > 0\), \(N(x, \varepsilon) \subseteq S\) for every \(x \in (0, 5)\).
+\\
+\\
+On the other hand, for an arbitrary small \(\varepsilon > 0\), \(N(0, \varepsilon) \nsubseteq S\), because \(N(0, \varepsilon) \cap (\mathbb{R}\)\textbackslash
+\(S) \not= \emptyset\)
+\\
+\\
+Therefore, \(\partial S = \{0\}\).
+}}
+
+\newpage
+\subsection*{Problem 3.4.5 (b)}
+Classify each of the following sets as open, closed, neither, or both.
+\\
+\\
+\(\mathbb{N}\).
+\subsection*{Sol:}
+The set \(\mathbb{N} = \{1, 2, 3, 4, \dots\}\) is:
+\\
+\\
+Since \(\mathbb{N}\) is a collection of isolated points, every point is a boundary. But point \(\mathbb{N}\) contains all of its boundary points, that means it is \textbf{closed}.
+\\
+\\
+Therefore, \(\mathbb{N}\) is closed.
+
+\newpage
+\subsection*{Problem 3.4.15}
+Prove: If \(x\) is an accumulation point of the set \(S\), then every neighborhood of \(x\) contains infinite many points of \(S\).
+\subsection*{Proof}
+We are going to proceed by contradiction.
+\\
+\\
+Suppose that, for some \(x \in S\), is an accumulation point. That means \(N_\epsilon^*(x) \cap S \not= \emptyset\), where \(\epsilon > 0\). Therefore, there is at least one point in \(N_\epsilon^*(x)\).
+\\
+\\
+Consider that there is finitely many points. That is \(N_\epsilon^*(x) \cap S \not= \{y_0, y_1, y_2, ... , y_n\}\) for some \(n \in \mathbb{N}\).
+\\
+\\
+Therefore, we can find \(\epsilon > 0\) small enough to satisfy \(N_\epsilon^*(x) \cap S = \emptyset\). For example, \(\epsilon = min(\frac{|x - y_0|}{2}, \frac{|x - y_1|}{2}, ... , \frac{|x - y_n|}{2}\) for some \(n \in \mathbb{N}\). That is a contradiction.
+\\
+\\
+Therefore, If \(x\) is an accumulation point of the set \(S\), then every neighborhood of \(x\) contains infinite many points of \(S\). \(\blacksquare\)
+
+\end{document}

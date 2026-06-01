@@ -1,0 +1,193 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+\title{HW14 MA}
+\author{Brian Martínez}
+\date{April 2024}
+
+\begin{document}
+
+\maketitle
+
+\section{Section 28}
+\subsection*{Problem 4}
+Find \(q(x)\) and \(r(x)\) as described by the division algorithm in \(\mathbb{Z}_11[x]\).
+\\
+\\
+\(
+\begin{array}{r | r l}
+             & 9x^2 + 5x - 1 \\ \hline
+    5x^2 - x + 2 & x^4 + 5x^3 - 3x^2 \\
+             & 45x^4 - 9x^3 + 18x^2 \\ 
+             & x^4 - 9x^3 + 7x^2 \\ \hline
+             & 14x^3 - 10x^2 \\ 
+             & 3x^3 - 10x^2 \\ 
+             & 25x^3 - 5x^2 + 10x \\ 
+             & 3x^3 - 5x^2 + 10x \\ \hline
+             & - 5x^2 + 10x \\ 
+             & - 5x^2 + x + 2 \\ \hline
+             & 9x + 2 \\ 
+\end{array}
+\)
+\\
+\\
+Therefore, \(r(x) = 9x + 2\) and \(q(x) = 9x^2 + 5x - 1\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 10}
+The polynomial \(x^3 + 2x^2 + 2x + 1\) can be factored into linear factors in \(\mathbb{Z}_7[x]\). Find the factorization.
+\\
+\\
+First, we need to find the factors.
+\\
+\\
+\(f(1) = 6\)
+\\
+\\
+\(f(2) = 21 \equiv 0 (mod 7)\)
+\\
+\\
+\(f(3) = 52\)
+\\
+\\
+\(f(4) = 105 \equiv 0 (mod 7)\)
+\\
+\\
+\(f(5) = 186\)
+\\
+\\
+\(f(6) = 301 \equiv 0 (mod 7)\)
+\\
+\\
+Therefore, \((x - 2)\) is a factor of \(f(x)\). Moreover, Since \(f(x)\) has three zeros, it would be of the form \((x - a)(x - b)(x - c)\).
+\\
+\\
+\(
+\begin{array}{r | r l}
+             & x^2 + 4x + 3 \\ \hline
+    x - 2 & x^3 + 2x^2 + 2x + 1 \\
+             & x^3 - 2x^2 \\ \hline
+             & 4x^2 + 2x + 1 \\ 
+             & 4x^2 - 8x \\ 
+             & 4x^2 - x  \\ \hline
+             & 3x + 1 \\ 
+             & 3x - 6 \\ \hline
+             & 7 \equiv 0 \\ 
+\end{array}
+\)
+\\
+\\
+Now, finding zeros for \(x^2 + 4x + 3\)
+\\
+\\
+\(f(4) = 35 \equiv 0 (mod 7)\).
+\\
+\\
+\(
+\begin{array}{r | r l}
+             & x + 1 \\ \hline
+    x - 4 & x^2 + 4x + 3 \\
+             & x^2 - 4x \\ \hline
+             & 8x + 3 \\ 
+             & x + 3 \\ 
+             & x - 4 \\ \hline
+             & 7 \equiv 0 \\ 
+\end{array}
+\)
+\\
+\\
+Therefore, \(x^3 + 2x^2 + 2x + 1 = (x - 2)(x - 4)(x + 1)\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 17}
+Demonstrate that \(x^4 - 22x + 1\) is irreducible over \(\mathbb{Q}\).
+\subsection*{Proof:}
+We are going to proceed by contradiction.
+\\
+\\
+Suppose that \(f(x)\) factors into a product of two polynomials in \(\mathbb{Q}[x]\), then the degrees of polynomials are less than \(f(x)\).
+\\
+\\
+Therefore, we have degrees \(1, 2, 3\) and we have only two options.
+\\
+\\
+First option, one polynomial has degree \(3\) and the other one has \(1\). Thus, one is the form of \(x + a\), where \(a\) is solution for \(f(x)\) and by Corollary 28.13, the only solutions are \(1\) or \(-1\). But \(f(1) = -20\) and \(f(-1) = 24\).
+\\
+\\
+Therefore, the only possible options is that both polynomials are of degree \(2\).
+\\
+\\
+In this case we have two options.
+\\
+\\
+First, \((x^2 + ax + 1)(x^2 - ax + 1) = x^4 - ax^3 + x^2 + ax^3 - a^2x^2 + ax + x^2 - ax + 1\)
+\\
+\\
+\(= x^4 + 2x^2 - a^2x^2 + 1 = x^4 + (2 - a^2)x^2 + 1\).
+\\
+\\
+But \(2 - a^2 = -22 \iff - a^2 = -24 \iff a^2 = 24 \iff a = \sqrt{24} \notin \mathbb{Q}\)
+\\
+\\
+On the other hand, \((x^2 + ax - 1)(x^2 - ax - 1) = x^4 + (-2 - a^2)x^2 + 1\).
+\\
+\\
+But \(-2 - a^2 = -22 \iff - a^2 = -20 \iff a^2 = 20 \iff a = \sqrt{20} \notin \mathbb{Q}\).
+\\
+\\
+Therefore, \(x^4 - 22x + 1\) is irreducible over \(\mathbb{Q}\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 20}
+Determine whether the polynomial in \(\mathbb{Z}[x]\) satisfies an Eisenstein criterion.
+\\
+\\
+\(4X^{10} - 9X^3 + 24X - 18\)
+\subsection*{Sol:}
+Since \(9 = 3^2\) and \(24 = 2^33\), the only possible prime number to satisfies the Eisenstein criterion is \(3\).
+\\
+\\
+But with that selection for \(p\), \(18 \equiv 0 (mod 3^2)\). Therefore, \(4X^{10} - 9X^2 + 24X - 18\) is reducible in \(\mathbb{Q}\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 21}
+Determine whether the polynomial in \(\mathbb{Z}[x]\) satisfies an Eisenstein criterion.
+\\
+\\
+\(2x^{10} - 25x^3 + 10x^2 - 30\)
+\subsection*{Sol:}
+Let \(p = 5\), then \(30 \not\equiv 0 (mod 5^2)\) and \(2 \not\equiv 0 (mod 5)\).
+\\
+\\
+On the other hand, \(25 | 5\) and \(10 | 5\).
+\\
+\\
+Therefore, \(2x^{10} - 25x^3 + 10x^2 - 30\) satisfies the Eisenstein criterion. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 36}
+Let \(f(x) \in F[x]\) where \(F\) is a field, and let \(\alpha \in F\). Show that the remainder \(r(x)\) when \(f(x)\) is divided by \(x - \alpha\), in accordance with the division algorithm, is \(f(\alpha)\).
+\subsection*{Proof:}
+Dividing \(f(x)\) by \((x - \alpha)\) by the division algorithm, we have
+\\
+\\
+\[f(x) = (x - \alpha)q(x) + r(x)\] where \(q(x) \in F[x]\).
+\\
+\\
+Now, replacing \(x = \alpha\)
+\\
+\\
+\[f(\alpha) = (\alpha - \alpha)q(\alpha) + r(\alpha)\] therefore, \[f(\alpha) = r(\alpha)\].
+\\
+\\
+But degree of \(r(x) < degree((x - \alpha)) = 1\). Thus, \(degree(r(x)) = 0\). That means \(r(x)\) is a constant polynomial.
+\\
+\\
+Therefore, \[f(\alpha) = r(x)\]. \(\blacksquare\)
+
+\end{document}

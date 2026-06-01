@@ -1,0 +1,572 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}    % Para usar [H] y fijar la posición
+\usepackage[absolute,overlay]{textpos} % Solo si usas textpos
+
+
+\title{FinalProject}
+\author{Brian Martínez}
+\date{Dec 2025}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+\subsection*{3.1-9 (a)}
+the system of equations given by
+\[
+\begin{aligned}
+    x^5 + \frac{1}{x^5} &= y, \\
+    x + \frac{1}{x} &= z.
+\end{aligned}
+\]
+Let \( I \) be the ideal in \( \mathbb{C}[x, y, z] \) determined by these equations.
+\\
+\\
+Find a basis of \( I_1 \subseteq \mathbb{C}[y, z] \) and show that \( I_2 = \{0\} \).
+\subsection*{Solution}
+Reorganize the equations
+\[
+x^{10} + 1 - yx^5 \quad \text{and} \quad  x^2 + 1 - zx.
+\]
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{3.1-9_a.png}
+\end{figure}
+
+A Gröbner basis for 
+\[
+I = \langle x^2 + x z + 1, \; y - z^5 + 5 z^3 - 5 z \rangle
+\]
+with respect to lex order \(x > y > z\) is
+\[
+g_1 = x^2 + x z + 1, \quad g_2 = y - z^5 + 5 z^3 - 5 z.
+\]
+By the Elimination Theorem
+\[
+I_1 = I \cap \mathbb{C}[y,z] = \langle g_2 \rangle, \quad
+I_2 = I \cap \mathbb{C}[z] = \{0\}  \blacksquare
+\]
+
+\newpage 
+\subsection*{3.1-9 (b)}
+Use the Extension Theorem to prove that each partial solution \( c \in \mathbf{V}(I_2) = \mathbb{C} \) extends to a solution in \( \mathbf{V}(I) \subseteq \mathbb{C}^3 \).
+\subsection*{Solution}
+Since \( I_2 = \{0\} \), it follows that
+\[
+V(I_2) = \mathbb{C}.
+\]
+Thus, every \( c \in \mathbb{C} \) is a partial solution.
+\\
+\\
+We now extend solutions one coordinate at a time, following \textbf{the Extension Theorem}
+\\
+\\
+The first elimination ideal is
+\[
+I_1 = \langle y - z^5 + 5z^3 - 5z \rangle.
+\]
+For any \( c \in \mathbb{C} \), substituting \( z = c \) gives the unique solution
+\[
+y = c^5 - 5c^3 + 5c.
+\]
+Hence, every \( c \in V(I_2) \) extends to a point \( (b,c) \in V(I_1) \).
+\\
+\\
+To extend \( (b,c) \) to a full solution \( (a,b,c) \in V(I) \), we consider
+\[
+g_1 = x^2 + xz + 1.
+\]
+Viewed as a polynomial in \( x \), its leading coefficient is \( 1 \), which is a nonzero
+constant. Therefore, by the \textbf{Corollary 3.1-4}, every partial solution \( (b,c) \in V(I_1) \) extends to at least one
+\( a \in \mathbb{C} \) satisfying
+\[
+x^2 + cx + 1 = 0.
+\]
+Therefore, every partial solution \(c \in V(I_2) = \mathbb{C}\) extends to a solution in V(I) \(\subset \mathbb{C}^3\). \(\blacksquare\)
+
+\newpage
+\subsection*{3.1-9 (c)}
+Which partial solutions \( (b, c) \in \mathbf{V}(I_1) \subseteq \mathbb{R}^2 \) extend to solutions in \( \mathbf{V}(I) \subseteq \mathbb{R}^3 \)? Explain why your answer does not contradict the Extension Theorem.
+\subsection*{Solution}
+We now work over the real numbers and ask which partial solutions
+\[
+(b,c) \in V(I_1) \subset \mathbb{R}^2
+\]
+extend to real solutions
+\[
+(a,b,c) \in V(I) \subset \mathbb{R}^3.
+\]
+From part (b), the first elimination ideal is
+\[
+I_1 = \langle y - z^5 + 5z^3 - 5z \rangle,
+\]
+so for any \( c \in \mathbb{R} \) we have the unique partial solution
+\[
+(b,c) = \bigl(c^5 - 5c^3 + 5c,\, c\bigr) \in V(I_1).
+\]
+To extend this partial solution to a full solution, we must find
+\( a \in \mathbb{R} \) such that
+\[
+x^2 + cx + 1 = 0.
+\]
+This quadratic equation has real solutions if and only if its discriminant is nonnegative:
+\[
+\Delta = c^2 - 4 \ge 0.
+\]
+Hence, a real solution \( a \) exists if and only if
+\[
+|c| \ge 2.
+\]
+Therefore, the partial solution \( (b,c) \in V(I_1) \subset \mathbb{R}^2 \) extends to a real solution \( (a,b,c) \in V(I) \subset \mathbb{R}^3 \) if and only if
+\[
+\boxed{|c| \ge 2.}
+\]
+The Extension Theorem is stated and proved only over the field \( \mathbb{C} \). Over \( \mathbb{C} \), every nonconstant polynomial has a root, so the quadratic equation
+\[
+x^2 + cx + 1 = 0
+\]
+always admits a solution, regardless of the value of \( c \).
+\\
+\\
+Over \( \mathbb{R} \), however, a polynomial may fail to have real roots.
+In this case, when \( |c| < 2 \), the discriminant is negative and the
+equation has no real solutions. Thus some real partial solutions do not
+extend.
+\\
+\\
+This phenomenon is entirely consistent with \textbf{the Extension Theorem}, which
+does not apply over \( \mathbb{R} \). \(\blacksquare\)
+
+\newpage
+\subsection*{3.1-9 (d)}
+If we regard \( z \) as a "parameter" (see the previous problem), then solve for \( x \) and \( y \) as algebraic functions of \( z \) to obtain a "parametrization" of \( \mathbf{V}(I) \).
+\subsection*{Solution}
+We now regard \( z \) as a parameter and express \( x \) and \( y \) as algebraic functions of \( z \), obtaining a parametrization of the variety \( V(I) \subset \mathbb{C}^3 \).
+\\
+\\
+From part (a), the Gröbner basis of \( I \) with respect to lex order
+\( x > y > z \) is
+\[
+\begin{cases}
+x^2 + xz + 1 = 0,\\
+y - z^5 + 5z^3 - 5z = 0.
+\end{cases}
+\]
+Solving the second equation gives
+\[
+y = z^5 - 5z^3 + 5z.
+\]
+The first equation is quadratic in \( x \):
+\[
+x^2 + zx + 1 = 0.
+\]
+Solving for \( x \), we obtain
+\[
+x = \frac{-z \pm \sqrt{z^2 - 4}}{2}.
+\]
+Thus, for each \( z \in \mathbb{C} \), there are two
+corresponding values of \( x \), while \( y \) is uniquely determined.
+\\
+\\
+The variety \( V(I) \) can therefore be described as
+\[
+V(I)
+=
+\left\{
+\left(
+\frac{-z \pm \sqrt{z^2 - 4}}{2},
+\; z^5 - 5z^3 + 5z,
+\; z
+\right)
+\;\middle|\;
+z \in \mathbb{C}
+\right\}.
+\]
+This gives a two-sheeted algebraic parametrization of \( V(I) \), reflecting the quadratic dependence of \( x \) on the parameter \( z \). \(\blacksquare\)
+
+
+\newpage
+\subsection*{Problem 2}
+\subsection*{4.1-10}
+In \textbf{Exercise 1}, we encountered two ideals in $\mathbb{R}[x, y]$ that give the same nonempty variety. Show that one of these ideals is contained in the other. Can you find two ideals in $\mathbb{R}[x, y]$, neither contained in the other, which give the same nonempty variety? Can you do the same for $\mathbb{R}[x]$?
+\subsection*{Solution}
+Let us denote the two ideals by
+\[
+I_1 = \langle y - x^2, z - x^3 \rangle, \quad
+I_2 = \langle (y - x^2, z - x^3)^2 \rangle.z
+\]
+Here, $(y - x^2, z - x^3)^2$ denotes the ideal generated by all
+products of the form $f g$ where $f, g \in I_1$. Explicitly, some
+generators of $I_2$ are:
+\[
+(y-x^2)^2, \quad (y-x^2)(z-x^3), \quad (z-x^3)^2.
+\]
+Clearly, each of these generators belongs to $I_1$:
+\[
+(y-x^2)^2 \in I_1, \quad (y-x^2)(z-x^3) \in I_1, \quad (z-x^3)^2 \in I_1,
+\]
+Therefore, every element of $I_2$ also belongs to $I_1$.
+\\
+\\
+Hence we have
+\[
+I_2 \subseteq I_1.
+\]
+Moreover, both ideals define the same variety:
+\[
+\mathbf{V}(I_1) = \mathbf{V}(I_2) = \{ (x, x^2, x^3) \mid x \in \mathbb{R} \},
+\]
+because squaring the generators does not introduce new zeros.
+\\
+\\
+\textbf{(b) Ideals not contained in each other}
+\\
+\\
+We now construct two ideals in $\mathbb{R}[x,y]$ with the same nonempty variety but neither contained in the other.
+\[
+J_1 = \langle x, y \rangle, \quad J_2 = \langle x, y - x \rangle.
+\]
+Checking the variety we can see that are the same
+\[
+\mathbf{V}(J_1) = \{(0,0)\}, \quad \mathbf{V}(J_2) = \{(0,0)\}.
+\]
+but none of them contain each other
+\[
+x \in J_1 \cap J_2, \quad y \in J_1, \quad y - x \in J_2.
+\]
+$y \notin J_2$ (since $y = (y-x) + x \notin J_2$ in general),
+$y-x \notin J_1$.
+\\
+\\
+Hence $J_1 \not\subseteq J_2$ and $J_2 \not\subseteq J_1$, 
+yet $\mathbf{V}(J_1) = \mathbf{V}(J_2)$.
+\\
+\\
+\textbf{(c) The case of $\mathbb{R}[x]$}
+\\
+\\
+In $\mathbb{R}[x]$, any nonempty variety is of the form $\mathbf{V}(I) = \{r_1, \dots, r_k\}$ for some real roots $r_i$. Then the ideal of all polynomials vanishing on these points is
+\[
+I = \langle (x-r_1)\cdots (x-r_k) \rangle.
+\]
+Therefore, in \(\mathbb{R}[x]\), any nonempty variety is defined 
+by a principal ideal, and there cannot exist two distinct ideals 
+with the same nonempty variety that are not contained in one another.
+ \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3}
+\subsection*{4.2-8}
+Let \( f_1 = y^2 + 2xy - 1 \) and \( f_2 = x^2 + 1 \). Prove that \( \langle f_1, f_2 \rangle \) is not a radical ideal. Hint: What is \(f_1 + f_2\)?
+\subsection*{Proof}
+Let 
+\[
+I = \langle f_1, f_2 \rangle = \langle y^2 + 2xy - 1, x^2 + 1 \rangle.
+\]
+Consider the sum of the generators:
+\[
+f_1 + f_2 = (y^2 + 2xy - 1) + (x^2 + 1) = x^2 + 2xy + y^2 = (x+y)^2.
+\]
+Let $f = x+y$. Then
+\[
+f^2 = (x+y)^2 \in I.
+\]
+We now check whether $f \in I$. Suppose, for contradiction, that $f \in I$. Then there exist $A(x,y), B(x,y) \in k[x,y]$ such that
+\[
+x+y = A f_1 + B f_2.
+\]
+Both generators have degree 2, so any combination $A f_1 + B f_2$ has degree at least 2. Therefore, no choice of $A$ and $B$ can produce $x+y$, which has degree 1.
+\\
+\\
+Hence, $f = x+y \notin I$, but $f^2 \in I$. By \textbf{Definition 4.2-4}, this shows that $I$ is not radical. \(\blacksquare\)
+
+
+\newpage
+\subsection*{Problem 4}
+\subsection*{4.3-8 (a)}
+Let
+\[
+f = x^4 + x^3 y + x^3 z^2 - x^2 y^2 + x^2 y z^2 - x y^3 - x y^2 z^2 - y^3 z^2,
+\]
+and
+\[
+g = x^4 + 2 x^3 z^2 - x^2 y^2 + x^2 z^4 - 2 x y^2 z^2 - y^2 z^4.
+\]
+Use a computer algebra program to compute generators of \( \langle f \rangle \cap \langle g \rangle \) and \( \sqrt{\langle f \rangle \langle g \rangle} \).
+\subsection*{SageMath code for Exercise}
+\begin{verbatim}
+# Define the polynomial ring in variables x, y, z over the rationals
+R.<x,y,z> = PolynomialRing(QQ)
+
+# Define the polynomials f and g
+f = x^4 + x^3*y + x^3*z^2 - x^2*y^2 + x^2*y*z^2 - x*y^3 - x*y^2*z^2 - y^3*z^2
+g = x^4 + 2*x^3*z^2 - x^2*y^2 + x^2*z^4 - 2*x*y^2*z^2 - y^2*z^4
+
+# Create ideals generated by f and g
+I_f = R.ideal(f)
+I_g = R.ideal(g)
+
+# Compute generators of the intersection <f> ∩ <g>
+intersection = I_f.intersection(I_g)
+print("Generators of <f> ∩ <g>:")
+print(intersection.gens())
+
+# Compute the radical of the product ideal
+product_ideal = I_f*I_g
+radical_ideal = product_ideal.radical()
+print("\nGenerators of sqrt(<f>*<g>):")
+print(radical_ideal.gens())
+
+Solution:
+
+Generators of <f> ∩ <g>:
+[x^3*z^4 + x^2*y*z^4 - x*y^2*z^4 - y^3*z^4 + 2*x^4*z^2 + 2*x^3*y*z^2 
+- 2*x^2*y^2*z^2 - 2*x*y^3*z^2 + x^5 + x^4*y - x^3*y^2 - x^2*y^3]
+
+Generators of sqrt(<f>*<g>):
+[x^2*z^2 - y^2*z^2 + x^3 - x*y^2]
+\end{verbatim}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Sage1.png}
+    \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{result1.png}
+    \label{fig:placeholder}
+\end{figure}
+
+\newpage
+\subsection*{4.3-8 (b)}
+Use a computer algebra program to compute \( \gcd(f, g) \).
+\subsection*{SageMath code for gcd(f, g)}
+
+\begin{verbatim}
+R.<x,y,z> = PolynomialRing(QQ)
+
+f = x^4 + x^3*y + x^3*z^2 - x^2*y^2 + x^2*y*z^2 - x*y^3 - x*y^2*z^2 - y^3*z^2
+g = x^4 + 2*x^3*z^2 - x^2*y^2 + x^2*z^4 - 2*x*y^2*z^2 - y^2*z^4
+
+gcd_fg = f.gcd(g)
+print("gcd(f, g) =")
+print(gcd_fg)
+
+Solution:
+
+gcd(f, g) =
+x^2*z^2 - y^2*z^2 + x^3 - x*y^2
+\end{verbatim}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{sage2.png}
+    \label{fig:placeholder}
+\end{figure}
+
+\newpage
+\subsection*{4.3-8 (c)}
+Let \( p = x^2 + xy + xz + yz \) and \( q = x^2 - xy - xz + y z \). Use a computer algebra program to calculate \( \langle f, g \rangle \cap \langle p, q \rangle \).
+
+\subsection*{SageMath code for computing \( \langle f, g \rangle \cap \langle p, q \rangle \)}
+\begin{verbatim}
+R.<x,y,z> = PolynomialRing(QQ)
+
+# Define polynomials f, g
+f = x^4 + x^3*y + x^3*z^2 - x^2*y^2 + x^2*y*z^2 - x*y^3 - x*y^2*z^2 - y^3*z^2
+g = x^4 + 2*x^3*z^2 - x^2*y^2 + x^2*z^4 - 2*x*y^2*z^2 - y^2*z^4
+
+# Define polynomials p, q
+p = x^2 + x*y + x*z + y*z
+q = x^2 - x*y - x*z + y*z
+
+I_fg = R.ideal([f,g])
+I_pq = R.ideal([p,q])
+
+intersection_ideals = I_fg.intersection(I_pq)
+
+gb_intersection = intersection_ideals.groebner_basis()
+for i, poly in enumerate(gb_intersection[:10], 1):
+    print(f"h_{i} =", poly)
+if len(gb_intersection) > 10:
+    print("... (more generators omitted)")
+\end{verbatim}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{sage3.png}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{result3.png}
+    \label{fig:placeholder}
+\end{figure}
+
+\newpage
+\subsection*{Problem 5}
+\subsection*{4.3-12}
+Let \( I, J \) be ideals in \( k[x_1, \ldots, x_n] \) and suppose that \( I \subseteq \sqrt{J} \). Show that \( I^m \subseteq J \) for some integer \( m > 0 \). Hint: You will need to use the Hilbert Basis Theorem.
+\subsection*{Proof}
+By the \textbf{Hilbert Basis Theorem}, the ideal \( I \) is finitely generated. Let \( \{f_1, \ldots, f_r\} \) be a generating set for \( I \), so that
+\( I = \langle f_1, \ldots, f_r \rangle \).
+\\
+\\
+Since \( I \subseteq \sqrt{J} \), for each \( f_i \), there exists an integer \( m_i > 0 \) such that
+\( f_i^{m_i} \in J \), by Definition 4.2-4.
+\\
+\\
+Let \( m = \sum_{i=1}^r m_i \). We claim that \( I^m \subseteq J \).
+\\
+\\
+To see this, consider an arbitrary element \( g \in I^m \). By definition, \( g \) can be written as a sum of terms of the form
+\( g = \sum_{\alpha_1 + \cdots + \alpha_r = m} c_\alpha f_1^{\alpha_1} \cdots f_r^{\alpha_r} \),
+where \( c_\alpha \in k[x_1, \ldots, x_n] \) and \( \alpha_i \geq 0 \).
+\\
+\\
+For each term \( f_1^{\alpha_1} \cdots f_r^{\alpha_r} \) in the sum, we have \( \alpha_1 + \cdots + \alpha_r = m \). Since \( m = \sum_{i=1}^r m_i \), at least one of the exponents \( \alpha_i \) must be greater than or equal to \( m_i \). Without loss of generality, suppose \( \alpha_1 \geq m_1 \). Then,
+\( f_1^{\alpha_1} = f_1^{m_1} \cdot f_1^{\alpha_1 - m_1} \).
+\\
+\\
+Since \( f_1^{m_1} \in J \) and \( J \) is an ideal, it follows that \( f_1^{\alpha_1} \in J \). Therefore,
+\( f_1^{\alpha_1} \cdots f_r^{\alpha_r} \in J \),
+because \( J \) is closed under multiplication by elements of the ring. Since \( J \) is also closed under addition, we conclude that \( g \in J \).
+\\
+\\
+Thus, \( I^m \subseteq J \). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 6}
+\subsection*{4.4-13}
+Given 
+\[
+I = \langle x^2(y-1) \rangle \quad \text{and} \quad J = \langle x \rangle \subset \mathbb{C}[x,y],
+\] 
+compute the saturation $I : J^\infty$ and explain how your answer relates to the discussion in the text.
+\subsection*{Proof}
+We are going to follow the algorithm in \textbf{Theorem 4.4-14} to compute $I : J^\infty$. First, we introduce a new auxiliary variable $z$ and consider the ideal
+\[
+\tilde I = \langle x^2(y-1), 1 - z x \rangle \subset \mathbb{C}[x,y,z],
+\]
+with lexicographic order $z > x > y$.
+
+\medskip
+Using SageMath, we compute the Gröbner basis of $\tilde I$:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{last_sage.png}
+    \label{fig:placeholder}
+\end{figure}
+\[
+\text{G}(\tilde I) = \{ z x - 1, \ y - 1 \}.
+\]
+To obtain $I : J^\infty$, we eliminate the variable $z$, keeping only polynomials in $\mathbb{C}[x,y]$.  
+The polynomial $z x - 1$ contains $z$ and is therefore discarded.  
+The remaining polynomial is
+\[
+y - 1.
+\]
+Thus, the saturation of $I$ with respect to $J$ is
+\[
+I : J^\infty = \tilde I \cap \mathbb{C}[x,y] = \langle y - 1 \rangle.
+\]
+As noted in the text, the naive ideal quotient $I:J$ does not always match the Zariski closure of the set difference $\mathbf{V}(I) \setminus \mathbf{V}(J)$. 
+In this example:
+\[
+I:J = \langle x^2(y-1) \rangle : \langle x \rangle = \langle x(y-1) \rangle,
+\] 
+so that
+\[
+\mathbf{V}(I:J) = \mathbf{V}(x) \cup \mathbf{V}(y-1),
+\] 
+which is strictly larger than 
+\[
+\mathbf{V}(I) \setminus \mathbf{V}(J) = \mathbf{V}(y-1).
+\]
+This illustrates why the saturation $I:J^\infty$ ensures that
+\[
+\mathbf{V}(I:J^\infty) = \overline{\mathbf{V}(I) \setminus \mathbf{V}(J)} = \mathbf{V}(y-1),
+\]
+as we found with the auxiliary ideal $\tilde I$. In general, higher powers may be required, which motivates the algebraic construction of saturations in computational algebra. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 7}
+\subsection*{4.5-8 (a)}
+Show the following:
+$\langle x^2 + 1 \rangle$ is maximal in $\mathbb{R}[x]$.
+\subsection*{Proof}
+The ideal $\langle x^2 + 1 \rangle$ does not contain the polynomial $1$, because $x^2 + 1$ is not a unit in $\mathbb{R}[x]$. Thus, $\langle x^2 + 1 \rangle \neq \mathbb{R}[x]$.
+\\
+\\
+Suppose $J$ is an ideal such that $\langle x^2 + 1 \rangle \subseteq J \subseteq \mathbb{R}[x]$. If $J \neq \langle x^2 + 1 \rangle$, then there exists a polynomial $f(x) \in J$ that is not in $\langle x^2 + 1 \rangle$.
+\\
+\\
+Since $x^2 + 1$ is irreducible in $\mathbb{R}[x]$, the only non-trivial divisor of $x^2 + 1$ is itself. By the \textbf{Lemma of Euclides}, if $f(x) \notin \langle x^2 + 1 \rangle$, then $\gcd(f(x), x^2 + 1) = 1$. This means there exist polynomials $a(x), b(x) \in \mathbb{R}[x]$ such that:
+\[
+a(x)(x^2 + 1) + b(x)f(x) = 1
+\]
+Since $x^2 + 1 \in J$ and $f(x) \in J$, it follows that $1 \in J$. Therefore, $J = \mathbb{R}[x]$.
+\\
+\\
+The only ideal containing $\langle x^2 + 1 \rangle$ is $\mathbb{R}[x]$ itself. Therefore, $\langle x^2 + 1 \rangle$ is a maximal ideal in $\mathbb{R}[x]$. \(\blacksquare\)
+
+\newpage
+\subsection*{4.5-8 (b)}
+If $I \subseteq \mathbb{R}[x_1, \ldots, x_n]$ is maximal, show that $\mathbf{V}(I)$ is either empty or a point in $\mathbb{R}^n$. Hint: Examine Theorem 11.
+\subsection*{Proof}
+Suppose \(\mathbf{V}(I) \neq \emptyset\). Let \((a_1, \ldots, a_n) \in \mathbf{V}(I)\). Then, every polynomial \( f \in I \) vanishes at \((a_1, \ldots, a_n)\). This means that \( I \subseteq \mathbf{I}(\{(a_1, \ldots, a_n)\}) \), where \(\mathbf{I}(\{(a_1, \ldots, a_n)\})\) is the ideal of all polynomials that vanish at \((a_1, \ldots, a_n)\).
+\\
+\\
+We know by \textbf{Theorem 4.5-11} that
+\[
+\mathbf{I}(\{(a_1, \ldots, a_n)\}) = \langle x_1 - a_1, \ldots, x_n - a_n \rangle
+\]
+Since \( I \) is maximal and \( I \subseteq \langle x_1 - a_1, \ldots, x_n - a_n \rangle \), it follows that:
+\[
+I = \langle x_1 - a_1, \ldots, x_n - a_n \rangle
+\]
+Thus, \(\mathbf{V}(I) = \{(a_1, \ldots, a_n)\}\), which is a single point.
+\\
+\\
+If \(\mathbf{V}(I) = \emptyset\), then \( I \) contains no real roots. This can happen in \(\mathbb{R}[x_1, \ldots, x_n]\) because \(\mathbb{R}\) is not algebraically closed. For example, consider the ideal \( I = \langle x^2 + 1 \rangle \) in \(\mathbb{R}[x]\). The variety \(\mathbf{V}(I)\) is empty because \( x^2 + 1 = 0 \) has no real solutions.
+\\
+\\
+If \( I \subseteq \mathbb{R}[x_1, \ldots, x_n] \) is a maximal ideal, then \(\mathbf{V}(I)\) is either empty or consists of a single point in \(\mathbb{R}^n\). \(\blacksquare\)
+
+\newpage
+\subsection*{4.5-8 (c)}
+Give an example of a maximal ideal $I$ in $\mathbb{R}[x_1, \ldots, x_n]$ for which $\mathbf{V}(I) = \emptyset$. Hint: Consider the ideal $\langle x_1^2 + 1, x_2, \ldots, x_n \rangle$.
+\subsection*{Proof}
+Consider the ideal \( I = \langle x_1^2 + 1, x_2, \ldots, x_n \rangle \) in \( \mathbb{R}[x_1, \ldots, x_n] \).
+\\
+\\
+The variety \( \mathbf{V}(I) \) consists of all points \( (a_1, \ldots, a_n) \in \mathbb{R}^n \) such that
+\[
+a_1^2 + 1 = 0, \quad a_2 = 0, \quad \ldots, \quad a_n = 0.
+\]
+However, the equation \( a_1^2 + 1 = 0 \) has no real solutions because \( a_1^2 \geq 0 \) for all \( a_1 \in \mathbb{R} \). Therefore, \( \mathbf{V}(I) = \emptyset \).
+\\
+\\
+To show that \( I \) is maximal, we use the fact that the quotient ring \( \mathbb{R}[x_1, \ldots, x_n]/I \) is a field. This is equivalent to showing that \( I \) is maximal.
+\\
+\\
+Consider the quotient ring
+\[
+\mathbb{R}[x_1, \ldots, x_n]/I \cong \mathbb{R}[x_1]/ \langle x_1^2 + 1 \rangle.
+\]
+We know from part \textbf{(a)} that \(\langle x^2 + 1 \rangle\) is a maximal ideal in \(\mathbb{R}[x]\). Therefore, \( I \) is a maximal ideal in \( \mathbb{R}[x_1, \ldots, x_n] \).
+\\
+\\
+The ideal \( I = \langle x_1^2 + 1, x_2, \ldots, x_n \rangle \) is maximal in \( \mathbb{R}[x_1, \ldots, x_n] \) and its variety \( \mathbf{V}(I) \) is empty. \(\blacksquare\)
+
+\end{document}

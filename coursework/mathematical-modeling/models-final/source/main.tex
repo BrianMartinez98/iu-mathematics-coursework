@@ -1,0 +1,238 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+\title{Final}
+\author{Brian Martínez}
+\date{May 2025}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Consider the following problem
+\\
+\\
+Maximize: \(z = 25x + 30y \)
+\\
+\\
+Subject to:
+\[
+\begin{cases}
+x + y \leq 65 \\
+4x + 5y \leq 300 \\
+x \geq 0, \ y \geq 0
+\end{cases}
+\]
+Use the Simplex Method to solve the problem.
+\subsection*{Solution}
+Introduce slack variables ($s_1, s_2$)
+\[
+\begin{cases}
+x + y + s_1 = 65 \\
+4x + 5y + s_2 = 300 \\
+x, y, s_1, s_2 \geq 0
+\end{cases}
+\]
+Initial Simplex Tableau
+\[
+\begin{array}{ccccc}
+x & y & s_1 & s_2 & \text{RHS} \\
+1 & 1 & 1 & 0 & 65 \\
+4 & 5 & 0 & 1 & 300 \\
+-25 & -30 & 0 & 0 & 0 \\
+
+\end{array}
+\]
+First Iteration
+\\
+\\
+\textbf{Entering Variable}: $y$ (most negative coefficient in $z$-row)
+\\
+\\
+\textbf{Minimum Ratio Test}:
+\[
+\frac{65}{1} = 65, \quad \frac{300}{5} = 60 \quad \Rightarrow \quad s_2 \text{ leaves}
+\]
+Divide $s_2$ row by 5 (pivot element)
+\\
+\\
+New $y$ row: $\frac{4}{5}x + y + 0s_1 + \frac{1}{5}s_2 = 60$
+\\
+\\
+Update $s_1$ row
+\[
+\text{Row } s_1 - \text{Row } y \Rightarrow \frac{1}{5}x + s_1 - \frac{1}{5}s_2 = 5
+\]
+Update $z$ row
+\[
+\text{Row } z + 30\times\text{Row } y \Rightarrow -x + 6s_2 = 1800
+\]
+Updated Tableau
+\[
+\begin{array}{ccccc}
+x & y & s_1 & s_2 & \text{RHS} \\
+\frac{1}{5} & 0 & 1 & -\frac{1}{5} & 5 \\
+\frac{4}{5} & 1 & 0 & \frac{1}{5} & 60 \\
+-1 & 0 & 0 & 6 & 1800 \\
+
+\end{array}
+\]
+Second Iteration
+\\
+\\
+\textbf{Entering Variable}: $x$ (negative coefficient in $z$-row)
+\\
+\\
+\textbf{Minimum Ratio Test}:
+\[
+\frac{5}{1/5} = 25, \quad \frac{60}{4/5} = 75 \quad \Rightarrow \quad s_1 \text{ leaves}
+\]
+Divide $s_1$ row by $1/5$
+\\
+\\
+New $x$ row: $x + 5s_1 - s_2 = 25$
+\\
+\\
+Update $y$ row:
+\[
+\text{Row } y - \frac{4}{5}\times\text{Row } x \Rightarrow y - 4s_1 + s_2 = 40
+\]
+Update $z$ row:
+\[
+\text{Row } z + \text{Row } x \Rightarrow 5s_1 + 5s_2 = 1825
+\]
+Final Tableau
+\[
+\begin{array}{ccccc}
+x & y & s_1 & s_2 & \text{RHS} \\
+1 & 0 & 5 & -1 & 25 \\
+0 & 1 & -4 & 1 & 40 \\
+0 & 0 & 5 & 5 & 1825 \\
+\end{array}
+\]
+Therefore,
+\\
+\\
+$x = 25$
+\\
+\\
+$y = 40$
+\\
+\\
+Maximum $z = 1825$
+\\
+\\
+\textbf{Final Optimality Test}
+\begin{itemize}
+\item No negative coefficients in $z$-row $\Rightarrow$ Optimal solution reached
+\item Final solution: $x = 25$, $y = 40$, $z = 1825$
+\end{itemize}
+\textbf{Feasibility Verification}
+\[
+\begin{cases}
+25 + 40 = 65 \leq 65 \\
+4(25) + 5(40) = 300 \leq 300 \\
+25, 40 \geq 0
+\end{cases}
+\]
+
+\newpage
+\subsection*{Problem 2}
+A dead body was found within a closed room of a house where the temperature was
+a constant $70^\circ F$F. At the time of discovery the core temperature of the body was
+determined to be $85^\circ F$. One hour later a second measurement showed that the core
+temperature of the body was $80^\circ F$. Assume that the time of death corresponds to $t = 0$
+and the core temperature at the time was $98.6^\circ F$. Determine how many hours elapsed
+before the body was found. (Use Newton’s Law of Cooling and let $t_1 > 0$ denote the
+time that the body was discovered).
+\subsection*{Solution}
+The rate of change of the temperature $T(t)$ of a body is proportional to the difference between its temperature and the ambient temperature $A$:
+\[
+\frac{dT}{dt} = -k(T - A)
+\]
+where:
+\begin{itemize}
+\item $\frac{dT}{dt}$: Rate of temperature change
+\item $k$: Positive constant of proportionality
+\item $A = 70^\circ F$: Constant room temperature
+\item $T(0) = 98.6^\circ F$: Initial body temperature at time of death ($t=0$)
+\end{itemize}
+This is a first-order linear ordinary differential equation. We solve it using separation of variables:
+\[
+\frac{dT}{T - A} = -k \, dt
+\]
+Integrate both sides
+\[
+\int \frac{dT}{T - A} = -k \int dt
+\]
+\[
+\ln|T - A| = -kt + C
+\]
+Exponentiate both sides
+\[
+T - A = e^{-kt + C} = e^C e^{-kt}
+\]
+Let $C' = e^C$
+\[
+T(t) = A + C' e^{-kt}
+\]
+Apply initial condition $T(0) = 98.6$
+\[
+98.6 = 70 + C' \implies C' = 28.6
+\]
+Thus, the general solution is
+\[
+T(t) = 70 + 28.6 e^{-kt}
+\]
+Now, we need to determine the Constant $k$.
+\\
+\\
+We have two data points
+\begin{enumerate}
+\item At discovery time $t_1$: $T(t_1) = 85^\circ F$
+\item One hour later: $T(t_1 + 1) = 80^\circ F$
+\end{enumerate}
+Therefore,
+\[
+85 = 70 + 28.6 e^{-k t_1} \implies 15 = 28.6 e^{-k t_1}
+\]
+and
+\[
+80 = 70 + 28.6 e^{-k(t_1 + 1)} \implies 10 = 28.6 e^{-k t_1} e^{-k}
+\]
+Divide the second equation by the first
+\[
+\frac{10}{15} = e^{-k} \implies \frac{2}{3} = e^{-k} \implies k = -\ln\left(\frac{2}{3}\right) \approx 0.4055 \text{ hr}^{-1}
+\]
+From the first equation:
+\[
+15 = 28.6 e^{-0.4055 t_1} \implies \frac{15}{28.6} = e^{-0.4055 t_1}
+\]
+Take natural log:
+\[
+\ln\left(\frac{15}{28.6}\right) = -0.4055 t_1 \implies t_1 = \frac{-\ln(0.5245)}{0.4055} \approx \frac{0.645}{0.4055} \approx 1.59 \text{ hours}
+\]
+The body was discovered approximately \boxed{1.59 \text{ hours}} (1 hour and 35 minutes) after death.
+\\
+\\
+Let's verify the solution
+
+At $t = t_1 = 1.59$ hours
+
+\[
+T(1.59) = 70 + 28.6 e^{-0.4055 \times 1.59} \approx 70 + 28.6 \times 0.5245 \approx 85^\circ F
+\]
+
+At $t = t_1 + 1 = 2.59$ hours
+
+\[
+T(2.59) = 70 + 28.6 e^{-0.4055 \times 2.59} \approx 70 + 28.6 \times 0.3497 \approx 80^\circ F
+\]
+
+\end{document}

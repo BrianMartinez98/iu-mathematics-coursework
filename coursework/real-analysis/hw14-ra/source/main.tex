@@ -1,0 +1,100 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{mathrsfs}
+
+\title{HW13}
+\author{Brian Martínez}
+\date{April 2025}
+
+\begin{document}
+
+\maketitle
+
+\section{Section 7.2}
+\subsection*{Problem 7.2.6}
+Let $f$ be continuous on \([a, b]\) and suppose that, for every integrable function $g$ defined on \([a, b]\), \(\int^b_a fg = 0\). Prove that \(f(x) = 0\) for all \(x \in [a, b]\).
+\subsection*{Solution}
+Assume, for contradiction, that there exists some \( c \in [a, b] \) such that \( f(c) \neq 0 \). Without loss of generality, suppose \( f(c) > 0 \) (the case \( f(c) < 0 \) is analogous). 
+\\
+\\
+\textbf{By continuity of \( f \):} 
+Since \( f \) is continuous, there exists an interval \([c - \delta, c + \delta] \subseteq [a, b]\) such that \( f(x) > 0 \) for all \( x \in [c - \delta, c + \delta] \). 
+\\
+\\
+\textbf{Construction of a suitable \( g \):} 
+Define \( g \) as a ``bump'' function on \([c - \delta, c + \delta]\):
+\[
+g(x) = 
+\begin{cases} 
+1 & \text{if } x \in [c - \delta, c + \delta], \\
+0 & \text{otherwise.}
+\end{cases}
+\]
+This function is integrable (it is a step function). 
+\\
+\\
+\textbf{Evaluation of the integral:} 
+By hypothesis,
+\[
+\int_a^b f(x)g(x) \, dx = \int_{c - \delta}^{c + \delta} f(x) \, dx = 0.
+\]
+However, since \( f(x) > 0 \) on \([c - \delta, c + \delta]\), we have
+\[
+\int_{c - \delta}^{c + \delta} f(x) \, dx > 0,
+\]
+which contradicts the hypothesis that the integral is zero for all integrable \( g \). 
+\\
+\\
+Thus, \( f(x) = 0 \) for all \( x \in [a, b] \).
+
+\newpage
+\subsection*{Problem 7.2.9 (a)}
+Let $f$ and $g$ be integrable on \([a, b]\).
+\\
+\\
+Show that their product $fg$ is integrable on \([a, b]\).
+\subsection*{Solution}
+Since \( f \) and \( g \) are integrable, they are bounded: 
+\[
+|f(x)| \leq M_f, \quad |g(x)| \leq M_g \quad \forall x \in [a, b].
+\]
+Express \( fg \) as:
+\[
+fg = \frac{1}{4} \left[ (f + g)^2 - (f - g)^2 \right].
+\]
+The functions \( f + g \) and \( f - g \) are integrable, and their squares are integrable since squaring preserves integrability for bounded functions. Thus, \( fg \) is integrable.
+
+\newpage
+\subsection*{Problem 7.2.10}
+Find an example of a function \(f : [0, 1] \to \mathbb{R}\) such that $f$ is not integrable on \([0, 1]\), but $|f|$ is integrable on \([0, 1]\).
+\subsection*{Solution}
+Define \( f \colon [0,1] \to \mathbb{R} \) by
+\[
+f(x) = 
+\begin{cases} 
+1 & \text{if } x \in \mathbb{Q} \cap [0,1], \\
+-1 & \text{if } x \in [0,1] \setminus \mathbb{Q}.
+\end{cases}
+\]
+
+\subsection*{Non-Integrability of \( f \)}
+For any partition \( P \) of \([0,1]\), every subinterval contains both rational and irrational points.
+\\
+\\
+Thus, \( U(P, f) = 1 \) and \( L(P, f) = -1 \), so \( U(P, f) - L(P, f) = 2 \not\to 0 \).
+\\
+\\
+\( f \) fails the Riemann integrability condition.
+
+\subsection*{Integrability of \( |f| \)}
+\[
+|f(x)| = 1 \quad \forall x \in [0,1].
+\]
+The constant function \( |f| \) is integrable with \( \int_0^1 |f(x)| \, dx = 1 \).
+
+\end{document}

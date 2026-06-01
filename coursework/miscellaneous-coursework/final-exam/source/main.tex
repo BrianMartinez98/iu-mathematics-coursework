@@ -1,0 +1,292 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+\title{Final Exam}
+\author{Brian Martínez}
+\date{May 2024}
+
+\begin{document}
+
+\maketitle
+
+\section*{Final Exam}
+\subsection*{Problem 1. a}
+Lets divide \(\sigma\) into transpositions.
+\[\sigma = (1, 5, 2, 4, 3)\]
+\[\sigma = (1, 3)(1, 5, 2, 4)\]
+\[\sigma = (1, 3)(1, 4)(1, 5, 2)\]
+\[\sigma = (1, 3)(1, 4)(1, 2)(1, 5)\]
+\\
+\\
+Since we have divided \(\sigma\) into \(4\) transposition, a pair number, \(\sigma\) is an even permutation. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 1. b}
+Let call \(S = \{\sigma \in S_5 | \sigma(5) = 5\}\) Consider \(\sigma_1, \sigma_2 \in S\).
+\\
+\\
+Therefore, \(\sigma_1(5) = 5\) and \(\sigma_2(5) = 5\), then \(\sigma_1\sigma_2(5) = \sigma_1(\sigma_2(5)) = \sigma_1(5) = 5\). Therefore, it is close under composition of permutations.
+\\
+\\
+Now, consider \(\sigma^{-1}\in S\). It is clear that \(\sigma^{-1}\sigma(5) = \sigma^{-1}(\sigma(5)) = \sigma^{-1}(5) = 5\)
+\\
+\\
+Now, for the associative. \(\sigma_1, \sigma_2, \sigma_3 \in S\), then \(\sigma_1(\sigma_2\sigma_3(5)) = 5 = (\sigma_1)\sigma_2\sigma_3(5)\).
+\\
+\\
+Finally, suppose that the identity element from \(id \in S_5\) is in \(S\). Then \(\sigma\circ id(5) = \sigma(id(5)) = \sigma(5) = 5\) and \(id \circ \sigma(5) = id(\sigma(5)) = id(5) = 5\).
+\\
+\\
+Therefore, \(S\) is a subset of \(S_5\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 1. c}
+Let call \(S = \{\sigma \in S_5 | \sigma(5) = 5\}\).
+\\
+\\
+First, consider that if we fix the number 5 then the only numbers that permute are the numbers from 1 to 4.
+\\
+\\
+Therefore, consider \(\phi: S \rightarrow S_4\) such that \(\phi(\sigma) = \phi(\sigma_1(5)) = \sigma_1 \in S_4\) for Let \(\sigma = \sigma_1(5)\).
+\\
+\\
+Then we have a one-to-one correspondence and \(\phi\) is isomorphic. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2. a}
+In order to find the number of generators of \(\mathbb{Z}_{5p}\), by corollary 6.17, we need to find all the coprimes to \(5p\).
+\\
+\\
+It is clear that \(\{1, 2, 3, 4\}\) are coprime with \(5\) since \(5\) is prime. On the other hand, since \(p\) is prime, all the numbers less than \(p\) are coprimes with \(p\). Thus, there are \(p - 1\) coprimes with \(p\).
+\\
+\\
+Therefore, since \(p > 5\), we have that there are \(4(p - 1)\) generators for \(\mathbb{Z}_{5p}\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2. b}
+\(\phi(5p) = \phi(5)\phi(p) = (5 - 1)(p - 1) = 4(p - 1)\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2. c}
+\(5^{103} \equiv x (mod14)\)
+\\
+\\
+By Euler's theorem, \(5^{\phi(14)} \equiv 1 (mod14)\). If we compute all the coprimes of \(14\), we have that \(\phi(14) = 6\). Therefore, \(5^{6} \equiv 1 (mod14)\).
+\\
+\\
+Now, \(5^{103} = 5^{102}5 = 5^{6 \times 17}5 = (5^6)^{17}5 \equiv (1)^{17}5 \equiv 5 (mod14)\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3. a}
+Let \(\phi(1_R) \neq 1_S\) and \(b = \phi(1_R) - 1_S\).
+\\
+\\
+Hence, 
+\\
+\\
+\[b\phi(1_R) = (\phi(1_R) - 1_s)\phi(1_R)\]
+\\
+\\
+\[b\phi(1_R) = (\phi(1_R)\phi(1_R) - 1_s\phi(1_R)\]
+\\
+\\
+Since \(\phi\) is an homomorphism and \(1_S\) is the identity in \(S\),
+\\
+\\
+\[b\phi(1_R) = \phi(1_R1_R) - \phi(1_R)\]
+\\
+\\
+\[b\phi(1_R) = \phi(1_R) - \phi(1_R)\]
+\\
+\\
+\[b\phi(1_R) = 0\]
+\\
+\\
+Therefore, \(\phi(1_R)\) is a zero divisor in \(S\). 
+\\
+\\
+On the other hand, if \(S\) is an integral domain, then there are not zero divisors in \(S\).
+\\
+\\
+Therefore, if \(b = 0\), we have 
+\\
+\\
+\[b = \phi(1_R) - 1_s = 0\]
+\[\phi(1_R) - 1_s = 0\]
+\[\phi(1_R) = 1_S\]
+
+
+\newpage
+\subsection*{Problem 3. b}
+Consider \(u\) as a unit in \(R\). Thus, there are a \(u^{-1}\) such that \(uu^{-1} = u^{-1}u = 1_R\).
+\\
+\\
+By definition of \(\phi\) we know that \(\phi(1_R) = 1_S\), then \(\phi(1_R) = \phi(uu^{-1}) = 1_S\). Since \(\phi\) is an homomorphism,
+\\
+\\
+\[\phi(uu^{-1}) = \phi(u)\phi(u^{-1}) = 1_S\]
+\\
+\\
+\[\phi(u)^{-1}\phi(u)\phi(u^{-1}) = \phi(u)^{-1}\]
+\\
+\\
+\[\phi(u^{-1}) = \phi(u)^{-1}\]
+
+\newpage
+\subsection*{Problem 4. a}
+Let \(R\) be a commutative ring with a prime characteristic \(p\) and \(a, b \in R\).
+\\
+\\
+Now, consider \(\phi: R \rightarrow R\) such that \(\phi(a) = a^p\).
+\\
+\\
+Therefore, \(\phi(a + b) = (a + b)^p = (a + b)^p = \binom{p}{0} a^p + \binom{p}{1} a^{p-1} b + \binom{p}{2} a^{p-2} b^2 + \ldots + \binom{p}{p-1} a b^{p-1} + \binom{p}{p}b^p\). Since \(p\) is the characteristic, 
+\\
+\\
+\[\binom{p}{0} a^p + \binom{p}{1} a^{p-1} b + \binom{p}{2} a^{p-2} b^2 + \ldots + \binom{p}{p-1} a b^{p-1} + \binom{p}{p}b^p= a^p + 0 + \ldots + 0 + b^n = a^n + b^n = \phi(a) + \phi(b)\]
+\\
+\\
+Now, since \(R\) is commutative,
+\\
+\\
+\[\phi(ab) = (ab)^p = a^pb^p = \phi(a)\phi(b)\]
+\\
+\\
+Therefore, \(\phi\) is a ring homomorphism. \(\blacksquare\).
+
+\newpage
+\subsection*{Problem 4. b}
+(i) In order to determine whether or if \(f(x)\) is in the kernel of \(\phi_2\), we need to compute \(\phi_2(f(x))\).
+\\
+\\
+\(\phi_2(f(x)) = \phi(2x^3 + 3x^2 + 4) = 2(2)^3 + 3(2)^2 + 4 = 2(8) + 3(4) + 4 = 2(3) + 3(4) + 4 = 6 + 12 + 4 = 1 + 2 + 4 = 7 \equiv 2(mod 5)\). Therefore, \(f(x)\) is not in the kernel of \(\phi_2\).
+\\
+\\
+(ii) If \((x - 2)\) is a factor of \(f(x)\), then \(x = 2\) is a zero in \(f(x)\).
+\\
+\\
+\(f(2) = 2(2)^3 + 3(2)^2 + 4 = 7 \equiv 2(mod 5)\), then \((x - 2)\) is not a factor of \(f(x)\).
+\\
+\\
+(iii) First, lest find the zeros.
+\\
+\\
+\(f(1) = 9\)
+\\
+\\
+\(f(2) = 7\)
+\\
+\\
+\(f(1) = 85 \equiv 0\)
+\\
+\\
+Now, we are going to use the division algorithm.
+\\
+\\
+\(
+\begin{array}{r | r l}
+             & 2x^2 + 4x + 2 \\ \hline
+        x - 3 & 2(2)^3 + 3(2)^2 + 4 \\
+             & 2(2)^3 - 6x \\ 
+             & 2(2)^3 - x \\ \hline
+             & 4x^2 + 4 \\ 
+             & 4x^2 - 12x \\ 
+             & 4x^2 - 2x \\ \hline
+             & 2x + 4 \\ 
+             & 2x - 6 \\ 
+             & 2x + 4 \\ \hline
+             & 0 \\ 
+\end{array}
+\)
+\\
+\\
+Now, we need to find zeros for \(g(x) = 2x^2 + 4x + 2\)
+\\
+\\
+\(g(1) = 8\)
+\\
+\\
+\(g(2) = 18\)
+\\
+\\
+\(g(3) = 32\)
+\\
+\\
+\(g(4) = 50 \equiv 0\)
+\\
+\\
+\(
+\begin{array}{r | r l}
+             & 2x + 2 \\ \hline
+        x - 4 & 2x^2 + 4x + 2 \\
+             & 2x^2 - 8x \\ 
+             & 2x^2 - 3x \\ \hline
+             & 7x + 2 \\ 
+             & 2x + 2 \\ 
+             & 2x - 8 \\ 
+             & 2x - 3 \\ \hline
+             & 5 \\ 
+             & 0 \\ 
+\end{array}
+\)
+\\
+\\
+Therefore, \(f(x) = 2(2)^3 + 3(2)^2 + 4 = (x - 3)(x - 4)(2x + 2)\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 5. a}
+By lemma 26.4, for an integral domain \(D\), some \(a, b \in D\) \([(a, b)] + [(c, d)] = [(ad + bc, bd)]\) for \([(c, d)] \in F\) and the identity element is \([(0, 1)] \in F\).
+\\
+\\
+Therefore, \([(a, b)] + [(a, -b)] = [(-ab + ba, -b^2)] = [(0, -b^2)]\).
+\\
+\\
+Since \([(0, -b^2)] \in F\) and by definition 26.2, \([(0, -b^2)] \sim [(0, 1)]\).
+\\
+\\
+Therefore, \([(a, b)] + [(a, -b)] = [(0, 1)]\) and \([(a, -b)]\) is the additive inverse of \([(a, b)]\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 5. b}
+(i) Let \(p, q \in \mathbb{Z}[x]\) since \(\mathbb{Z}\) is an integral domain.
+\\
+\\
+Consider \(deg(pq) = deg(p) + deg(q)\).
+\\
+\\
+Therefore, if \(pq = 1\), then \(deg(pq) = deg(p) + deg(q) = 0\).
+\\
+\\
+Thus every unit in \(\mathbb{Z}[x]\) is a constant polynomial that is, an element of \(\mathbb{Z}\), and its inverse is also a constant polynomial.
+\\
+\\
+Therefore, the units \(\mathbb{Z}[x]\) are exactly the units in \(\mathbb{Z}\).
+\\
+\\
+Therefore, the units in \(\mathbb{Z}[x]\) are \(1\) and \(-1\).
+\\
+\\
+(ii) Since the order of \(\mathbb{Z}_7\) is prime, by theorem 23.5 every element is a unit.
+\\
+\\
+Therefore, the units of \(\mathbb{Z}_7\) are \(\{1, 2, 3, 4, 5, 6\}\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 6}
+(a)\textbf{(Eisenstein Criterion)} Let \(p \in \mathbb{Z}\) be a prime. Suppose that \(f(x) = a_nx^n + \dots + a_0\) is in \(\mathbb{Z}[x]\), and \(a_n \not\equiv 0 (mod p)\) but \(a_i \equiv 0 (mod p)\) for all \(i < n\), with  \(a_0 \not\equiv 0 (mod p^2)\). Then \(f(x)\) is irreducible over \(\mathbb{Q}\).
+\\
+\\
+(b) Consider \(30x^8 - 91\).
+\\
+\\
+Since \(91 = 7 \times 13\) and \(30 = 2 \times 3 \times 5\), there is not prime that divides \(91\) and \(30 \not\equiv 0 (mod p^2)\) because \(30 \not\equiv 0 (mod 13^2)\) and \(30 \not\equiv 0 (mod 7^2)\).
+\\
+\\
+Therefore, by the Eisenstein Criterion, \(30x^8 - 91\) is irreducible over \(\mathbb{Q}\) or, in other words, \(30x^8 - 91\) does not have roots in \(\mathbb{Q}\). \(\blacksquare\)
+
+\end{document}

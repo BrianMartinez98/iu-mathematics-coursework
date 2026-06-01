@@ -1,0 +1,272 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{Midterm}
+\author{Brian Martínez}
+\date{March 2026}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Let $\{0, 1\}$ and $\{0, 1, 2, 3\}$ be considered as discrete topological spaces. Prove that $\{0, 1\}^{\omega}$ and $\{0, 1, 2, 3\}^{\omega}$ are homeomorphic to each other.
+\subsection*{Proof}
+Define a function 
+\[
+f : \{0,1\}^{\omega} \to \{0,1,2,3\}^{\omega}
+\]
+as follows.  
+\\
+\\
+Let $x=(x_1,x_2,x_3,\dots)\in\{0,1\}^{\omega}$. For each $k\in\mathbb{N}$ define
+\[
+f(x)_k = 2x_{2k-1} + x_{2k}.
+\]
+Thus each pair $(x_{2k-1},x_{2k})$ determines an element of $\{0,1,2,3\}$ via the correspondence
+\[
+(0,0)\mapsto 0, \quad
+(0,1)\mapsto 1, \quad
+(1,0)\mapsto 2, \quad
+(1,1)\mapsto 3.
+\]
+\textbf{Injectivity.}  
+Suppose $f(x)=f(x')$ for $x,x'\in\{0,1\}^{\omega}$. Then for every $k$,
+\[
+2x_{2k-1}+x_{2k} = 2x'_{2k-1}+x'_{2k}.
+\]
+Since each value in $\{0,1,2,3\}$ corresponds to a unique pair in $\{0,1\}\times\{0,1\}$, it follows that
+\[
+(x_{2k-1},x_{2k})=(x'_{2k-1},x'_{2k})
+\]
+for all $k$. Hence $x_i=x'_i$ for all $i$, so $x=x'$. Therefore $f$ is injective.
+\\
+\\
+\textbf{Surjectivity.}  
+Let $y=(y_1,y_2,y_3,\dots)\in\{0,1,2,3\}^{\omega}$. For each $k$, write $y_k$ in binary as a pair $(a_k,b_k)\in\{0,1\}^2$ according to
+\[
+0=(0,0),\quad
+1=(0,1),\quad
+2=(1,0),\quad
+3=(1,1).
+\]
+Define a sequence $x\in\{0,1\}^{\omega}$ by
+\[
+x_{2k-1}=a_k, \qquad x_{2k}=b_k.
+\]
+Then by construction $f(x)_k=y_k$ for every $k$, so $f(x)=y$. Hence $f$ is surjective.
+\\
+\\
+Thus $f$ is bijective.
+\\
+\\
+\textbf{Continuity.}  
+Since $\{0,1\}$ and $\{0,1,2,3\}$ are discrete spaces, the product topologies on $\{0,1\}^{\omega}$ and $\{0,1,2,3\}^{\omega}$ have bases consisting of cylinder sets determined by finitely many coordinates.
+\\
+\\
+For each $k$, the coordinate function $f(x)_k$ depends only on the two coordinates $x_{2k-1}$ and $x_{2k}$. Therefore the preimage of a basic open set fixing $y_k$ corresponds to fixing the two coordinates $x_{2k-1}$ and $x_{2k}$, which defines a basic open set in $\{0,1\}^{\omega}$. Hence $f$ is continuous.
+\\
+\\
+\textbf{Continuity of the inverse.}  
+Given $y\in\{0,1,2,3\}^{\omega}$, the inverse map recovers the two coordinates $x_{2k-1}$ and $x_{2k}$ from the binary representation of $y_k$. Each coordinate of $f^{-1}(y)$ depends only on a single coordinate $y_k$. Thus the preimage of a basic open set in $\{0,1\}^{\omega}$ is a basic open set in $\{0,1,2,3\}^{\omega}$, and $f^{-1}$ is continuous .
+\\
+\\
+Therefore, $f$ and $f^{-1}$ by Definition 4.1.1 and $f$ is a homeomorphism by Definition 4.3.5. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2}
+Let \( S \) denote the Sierpinski space (see Example 2.4 of the Week 2 Lecture Notes). Let \((X, \mathcal{T})\) be a topological space. Exhibit an explicit bijection of sets between the set \(\mathcal{T}\) of open subsets of \(X\) and the set of continuous functions from \(X\) to \(S\).
+\subsection*{Proof}
+The Sierpinski space \( S \), from 2.2.4, is a topological space with two points, denoted by \( 0 \) and \( 1 \). The open sets in \( S \) are
+\[
+\{\emptyset, \{1\}, \{0, 1\}\}.
+\]
+For each open subset \( U \in \mathcal{T} \), define a function \( f_U: X \to S \) as follows
+\[
+f_U(x) =
+\begin{cases}
+1 & \text{if } x \in U, \\
+0 & \text{if } x \notin U.
+\end{cases}
+\]
+The function \( f_U \) is continuous because the preimage of the open set \(\{1\}\) in \( S \) is \( U \), which is open in \( X \) by Definition 4.1.1. The preimages of the other open sets in \( S \) are
+\[
+f_U^{-1}(\emptyset) = \emptyset, \quad f_U^{-1}(\{0, 1\}) = X,
+\]
+both of which are open in \( X \).
+\\
+\\
+Define a map \(\Phi: \mathcal{T} \to \{ \text{continuous functions from } X \text{ to } S \}\) by
+\[
+\Phi(U) = f_U.
+\]
+Suppose \( U, V \in \mathcal{T} \) and \( U \neq V \). Without loss of generality, assume there exists \( x \in U \) such that \( x \notin V \). Then
+\[
+f_U(x) = 1 \quad \text{and} \quad f_V(x) = 0.
+\]
+Thus, \( f_U \neq f_V \), and \(\Phi\) is injective.
+\\
+\\
+Let \( f: X \to S \) be a continuous function. Define \( U = f^{-1}(\{1\}) \). Since \( f \) is continuous and \(\{1\}\) is open in \( S \), \( U \) is open in \( X \). By construction, \( f = f_U \), so \(\Phi(U) = f\). Thus, \(\Phi\) is surjective.
+\\
+\\
+The map \(\Phi\) is a bijection between the set \(\mathcal{T}\) of open subsets of \(X\) and the set of continuous functions from \(X\) to \(S\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3}
+A countable product of metrizable spaces is metrizable.
+\subsection*{Proof}
+Let $(X_n, d_n)$ be a sequence of metrizable spaces for $n \in \mathbb{N}$. According to Theorem 5.5.3, a basis for the product topology on \( X \) consists of products of basic open sets from each \( X_n \). Specifically, a basic open set in the product topology is of the form
+\[
+X = \prod_{n=1}^{\infty} X_n,
+\]
+First, modify each metric so that it is bounded. Define
+\[
+\rho_n(x, y) = \frac{d_n(x, y)}{1 + d_n(x, y)}.
+\]
+Then $0 \leq \rho_n(x, y) < 1$, and $\rho_n$ induces the same topology on $X_n$ as $d_n$.
+\\
+\\
+Now, define a function $d: X \times X \to \mathbb{R}$ by
+\[
+d(x, y) = \sum_{n=1}^{\infty} \frac{1}{2^n} \rho_n(x_n, y_n),
+\]
+where $x = (x_1, x_2, \ldots)$ and $y = (y_1, y_2, \ldots)$.
+\\
+\\
+Since $0 \leq \rho_n(x_n, y_n) < 1$, we have
+\[
+0 \leq \frac{1}{2^n} \rho_n(x_n, y_n) \leq \frac{1}{2^n}.
+\]
+Because the series $\sum_{n=1}^{\infty} \frac{1}{2^n}$ converges since it is a geometric sequence and $|\frac{1}{2^n}| = |r| < 1$ and the series defining $d(x, y)$ converges for all $x, y \in X$. Thus, $d$ is well-defined.
+\\
+\\
+We now verify that $d$ is a metric using Definition 2.1.1
+\begin{itemize}
+    \item \textbf{Positivity:} Each term in the series is non-negative, so $d(x, y) \geq 0$.
+
+    \item \textbf{Identity of indiscernibles:} If $d(x, y) = 0$, then every term in the series must be zero. Hence $\rho_n(x_n, y_n) = 0$ for all $n$, which implies $x_n = y_n$ for all $n$. Therefore, $x = y$.
+
+    \item \textbf{Symmetry:} Since each $\rho_n$ is symmetric,
+    \[
+    \rho_n(x_n, y_n) = \rho_n(y_n, x_n),
+    \]
+    so $d(x, y) = d(y, x)$.
+
+    \item \textbf{Triangle inequality:} For any $x, y, z \in X$,
+    \[
+    \rho_n(x_n, z_n) \leq \rho_n(x_n, y_n) + \rho_n(y_n, z_n),
+    \]
+    because $\rho_n$ is a metric. Multiplying by $2^{-n}$ and summing over $n$ gives
+    \[
+    d(x, z) \leq d(x, y) + d(y, z).
+    \]
+\end{itemize}
+Thus, $d$ is a metric on $X$.
+\\
+\\
+Finally, we show that the topology induced by $d$ coincides with the product topology.
+\\
+\\
+If $x \in X$ and $\varepsilon > 0$, choose $N$ such that
+\[
+\sum_{n > N} \frac{1}{2^n} < \frac{\varepsilon}{2}.
+\]
+Then, for each \( n \leq N \), choose \( \delta_n \) such that \( \rho_n(x_n, y_n) < \delta_n \) implies \( \frac{1}{2^n} \rho_n(x_n, y_n) < \frac{\varepsilon}{2N} \). This ensures that \( d(x, y) < \varepsilon \).
+\\
+\\
+The open ball \( B_d(x, \varepsilon) \) contains a basic open set of the product topology, and conversely, every basic open set of the product topology contains an open ball \( B_d(x, \varepsilon) \) for some \( \varepsilon > 0 \).
+\\
+\\
+Therefore, the metric $d$ induces the product topology on $X$.
+\\
+\\
+Hence, the countable product $\prod_{n=1}^{\infty} X_n$ is metrizable. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 4}
+Let $A$ and $B$ be nonempty subsets of $\mathbb{R}^2$. Give an example to show that $A \cup B$ can be connected while $A \cap B = \emptyset$ and neither $A$ nor $B$ is connected.
+
+\subsection*{Proof}
+Define
+\[
+A = \bigcup_{n=1}^{\infty} \left( \left\{\frac{1}{n}\right\} \times [0,1] \right)
+\]
+and
+\[
+B = \left( \{0\} \times [0,1] \right) \setminus \left\{\left(0,\tfrac12\right)\right\}.
+\]
+First observe that $A \cap B = \emptyset$.  
+Indeed, every point of $A$ has $x$-coordinate $x = \frac{1}{n} > 0$, while every point of $B$ has $x$-coordinate $0$. Therefore the two sets do not intersect.
+\\
+\\
+Next we show that $A$ is not connected. The set $A$ is the union of the vertical segments
+\[
+\left\{\frac{1}{n}\right\} \times [0,1], \qquad n \in \mathbb{N}.
+\]
+Each segment is connected, but they are separated from one another by a positive horizontal distance in $\mathbb{R}^2$. Hence their union is not connected.
+\\
+\\
+Now consider $B$. Removing the point $\left(0,\tfrac12\right)$ splits the vertical segment into two disjoint pieces
+\[
+B = (\{0\}\times[0,\tfrac12)) \cup (\{0\}\times(\tfrac12,1]).
+\]
+These two sets are separated in the subspace topology, so $B$ is not connected.
+\\
+\\
+Finally we consider the union $A \cup B$. The vertical segments of $A$ lie at $x=\frac{1}{n}$ and accumulate toward the line $x=0$. Since $B$ contains the line $\{0\}\times[0,1]$ except for one point, every neighborhood of points in $B$ contains points of $A$. Consequently the set $A \cup B$ cannot be separated into two disjoint open subsets. Therefore, by Definition 8.1.1, $A \cup B$ is connected.
+\\
+\\
+Thus we have constructed sets $A$ and $B$ such that
+\[
+A \cap B = \emptyset
+\]
+Therefore, according to Definition 8.1.1, neither $A$ nor $B$ is connected, and yet $A \cup B$ is connected. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 5}
+Let \( S^1 \subseteq \mathbb{C} \) be the unit circle in the complex plane with the subspace topology (i.e., the open sets of \( S^1 \) are open arcs or all of \( S^1 \)). Consider the map \( \exp: \mathbb{R} \to S^1 \) given by \( t \mapsto e^{it} \). Show that \( \exp \) induces a homeomorphism from the quotient space \( \mathbb{R}/\sim \) to \( S^1 \), where \( \sim \) is the equivalence relation \( t \sim t' \) if and only if \( t - t' \in 2\pi\mathbb{Z} \). For this problem, you may assume without proof that \( \exp((a, b)) \) is an open arc.
+\subsection*{Proof}
+The equivalence relation \( \sim \) is defined by
+\[
+t \sim t' \text{ if and only if } t - t' \in 2\pi\mathbb{Z}.
+\]
+The quotient space \( \mathbb{R}/\sim \) is the space obtained by identifying all points \( t \) and \( t' \) such that \( t \sim t' \).
+\\
+\\
+Let \( \pi: \mathbb{R} \to \mathbb{R}/\sim \) be the canonical projection map that sends each \( t \in \mathbb{R} \) to its equivalence class \( [t] \). Define the function \( \tilde{\exp}: \mathbb{R}/\sim \to S^1 \) by
+\[
+\tilde{\exp}([t]) = \exp(t).
+\]
+Suppose \( t \sim t' \). Then \( t - t' \in 2\pi\mathbb{Z} \), so
+\[
+\exp(t) = \exp(t + 2\pi k) = \exp(t') \quad \text{for some } k \in \mathbb{Z}.
+\]
+Thus, \( \tilde{\exp} \) is well-defined because it does not depend on the choice of representative \( t \) of the equivalence class \( [t] \).
+\\
+\\
+Now, consider
+\begin{itemize}
+    \item \textbf{Injectivity:} Suppose \( \tilde{\exp}([t]) = \tilde{\exp}([t']) \). Then \( \exp(t) = \exp(t') \), which implies \( t \sim t' \), so \( [t] = [t'] \).
+    \item \textbf{Surjectivity:} For any \( z \in S^1 \), there exists \( t \in \mathbb{R} \) such that \( \exp(t) = z \). Thus, \( \tilde{\exp}([t]) = z \).
+\end{itemize}
+The function \( \pi: \mathbb{R} \to \mathbb{R}/\sim \) is continuous by the definition of the quotient topology, as \( U \subseteq \mathbb{R}/\sim \) is open if and only if \( \pi^{-1}(U) \) is open in \( \mathbb{R} \). Moreover, \( \pi \) is a quotient map because it is surjective and the quotient topology is defined such that \( U \subseteq \mathbb{R}/\sim \) is open if and only if \( \pi^{-1}(U) \) is open in \( \mathbb{R} \).
+\\
+\\
+The function \( \tilde{\exp} \) is continuous because \( \tilde{\exp} \circ \pi = \exp \) is continuous, and by Theorem 6.5.1, since \( \pi \) is a quotient map and \( \exp \) is constant on the fibers of \( \pi \), \( \tilde{\exp} \) is continuous.
+\\
+\\
+Since \( \exp \) is open and \( \pi \) is a quotient map, by Theorem 6.5.1, \( \tilde{\exp} \) is also open.
+\\
+\\
+Therefore, \( \tilde{\exp} \) is a bijective, continuous, and open map, hence a homeomorphism. \(\blacksquare\)
+
+
+\end{document}

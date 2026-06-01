@@ -1,0 +1,118 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\pagestyle{empty}
+\begin{document}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+\usepackage{amsthm}
+\usepackage{geometry}
+\geometry{
+ a4paper,
+ total={170mm,257mm},
+ left=20mm,
+ top=20mm,
+}
+
+Here is an example that may help to visualize the statement 
+\[
+I \subseteq \sqrt{J} \;\Rightarrow\; I^m \subseteq J.
+\]
+
+Let \(R = k[x,y]\), and consider the ideals
+\[
+I = \langle x, y \rangle, 
+\qquad
+J = \langle x^4, y^3 \rangle.
+\]
+
+Geometrically, both ideals vanish at the origin \((0,0)\), but \(J\) does so with higher multiplicity.
+Indeed,
+\[
+\sqrt{J} = \langle x, y \rangle = I,
+\]
+so the hypothesis \(I \subseteq \sqrt{J}\) is satisfied.
+
+Although neither \(x\) nor \(y\) belongs to \(J\), sufficiently high powers of them do:
+\[
+x^4 \in J, \qquad y^3 \in J.
+\]
+This reflects the idea that elements of \(I\) may fail to lie in \(J\) individually, but become elements of \(J\) after taking enough powers.
+
+The theorem asserts that this phenomenon extends to the whole ideal:
+after taking a high enough power \(I^m\), every element of \(I^m\) must lie in \(J\).
+In this example, increasing the power of \(I\) forces every product of generators
+to accumulate enough multiplicity in either \(x\) or \(y\) to land inside \(J\).
+
+This illustrates how containment in the radical guarantees containment of a suitable power,
+even though no uniform exponent works at the level of individual generators.
+
+\newpage
+
+
+
+
+\section*{Sistema de Ecuaciones y el Ideal $I$}
+
+Consideremos el siguiente sistema en $\mathbb{C}[x, y, z]$:
+$$
+\begin{aligned}
+x^2 + y^2 + z^2 &= 1 \\
+xyz &= 1
+\end{aligned}
+$$
+Sea $I$ el ideal generado por los polinomios correspondientes:
+$$I = \langle x^2 + y^2 + z^2 - 1, xyz - 1 \rangle$$
+Utilizamos el orden lexicográfico $x > y > z$.
+
+\subsection*{Apartado a: Ideales de Eliminación (Teorema de Eliminación)}
+
+[cite_start]La base de Gröbner $G$ de $I$ con respecto a $x > y > z$ nos da los ideales de eliminación[cite: 114].
+\begin{enumerate}
+    \item El ideal de eliminación $I_1 = I \cap \mathbb{C}[y, z]$ es generado por un polinomio de grado 4 en $y$:
+    [cite_start]$$I_1 = \langle g_1 \rangle, \quad \text{donde } g_1 = y^4z^2 + y^2z^4 - y^2z^2 + 1$$ [cite: 113, 114]
+    \item El ideal de eliminación $I_2 = I \cap \mathbb{C}[z]$ resulta ser el ideal nulo:
+    [cite_start]$$I_2 = \{0\}$$ [cite: 114]
+\end{enumerate}
+
+[cite_start]\paragraph{Soluciones Parciales:} Dado que $I_2 = \{0\}$, la variedad $\mathbf{V}(I_2)$ es $\mathbb{C}$[cite: 116]. Esto significa que **cualquier valor $c \in \mathbb{C}$ es una solución parcial para $z$**.
+
+\subsection*{Apartado b: Aplicación del Teorema de Extensión}
+
+[cite_start]Se extiende la solución parcial $c \in \mathbf{V}(I_2)$ a una solución completa $(a, b, c) \in \mathbf{V}(I)$ mediante dos pasos sucesivos[cite: 118]:
+
+\subsubsection*{Paso 1: Extensión de $z$ a $(y, z)$}
+
+Buscamos extender $z=c$ a una solución parcial $(b, c) \in \mathbf{V}(I_1)$, usando $g_1$.
+\begin{itemize}
+    \item Se considera $g_1$ como un polinomio en la variable a extender, $y$:
+    $$g_1 = (\mathbf{z^2})y^4 + (z^4 - z^2)y^2 + 1$$
+    [cite_start]\item El coeficiente principal (Leading Coefficient) de $y$ en $g_1$ es $c_1 = \mathbf{z^2}$[cite: 122].
+    \item El Teorema de Extensión establece que la extensión \textbf{falla} solo si el coeficiente principal $c_1$ se anula al evaluar $z=c$.
+    \item $\mathbf{V}(c_1) = \mathbf{V}(z^2) = \{0\}$.
+    [cite_start]\item Por lo tanto, la extensión de $z=c$ a $y$ es exitosa \textbf{siempre que $c \neq 0$}[cite: 122].
+\end{itemize}
+
+\subsubsection*{Paso 2: Extensión de $(y, z)$ a $(x, y, z)$}
+
+Buscamos extender la solución parcial $(b, c) \in \mathbf{V}(I_1)$ a una solución completa $(a, b, c) \in \mathbf{V}(I)$, usando los generadores originales en $I$.
+\begin{itemize}
+    [cite_start]\item Los generadores son $f_1 = x^2 + y^2 + z^2 - 1$ y $f_2 = xyz - 1$[cite: 125].
+    [cite_start]\item Los coeficientes principales de $x$ son[cite: 125]:
+    \begin{itemize}
+        \item $c'_1 = \mathbf{1}$ (de $f_1 = \mathbf{1} \cdot x^2 + \dots$).
+        \item $c'_2 = \mathbf{yz}$ (de $f_2 = \mathbf{yz} \cdot x - 1$).
+    \end{itemize}
+    [cite_start]\item Dado que uno de los coeficientes principales es una **constante no nula** ($c'_1 = 1$), este coeficiente nunca se anula al evaluar en la solución parcial $(b, c)$[cite: 126].
+    [cite_start]\item Por lo tanto, el Teorema de Extensión garantiza que la solución $x=a$ siempre existe[cite: 126].
+\end{itemize}
+
+\paragraph{Conclusión Final:}
+[cite_start]Todas las soluciones parciales $c \in \mathbb{C}$ **excepto $c=0$** extienden a soluciones completas en $\mathbf{V}(I)$[cite: 127].
+
+\subsection*{Observación sobre el caso de fallo ($c=0$)}
+\begin{itemize}
+    [cite_start]\item El único caso donde falla la extensión es cuando $z=0$[cite: 122].
+    \item Si $z=0$, la ecuación $xyz=1$ se convierte en $xy(0)=1$, es decir, $0=1$, lo cual es una contradicción. [cite_start]Por lo tanto, no hay soluciones en $\mathbf{V}(I)$ que tengan $z=0$[cite: 122].
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,66 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{mathrsfs}
+
+\title{HW2 Honors}
+\author{Brian Martínez}
+
+\begin{document}
+
+\maketitle
+
+\section{Section 5.5}
+
+\subsection*{Problem 5.5.5}
+Let $(X_1, d_1)$ and $(X_2, d_2 )$ be metric spaces and let $f : X_1 \to X_2$. Then $f$ is continuous on $X_1$ iff $f^{–1}(G )$ is an open set in $X_1$ whenever $G$ is an open set in $X_2$.
+\subsection*{Proof}
+We prove the statement in two directions
+
+\subsubsection*{(1) \( \Rightarrow \) Direction: If \( f \) is continuous, then \( f^{-1}(G) \) is open for every open set \( G \subseteq X_2 \).}
+
+By definition, \( f \) is continuous at a point \( x_0 \in X_1 \) if for every open set \( V \subseteq X_2 \) containing \( f(x_0) \), there exists an open neighborhood \( U \subseteq X_1 \) of \( x_0 \) such that \( f(U) \subseteq V \). This means that for every \( x_0 \in X_1 \) and every open set \( G \subseteq X_2 \) containing \( f(x_0) \), there exists an open set \( U \subseteq X_1 \) containing \( x_0 \) such that \( f(U) \subseteq G \).
+\\
+\\
+Now, let \( G \) be any open set in \( X_2 \). We need to show that \( f^{-1}(G) \) is open in \( X_1 \). Consider any point \( x_0 \in f^{-1}(G) \). By the continuity of \( f \) at \( x_0 \), there exists an open set \( U \subseteq X_1 \) containing \( x_0 \) such that \( f(U) \subseteq G \). Thus, \( U \subseteq f^{-1}(G) \), showing that every point in \( f^{-1}(G) \) has an open neighborhood contained within \( f^{-1}(G) \). Therefore, \( f^{-1}(G) \) is open in \( X_1 \).
+
+\subsubsection*{(2) \( \Leftarrow \) Direction: If \( f^{-1}(G) \) is open for every open set \( G \subseteq X_2 \), then \( f \) is continuous.}
+
+We need to show that \( f \) is continuous at each point \( x_0 \in X_1 \). Let \( G \subseteq X_2 \) be an open set containing \( f(x_0) \). By assumption, \( f^{-1}(G) \) is open in \( X_1 \), and since \( f(x_0) \in G \), we have \( x_0 \in f^{-1}(G) \). Thus, there exists an open neighborhood \( U \subseteq X_1 \) of \( x_0 \) such that \( U \subseteq f^{-1}(G) \). This implies that \( f(U) \subseteq G \), which shows that \( f \) is continuous at \( x_0 \).
+\\
+\\
+Since \( x_0 \) was arbitrary, \( f \) is continuous on \( X_1 \).
+
+\newpage
+\subsection*{Problem 5.5.7}
+Let $f$ be a continuous real-valued function defined on a metric space $(X, d )$, and let $D$ be a compact subset of $X$. Then $f$ assumes maximum and minimum values on $D$.
+\subsection*{Proof}
+Since \( D \) is compact and \( f \) is continuous, it follows that \( f \) is \textbf{bounded} on \( D \).
+\\
+\\
+Therefore, there exist real numbers \( m \) and \( M \) such that
+\[
+m \leq f(x) \leq M \quad \text{for all} \, x \in D.
+\]
+Since \( f \) is continuous and \( D \) is compact, the function \( f \) attains its \textbf{maximum} and \textbf{minimum} on \( D \)
+\\
+\\
+Let \( x_{\text{max}} \in D \) be a point where \( f(x_{\text{max}}) = \max_{x \in D} f(x) \), i.e., \( f(x_{\text{max}}) = M \).
+\\
+\\
+Let \( x_{\text{min}} \in D \) be a point where \( f(x_{\text{min}}) = \min_{x \in D} f(x) \), i.e., \( f(x_{\text{min}}) = m \).
+\\
+\\
+Thus, we conclude that \( f \) attains its maximum and minimum values on the compact set \( D \).
+\\
+\\
+We have shown that if \( f \) is continuous and \( D \) is a compact subset of \( X \), then \( f \) attains both its maximum and minimum on \( D \). That is, there exist points \( x_{\text{max}} \in D \) and \( x_{\text{min}} \in D \) such that
+\[
+f(x_{\text{max}}) = \max_{x \in D} f(x) \quad \text{and} \quad f(x_{\text{min}}) = \min_{x \in D} f(x).
+\]
+
+\end{document}

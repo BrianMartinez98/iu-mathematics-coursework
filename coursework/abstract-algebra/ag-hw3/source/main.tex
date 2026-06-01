@@ -1,0 +1,104 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+\title{HW3}
+\author{Brian Martínez}
+\date{Sep 2025}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Let \(I \subseteq k[x_1, \ldots, x_n]\) be an ideal and let \(f_1, \ldots, f_s \in k[x_1, \ldots, x_n]\). Prove that:
+\[
+f_1, \ldots, f_s \in I \quad \text{if and only if} \quad \langle f_1, \ldots, f_s \rangle \subseteq I.
+\]
+\subsection*{Proof}
+\textbf{First Direction: If \(f_1, \ldots, f_s \in I\), then \(\langle f_1, \ldots, f_s \rangle \subseteq I\)}
+\\
+\\
+Assume that \(f_1, \ldots, f_s \in I\). We want to show that \(\langle f_1, \ldots, f_s \rangle \subseteq I\).
+\\
+\\
+Let \(f\) be an arbitrary element of \(\langle f_1, \ldots, f_s \rangle\). By Definition 1.4-2, \(f\) can be expressed as:
+\[
+f = \sum_{i=1}^s h_i f_i,
+\]
+where \(h_i \in k[x_1, \ldots, x_n]\) for each \(i\).
+\\
+\\
+Since \(f_i \in I\) and \(I\) is an ideal, \(h_i f_i \in I\) (because ideals are closed under multiplication by elements of the ring).
+\\
+\\
+Additionally, the sum of elements in \(I\) is also in \(I\) (because ideals are closed under addition, Definition 1.4-1). Therefore, \(f \in I\).
+\\
+\\
+Since \(f\) is an arbitrary element of \(\langle f_1, \ldots, f_s \rangle\), we conclude that \(\langle f_1, \ldots, f_s \rangle \subseteq I\).
+\\
+\\
+\textbf{Second Direction: If \(\langle f_1, \ldots, f_s \rangle \subseteq I\), then \(f_1, \ldots, f_s \in I\)}
+\\
+\\
+Assume that \(\langle f_1, \ldots, f_s \rangle \subseteq I\). We want to show that \(f_1, \ldots, f_s \in I\).
+\\
+\\
+For each \(i\) (where \(1 \leq i \leq s\)), consider the polynomial \(f_i\). We can express \(f_i\) as a linear combination of \(f_1, \ldots, f_s\) where the coefficient of \(f_i\) is 1 and the other coefficients are 0. Specifically
+\[
+f_n = 0 \cdot f_1 + \cdots + 1 \cdot f_n + \cdots + 0 \cdot f_s.
+\]
+For some \(n \in \{1, \dots , s\}\)
+\\
+\\
+Since \(\langle f_1, \ldots, f_s \rangle \subseteq I\), any linear combination of \(f_1, \ldots, f_s\) is in \(I\) (Definition 1.4-1). In particular, \(f_i\) is a linear combination of \(f_1, \ldots, f_s\), therefore \(f_i \in I\).
+\\
+\\
+Since this holds for each \(i\), we conclude that \(f_1, \ldots, f_s \in I\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2}
+Show that \( \mathbf{I}(\mathbf{V}(x^n, y^m)) = \langle x, y \rangle \) for any \( n, m \in \mathbb{N} \).
+
+\subsection*{Solution}
+We want to show that \( \mathbf{I}(\mathbf{V}(x^n, y^m)) = \langle x, y \rangle \) for any \( n, m \in \mathbb{N} \).
+\\
+\\
+The affine variety \( \mathbf{V}(x^n, y^m) \) is given by
+\[
+\mathbf{V}(x^n, y^m) = \{ (a, b) \in k^2 \mid a^n = 0 \text{ and } b^m = 0 \} = \{ (0, 0) \}.
+\]
+This is because \( a^n = 0 \) implies \( a = 0 \) and \( b^m = 0 \) implies \( b = 0 \) in a field \( k \)).
+\\
+\\
+The ideal of the variety \( \mathbf{I}(\mathbf{V}(x^n, y^m)) \) is
+\[
+\mathbf{I}(\mathbf{V}(x^n, y^m)) = \{ f \in k[x, y] \mid f(0, 0) = 0 \}.
+\]
+According to Definition 1.4-5, this is the set of all polynomials that vanish at the origin.
+
+\subsubsection*{Inclusion \( \mathbf{I}(\mathbf{V}(x^n, y^m)) \subseteq \langle x, y \rangle \)}
+Any polynomial \( f(x, y) \) that vanishes at \( (0, 0) \) has no constant term, so it can be written as:
+\[
+f(x, y) = a(x, y)x + b(x, y)y,
+\]
+where \( a(x, y) \) and \( b(x, y) \) are polynomials in \( k[x, y] \). Therefore, \( f(x, y) \in \langle x, y \rangle \) (as per the example in Section 1.4).
+
+\subsubsection*{Inclusion \( \langle x, y \rangle \subseteq \mathbf{I}(\mathbf{V}(x^n, y^m)) \)}
+Any polynomial in \( \langle x, y \rangle \) is of the form \( g(x, y) = a(x, y)x + b(x, y)y \). Evaluating at \( (0, 0) \):
+\[
+g(0, 0) = a(0, 0) \cdot 0 + b(0, 0) \cdot 0 = 0.
+\]
+Thus, \( g(x, y) \in \mathbf{I}(\mathbf{V}(x^n, y^m)) \) (as per Lemma 1.4-6).
+
+Since both inclusions show that:
+\[
+\mathbf{I}(\mathbf{V}(x^n, y^m)) = \langle x, y \rangle. \quad \blacksquare
+\]
+
+
+\end{document}

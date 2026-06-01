@@ -1,0 +1,74 @@
+\documentclass{article}
+\usepackage{amsmath}
+
+\begin{document}
+
+\subsection*{Module 7 - Question 4}
+
+A tank contains 200 gallons of liquid. Initially, the tank contains pure water. At time \( t = 0 \), brine containing 3 lb/gal of salt begins to pour into the tank at a rate of 2 gal/min, and the well-stirred mixture is allowed to drain away at the same rate. How many minutes must elapse before there are 100 lb of salt in the tank?
+\subsection*{Solution}
+Let \( S(t) \) be the amount of salt in the tank at time \( t \).
+\\
+\\
+Brine enters at 2 gal/min with a concentration of 3 lb/gal.  
+\[
+\text{Inflow rate} = 2 \, \text{gal/min} \times 3 \, \text{lb/gal} = 6 \, \text{lb/min}
+\] 
+The mixture drains at 2 gal/min, and the salt concentration in the tank at time \( t \) is \( \frac{S(t)}{200} \) lb/gal.  
+\[
+\text{Outflow rate} = 2 \, \text{gal/min} \times \frac{S(t)}{200} \, \text{lb/gal} = \frac{S(t)}{100} \, \text{lb/min}
+\]
+The rate of change of salt in the tank is:  
+\[
+\frac{dS}{dt} = 6 - \frac{S(t)}{100}
+\]
+The equation is linear and can be written as:  
+\[
+\frac{dS}{dt} + \frac{S(t)}{100} = 6
+\]
+Therefore, the integrating factor is
+\[
+\mu(t) = e^{\int \frac{1}{100} dt} = e^{t/100}
+\]
+Multiply both sides by \( \mu(t) \) 
+\[
+e^{t/100} \frac{dS}{dt} + \frac{e^{t/100} S(t)}{100} = 6 e^{t/100}
+\]  
+The left side is the derivative of \( S(t) e^{t/100} \):  
+\[
+\frac{d}{dt} \left( S(t) e^{t/100} \right) = 6 e^{t/100}
+\]
+Integrate both sides
+\[
+S(t) e^{t/100} = \int 6 e^{t/100} dt = 600 e^{t/100} + C
+\]
+Solve for \( S(t) \):  
+\[
+S(t) = 600 + C e^{-t/100}
+\]
+Apply the initial condition \( S(0) = 0 \)
+\[
+0 = 600 + C \implies C = -600
+\]  
+Thus, the solution is:  
+\[
+S(t) = 600 \left( 1 - e^{-t/100} \right)
+\]
+Set \( S(t) = 100 \) and solve for \( t \):  
+\[
+100 = 600 \left( 1 - e^{-t/100} \right)
+\]  
+\[
+\frac{100}{600} = 1 - e^{-t/100} \implies e^{-t/100} = \frac{5}{6}
+\]  
+Take the natural logarithm of both sides:  
+\[
+-\frac{t}{100} = \ln \left( \frac{5}{6} \right) \implies t = -100 \ln \left( \frac{5}{6} \right)
+\]  
+\[
+t \approx 18.23 \, \text{minutes}
+\]
+Approximately \( \boxed{18.23} \) minutes must elapse before there are 100 lb of salt in the tank.
+
+
+\end{document}

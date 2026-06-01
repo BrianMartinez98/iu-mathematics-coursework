@@ -1,0 +1,343 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+\title{HW5 Second Draft}
+\author{Brian Martínez}
+\date{Feb 2025}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Determine whether the set \(F = \{a + b \sqrt{2} | a, b \in \mathbb{Q}\}\) is a vector space over \(\mathbb{Q}\). If it is, find a basis for \(F\) over \(\mathbb{Q}\).
+\subsection*{Proof:}
+We verify that \(F\) satisfies the vector space axioms over \(\mathbb{Q}\).
+
+\subsection*{1. Closure under Addition}
+Let \( v_1, v_2 \in F \), where \( v_1 = a_1 + b_1 \sqrt{2} \) and \( v_2 = a_2 + b_2 \sqrt{2} \) with \( a_1, a_2, b_1, b_2 \in \mathbb{Q} \). Then,
+
+\[
+v_1 + v_2 = (a_1 + b_1 \sqrt{2}) + (a_2 + b_2 \sqrt{2}) = (a_1 + a_2) + (b_1 + b_2) \sqrt{2}.
+\]
+
+Since \( a_1 + a_2 \in \mathbb{Q} \) and \( b_1 + b_2 \in \mathbb{Q} \), it follows that \( v_1 + v_2 \in F \), proving closure under addition.
+
+\subsection*{2. Existence of Additive Identity}
+The element \( 0 = 0 + 0 \sqrt{2} \in F \) serves as the additive identity, since for any \( v = a + b\sqrt{2} \in F \),
+
+\[
+v + 0 = a + b\sqrt{2} + 0 = a + b\sqrt{2} = v.
+\]
+
+\subsection*{3. Existence of Additive Inverses}
+For any \( v = a + b \sqrt{2} \in F \), its additive inverse is \(-v = -a - b \sqrt{2} \), which is also in \(F\) because \( -a, -b \in \mathbb{Q} \). Thus, every element has an additive inverse in \(F\).
+
+\subsection*{4. Closure under Scalar Multiplication}
+Let \( r \in \mathbb{Q} \) and \( v = a + b \sqrt{2} \in F \). Then,
+
+\[
+r v = r (a + b\sqrt{2}) = r a + (r b) \sqrt{2}.
+\]
+
+Since \( r a, r b \in \mathbb{Q} \), we conclude that \( r v \in F \), proving closure under scalar multiplication.
+
+\subsection*{5. Verification of Vector Space Axioms}
+The remaining axioms (associativity, commutativity, distributivity, and identity for scalar multiplication) hold because \(F\) inherits these properties from \(\mathbb{Q}[\sqrt{2}]\), which satisfies the vector space properties over \(\mathbb{Q}\).
+
+\subsection*{6. Finding a Basis for \( F \) over \( \mathbb{Q} \)}
+Consider the set \( B = \{1, \sqrt{2}\} \). We show that it is a basis for \( F \):
+\\
+\\
+\textbf{Linear Independence:} Suppose \( c_1, c_2 \in \mathbb{Q} \) satisfy
+    \[
+    c_1 \cdot 1 + c_2 \cdot \sqrt{2} = 0.
+    \]
+    Since \( \sqrt{2} \) is irrational, the only solution is \( c_1 = 0 \) and \( c_2 = 0 \), proving linear independence.
+\\
+\\
+\textbf{Spanning Property:} Any element of \( F \) can be written as \( a + b \sqrt{2} \), which is a linear combination of \( 1 \) and \( \sqrt{2} \) with coefficients \( a, b \in \mathbb{Q} \).
+\\
+\\
+Since \( B \) is a linearly independent spanning set, it forms a basis for \( F \) over \( \mathbb{Q} \). Thus, the dimension of \( F \) over \( \mathbb{Q} \) is \(2\).
+\\
+\\
+By Definition 33.1, \( F \) is a vector space over \( \mathbb{Q} \), and a basis for \( F \) over \( \mathbb{Q} \) is \( \{1, \sqrt{2}\} \). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2}
+Let \(F\) be a field. Find a basis for the vector space \(F^4 = \{(a, b, c, d) : a, b, c, d \in F\}\) over \(F\). Justify your answer.
+\subsection*{Sol:}
+We need to find a basis for the vector space \( F^4 = \{(a, b, c, d) \mid a, b, c, d \in F\} \) over the field \( F \).
+\\
+\\
+The space \( F^4 \) consists of all 4-tuples \( (a, b, c, d) \), where each component belongs to the field \( F \).
+\\
+\\
+We seek a basis, which is a linearly independent set of vectors that spans \( F^4 \).
+\\
+\\
+A natural choice for a basis consists of the unit vectors
+
+\[
+e_1 = (1,0,0,0), \quad e_2 = (0,1,0,0), \quad e_3 = (0,0,1,0), \quad e_4 = (0,0,0,1)
+\]
+
+Any vector \( (a, b, c, d) \) in \( F^4 \) can be expressed as a linear combination
+
+\[
+(a, b, c, d) = a(1,0,0,0) + b(0,1,0,0) + c(0,0,1,0) + d(0,0,0,1)
+\]
+
+Since these four vectors are linearly independent and span \( F^4 \), by Definition 33.12, they form a basis.
+\\
+\\
+The basis for \( F^4 \) over \( F \) is:
+
+\[
+\{(1,0,0,0), (0,1,0,0), (0,0,1,0), (0,0,0,1)\}
+\] \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3}
+Prove that if \(V\) is a finite-dimensional vector space over a field \(F\), then a subset \(\{\beta_1, \dots , \beta_n\}\) of \(V\) is a basis for \(V\) over \(F\) if and only if every vector in \(V\) can be expressed uniquely as a linear combination of the \(\beta_i\).
+\subsection*{Proof}
+(→) First Direction: If Every Vector Can Be Expressed Uniquely, by Definition 33.12, the Set is a Basis
+\\
+\\
+By Definition 33.6, every vector \( v \in V \) can be uniquely written as a linear combination of \( \beta_1, \beta_2, \dots, \beta_n \), there exist unique scalars \( c_1, c_2, \dots, c_n \) such that
+
+\[
+v = c_1\beta_1 + c_2\beta_2 + \dots + c_n\beta_n.
+\]
+
+
+Since every vector in \( V \) can be written as a linear combination of \( \beta_1, \beta_2, \dots, \beta_n \), the set \( \{\beta_1, \beta_2, \dots, \beta_n\} \) spans \( V \).
+\\
+\\
+Suppose there is a linear dependence among the basis vectors
+
+\[
+a_1\beta_1 + a_2\beta_2 + \dots + a_n\beta_n = 0
+\]
+
+for some scalars \( a_1, a_2, \dots, a_n \in F \).
+\\
+\\
+Since we assumed uniqueness, the only way this sum can be equal to the zero vector is if all the coefficients are zero
+
+\[
+a_1 = a_2 = \dots = a_n = 0.
+\]
+
+Thus, by Definition 33.10, \( \{\beta_1, \beta_2, \dots, \beta_n\} \) is linearly independent.
+\\
+\\
+Since the set is both spanning and linearly independent, it forms a basis for \( V \).
+
+(←) Second Direction: If the Set is a Basis, Then Every Vector Has a Unique Representation
+\\
+\\
+The set \( \{\beta_1, \beta_2, \dots, \beta_n\} \) is a basis of \( V \). This means
+\\
+\\
+
+It is spanning Every \( v \in V \) can be written as a linear combination of \( \beta_1, \beta_2, \dots, \beta_n \).
+\\
+\\
+Suppose a vector \( v \in V \) has two different representations
+
+\[
+v = c_1\beta_1 + c_2\beta_2 + \dots + c_n\beta_n
+\]
+
+and
+
+\[
+v = d_1\beta_1 + d_2\beta_2 + \dots + d_n\beta_n.
+\]
+
+Subtracting these two equations
+
+\[
+(c_1 - d_1)\beta_1 + (c_2 - d_2)\beta_2 + \dots + (c_n - d_n)\beta_n = 0.
+\]
+
+By Definition 33.10, since \( \{\beta_1, \beta_2, \dots, \beta_n\} \) is linearly independent, the only solution to this equation is:
+
+\[
+c_1 - d_1 = 0, \quad c_2 - d_2 = 0, \quad \dots, \quad c_n - d_n = 0.
+\]
+
+Thus, \( c_i = d_i \) for all \( i \), proving that the representation is \textbf{unique}.
+\\
+\\
+If every vector in \( V \) can be uniquely written as a linear combination of the set, by Definition 33.12, the set is a basis.
+\\
+\\
+If the set is a basis, then every vector in \( V \) has a unique representation. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 4}
+Prove that every finite-dimensional vector space \(V\) of dimension \(n\) over a field \(F\) is isomorphic to the vector space \(F^n\) of Exercise 19.
+\subsection*{Proof}
+Since \( V \) has dimension \( n \), there exists a basis \( \{v_1, v_2, \dots, v_n\} \) of \( V \).  
+This means that every vector \( v \in V \) can be uniquely written as
+
+\[
+v = c_1 v_1 + c_2 v_2 + \dots + c_n v_n, \quad \text{where } c_i \in F.
+\]
+
+Define a function \( \phi: V \to F^n \) by:
+
+\[
+\phi(v) = (c_1, c_2, \dots, c_n),
+\]
+
+where \( (c_1, c_2, \dots, c_n) \) are the unique coordinates of \( v \) with respect to the basis \( \{v_1, v_2, \dots, v_n\} \).
+\\
+\\
+To be a valid isomorphism, \( \phi \) must preserve vector space operations.
+\\
+\\
+Let \( v, w \in V \) with coordinate representations:
+
+\[
+v = c_1 v_1 + \dots + c_n v_n, \quad w = d_1 v_1 + \dots + d_n v_n.
+\]
+
+Then,
+
+\[
+v + w = (c_1 + d_1)v_1 + \dots + (c_n + d_n)v_n.
+\]
+
+Applying \( \phi \),
+
+\[
+\phi(v + w) = (c_1 + d_1, \dots, c_n + d_n).
+\]
+
+\[
+\phi(v) + \phi(w) = (c_1, \dots, c_n) + (d_1, \dots, d_n) = (c_1 + d_1, \dots, c_n + d_n).
+\]
+
+Now, for any \( \lambda \in F \),
+
+\[
+\lambda v = (\lambda c_1)v_1 + \dots + (\lambda c_n)v_n.
+\]
+
+\[
+\phi(\lambda v) = (\lambda c_1, \dots, \lambda c_n).
+\]
+
+Since scalar multiplication in \( F^n \) is also component-wise, we see that:
+
+\[
+\lambda \phi(v) = \lambda (c_1, \dots, c_n) = (\lambda c_1, \dots, \lambda c_n).
+\]
+
+Thus, \( \phi(\lambda v) = \lambda \phi(v) \), proving that \( \phi \) preserves scalar multiplication.
+\\
+\\
+\\
+\\
+Suppose \( \phi(v) = \phi(w) \). This means that
+
+\[
+(c_1, c_2, \dots, c_n) = (d_1, d_2, \dots, d_n).
+\]
+
+Since the coordinates are unique, it follows that \( c_i = d_i \) for all \( i \), which implies that \( v = w \). Hence, \( \phi \) is injective.
+
+Given any \( (c_1, c_2, \dots, c_n) \in F^n \), define
+
+\[
+v = c_1 v_1 + c_2 v_2 + \dots + c_n v_n \in V.
+\]
+
+Then,
+
+\[
+\phi(v) = (c_1, c_2, \dots, c_n),
+\]
+
+which means \( \phi \) maps onto all of \( F^n \). Hence, \( \phi \) is surjective.
+\\
+\\
+Since \( \phi \) is a bijective linear transformation, it is an isomorphism, proving that
+
+\[
+V \cong F^n.
+\]
+
+Thus, every finite-dimensional vector space of dimension \( n \) over \( F \) is isomorphic to \( F^n \). \(\blacksquare\)
+
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+
+\end{document}

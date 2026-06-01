@@ -1,0 +1,78 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{HW7}
+\author{Brian Martínez}
+\date{Mar 2026}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Suppose that $E$ is a measurable set, $d \in \mathbb{R}$, and 
+\[
+f(x) = d \quad \text{for all } x \in E.
+\] 
+That is, $f$ is a constant function on $E$. Prove that $f$ is measurable.
+\subsection*{Proof}
+First, by Definition 5.1.1, the function $f$ defined by $f(x) = d$ for all $x \in E$ is continuous, since for any $x_0 \in E$,
+\[
+\lim_{x \to x_0} f(x) = \lim_{x \to x_0} d = d = f(x_0).
+\]
+Since $f$ is continuous on the measurable set $E$, the Proposition 3.3 directly implies that $f$ is measurable. 
+\[
+f \text{ is measurable } \quad \blacksquare
+\]
+\\
+\\
+On the other hand, using proposition 3.1, a function \(f : E \to \mathbb{R}\) is measurable if for every \(c \in \mathbb{R}\) the set
+\[
+\{x \in E : f(x) > c\}
+\]
+is measurable.
+\\
+\\
+Let \(f(x) = d\) for all \(x \in E\), where \(d \in \mathbb{R}\). For any \(c \in \mathbb{R}\) we consider the set
+\[
+\{x \in E : f(x) > c\}.
+\]
+Since \(f(x) = d\) for every \(x \in E\), we have
+\[
+\{x \in E : f(x) > c\}
+=
+\begin{cases}
+E & \text{if } d > c, \\
+\varnothing & \text{if } d \le c.
+\end{cases}
+\]
+Because \(E\) is measurable and the empty set is measurable, in both cases the set \(\{x \in E : f(x) > c\}\) is measurable. Therefore \(f\) is measurable. \(\blacksquare\)
+
+
+\newpage
+\subsection*{Problem 2}
+Complete the proof of Proposition 3.8 by showing that if $f_1, \ldots, f_n$ are measurable functions with common domain $E$, then $\min\{f_1, \ldots, f_n\}$ is measurable.
+\subsection*{Proof}
+Suppose that \( f_1, \ldots, f_n \) is a finite family of measurable functions with common domain \( E \). Then \( \min \{ f_1, \ldots, f_n \} \) is a measurable function with domain \( E \).
+\\
+\\
+To show that \( \min \{ f_1, \ldots, f_n \} \) is measurable, we need to demonstrate that for any real number \( c \), the set \( \{ x \in E : \min \{ f_1(x), \ldots, f_n(x) \} > c \} \) is measurable.
+\\
+\\
+Consider the set \( S = \{ x \in E : \min \{ f_1(x), \ldots, f_n(x) \} > c \} \). This set can be expressed as the intersection of the sets where each function \( f_k(x) \) is greater than \( c \)
+\[ S = \bigcap_{k=1}^n \{ x \in E : f_k(x) > c \}. \]
+\\
+\\
+Since each \( f_k \) is measurable, the set \( \{ x \in E : f_k(x) > c \} \) is measurable for each \( k \). The intersection of a finite number of measurable sets is measurable. Therefore, \( S \) is measurable.
+\\
+\\
+Thus, \( \min \{ f_1, \ldots, f_n \} \) is a measurable function with domain \( E \). \(\blacksquare\)
+
+\end{document}

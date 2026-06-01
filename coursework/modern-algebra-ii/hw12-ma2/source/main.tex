@@ -1,0 +1,163 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+\title{HW12}
+\author{Brian Martínez}
+\date{April 2025}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Let $K$ be the splitting field of \(x^3 - 1\) over over $\mathbb{Q}$. Find $K$ and its degree over over $\mathbb{Q}$.
+\subsection*{Proof}
+By \textbf{Theorem 44.3}, the splitting field \( K \) of \( x^3 - 1 \) over \( \mathbb{Q} \) exists and is a finite extension.
+\\
+\\
+We can factor $x^3 - 1$ using the difference of cubes formula:
+\[
+x^3 - 1 = (x - 1)(x^2 + x + 1)
+\]
+\\
+\\
+The root of $x - 1$ is
+\[
+x = 1
+\]
+To find the roots of $x^2 + x + 1$, we use the quadratic formula
+\[
+x = \frac{-1 \pm \sqrt{1^2 - 4(1)(1)}}{2(1)} = \frac{-1 \pm \sqrt{-3}}{2}
+\]
+\[
+x = \frac{-1 \pm \sqrt{3}i}{2}
+\]
+Let us denote
+\[
+\omega = \frac{-1 + \sqrt{3}i}{2}
+\]
+and
+\[
+\omega^2 = \left(\frac{-1 + \sqrt{3}i}{2}\right)^2 = \frac{1 - 2\sqrt{3}i + 3i^2}{4} = \frac{-2 - 2\sqrt{3}i}{4} = \frac{-1 - \sqrt{3}i}{2}
+\]
+which is the other root of \(x^2 + x + 1\).
+\\
+\\
+Then the roots of $f(x)$ are
+\[
+1, \omega, \omega^2
+\]
+where $\omega$ is a primitive cube root of unity, i.e., $\omega^3 = 1$ and $\omega \neq 1$.
+\\
+\\
+The splitting field of $f(x)$ over $\mathbb{Q}$ is the smallest field extension of $\mathbb{Q}$ that contains all the roots. Since $1 \in \mathbb{Q}$, and the other two roots are $\omega$ and $\omega^2$, the splitting field is
+\[
+K = \mathbb{Q}(\omega)
+\]
+We observe that $\omega$ is a root of the irreducible quadratic polynomial over $\mathbb{Q}$
+\[
+x^2 + x + 1
+\]
+Therefore, the minimal polynomial of $\omega$ over $\mathbb{Q}$ is $x^2 + x + 1$, and thus the degree of the field extension is
+\[
+[\mathbb{Q}(\omega) : \mathbb{Q}] = 2
+\]
+The splitting field of $x^3 - 1$ over $\mathbb{Q}$ is
+\[
+K = \mathbb{Q}(\omega) = \mathbb{Q}\left(\frac{-1 + \sqrt{3}i}{2}\right)
+\]
+and the degree of the extension is
+\[
+[K : \mathbb{Q}] = 2 \space \blacksquare
+\]
+
+\newpage
+\subsection*{Problem 2}
+Describe all extensions of the identity map on $\mathbb{Q}$ to an isomorphism mapping  
+$\mathbb{Q}(\sqrt[3]{2})$ onto a subfield of $\mathbb{C}$.
+\subsection*{Proof}
+We are asked to describe all extensions of the identity map on $\mathbb{Q}$ to an isomorphism from $\mathbb{Q}(\sqrt[3]{2})$ into a subfield of $\mathbb{C}$.
+\\
+\\
+Let $\alpha = \sqrt[3]{2}$. Then $\alpha$ is a root of the polynomial:
+\[
+f(x) = x^3 - 2
+\]
+This polynomial is irreducible over $\mathbb{Q}$ by Eisenstein's Criterion (at prime $p = 2$), or by noting that it has no rational roots. Therefore, $f(x)$ is the minimal polynomial of $\alpha$ over $\mathbb{Q}$.
+\\
+\\
+Hence, the field extension $\mathbb{Q}(\sqrt[3]{2})$ has degree
+\[
+[\mathbb{Q}(\alpha) : \mathbb{Q}] = 3
+\]
+The roots of $x^3 - 2$ in $\mathbb{C}$ are
+\[
+\alpha = \sqrt[3]{2}, \quad \omega \sqrt[3]{2}, \quad \omega^2 \sqrt[3]{2}
+\]
+where $\omega = \frac{-1 + \sqrt{3}i}{2}$ is a primitive cube root of unity in $\mathbb{C}$.
+\\
+\\
+By Lemma 44.5 and Theorem 44.6, an extension of the identity map on $\mathbb{Q}$ to an embedding $\sigma: \mathbb{Q}(\alpha) \hookrightarrow \mathbb{C}$ must send $\alpha$ to a root of its minimal polynomial in $\mathbb{C}$. Since $\alpha$ satisfies $x^3 - 2 = 0$, its image under any such embedding must be another root of that polynomial.
+\\
+\\
+Thus, the possible embeddings are
+\[
+\begin{aligned}
+\sigma_1(\alpha) &= \sqrt[3]{2} \quad \text{(real cube root)} \\
+\sigma_2(\alpha) &= \omega \sqrt[3]{2} \quad \text{(first complex root)} \\
+\sigma_3(\alpha) &= \omega^2 \sqrt[3]{2} \quad \text{(second complex root)}
+\end{aligned}
+\]
+There are exactly three distinct extensions of the identity map on $\mathbb{Q}$ to embeddings of $\mathbb{Q}(\sqrt[3]{2})$ into $\mathbb{C}$, corresponding to the three cube roots of 2 in $\mathbb{C}$. This follows from the Isomorphism Extension Theorem.
+\[
+\sigma: \mathbb{Q}(\sqrt[3]{2}) \to \mathbb{C}, \quad \text{where } \sigma(\sqrt[3]{2}) \in \left\{ \sqrt[3]{2},\ \omega \sqrt[3]{2},\ \omega^2 \sqrt[3]{2} \right\} \space \blacksquare
+\]
+
+\newpage
+\subsection*{Problem 3}
+Show that \(\mathbb{Q}(\sqrt[3]{2}, i\sqrt{3}) / \mathbb{Q}(i\sqrt{3}) \cong \mathbb{Z}_3\).
+\subsection*{Proof}
+Let us define
+\[
+K = \mathbb{Q}(\sqrt[3]{2}, i\sqrt{3}), \quad F = \mathbb{Q}(i\sqrt{3})
+\]
+We observe that \( \omega = \frac{-1 + i\sqrt{3}}{2} \) is a primitive cube root of unity and lies in \( F \), since
+\[
+\omega = e^{2\pi i / 3} \in \mathbb{Q}(i\sqrt{3})
+\]
+Therefore, all cube roots of unity lie in the base field \( F \), which means that
+\[
+x^3 - 2
+\]
+splits completely in \( K \), since its roots are
+\[
+\sqrt[3]{2}, \quad \omega \sqrt[3]{2}, \quad \omega^2 \sqrt[3]{2}
+\]
+Hence, \( K \) is the splitting field of \( x^3 - 2 \) over \( F \).
+\\
+\\
+We now determine the degree \( [K : F] \).
+\\
+\\
+Since \( \omega \in F \), the minimal polynomial of \( \sqrt[3]{2} \) over \( F \) is still \( x^3 - 2 \). To show irreducibility over \( F \), suppose \( x^3 - 2 \) had a root in \( F \), i.e., \( \sqrt[3]{2} \in F \), but \( F \) is a quadratic extension of \( \mathbb{Q} \), and \( \sqrt[3]{2} \notin \mathbb{Q}(i\sqrt{3}) \).
+\\
+\\
+Hence, \( x^3 - 2 \) is irreducible over \( F \), so
+\[
+[K : F] = 3
+\]
+Since, by theorem 40.7, the extension is of degree 3,
+\[
+|(K/F)| = 3
+\]
+By theorem 6.10, the only group (up to isomorphism) of order 3 is the cyclic group \( \mathbb{Z}_3 \). Therefore
+\[
+\mathbb{Q}(\sqrt[3]{2}, i\sqrt{3}) / \mathbb{Q}(i\sqrt{3}) \cong \mathbb{Z}_3 \space \blacksquare
+\]
+
+\end{document}

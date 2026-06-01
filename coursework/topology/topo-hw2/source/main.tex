@@ -1,0 +1,130 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{HW2}
+\author{Brian Martínez}
+\date{January 2026}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Let \(\mathcal B\) be the collection of all intervals of the form \((a, \infty)\) with \(a \in \mathbb{R}\).  
+Show that \(\mathcal B\) is a basis for a topology on \(\mathbb{R}\).
+\subsection*{Solution.}
+Let \(\mathcal B = \{(a, \infty) \mid a \in \mathbb{R}\}\). We want to show that \(\mathcal B\) is a basis for a topology on \(\mathbb{R}\).
+\\
+\\
+Now, let \(x \in \mathbb{R}\) be arbitrary. We need a basis element \(B \in \mathcal B\) such that \(x \in B\).  
+Choose any \(\epsilon > 0\) and let \(B = (x - \epsilon, \infty) \in \mathcal B\). Then \(x \in B\).  
+Thus, condition 1 is satisfied.
+\\
+\\
+For the second condition, let \(B_1 = (a, \infty)\) and \(B_2 = (b, \infty)\) be any two elements of \(\mathcal B\), and suppose \(x \in B_1 \cap B_2\).  
+Then \(x > a\) and \(x > b\). Let \(c = \max\{a,b\}\). Define \(B_3 = (c, \infty) \in \mathcal B\).  
+Clearly, \(x \in B_3\) and \(B_3 \subseteq B_1 \cap B_2\).  
+Hence, condition 2 is satisfied.
+\\
+\\
+Since both conditions of a basis (Definition 2.3.1) are satisfied, \(\mathcal B\) is a basis for a topology on \(\mathbb{R}\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2}
+Let
+\[
+\mathcal{B} = \{(a,b] \mid a,b \in \mathbb{R},\ a<b\}.
+\]
+\begin{enumerate}
+\item Show that $\mathcal{B}$ is a basis for a topology on $\mathbb{R}$, called the \emph{upper-limit topology} on $\mathbb{R}$.
+\item Show that the upper-limit topology is strictly finer than the usual topology on $\mathbb{R}$.
+\end{enumerate}
+\subsection*{Proof}
+\textbf{(1)} To show that $\mathcal{B}$ is a basis, we verify the two basis axioms (Definition 2.3.1).
+\\
+\\
+Let $x \in \mathbb{R}$. Choose real numbers $a,b$ such that $a < x < b$ (for example, $a=x-1$ and $b=x+1$). Then
+\[
+x \in (a,b] \in \mathcal{B}.
+\]
+Hence, every point of $\mathbb{R}$ belongs to some element of $\mathcal{B}$.
+\\
+\\
+Let $(a_1,b_1], (a_2,b_2] \in \mathcal{B}$ and suppose that
+\[
+x \in (a_1,b_1] \cap (a_2,b_2].
+\]
+Then $a_1 < x \le b_1$ and $a_2 < x \le b_2$. Define
+\[
+a = \max\{a_1,a_2\}, \qquad b = \min\{b_1,b_2\}.
+\]
+Since $x \le b_1$ and $x \le b_2$, we have $x \le b$, and since $x>a_1$ and $x>a_2$, we have $x>a$. Thus
+\[
+x \in (a,b].
+\]
+Moreover,
+\[
+(a,b] \subset (a_1,b_1] \cap (a_2,b_2],
+\]
+and $(a,b] \in \mathcal{B}$. Therefore, the intersection condition holds.
+\\
+\\
+Therefore, $\mathcal{B}$ is a basis for a topology on $\mathbb{R}$, called the \emph{upper-limit topology}.
+
+\newpage
+\textbf{(2)} Let $\mathcal{T}_u$ denote the usual topology on $\mathbb{R}$ and let $\mathcal{T}_{ul}$ denote the upper-limit topology.
+\\
+\\
+Every open set in the usual topology is a union of open intervals $(a,b)$. For fixed $a<b$, observe that
+\[
+(a,b) = \bigcup_{x \in (a,b)} (a,x].
+\]
+Each set $(a,x]$ belongs to $\mathcal{B}$ and hence is open in $\mathcal{T}_{ul}$. Since $\mathcal{T}_{ul}$ is closed under arbitrary unions, it follows that $(a,b)$ is open in $\mathcal{T}_{ul}$. Therefore,
+\[
+\mathcal{T}_u \subseteq \mathcal{T}_{ul}.
+\]
+Consider the set $(a,b]$ with $a<b$. By definition, $(a,b] \in \mathcal{B}$, so it is open in the upper-limit topology. However, $(a,b]$ is not open in the usual topology. Indeed, the point $b \in (a,b]$ has no usual open neighborhood contained in $(a,b]$, since any interval of the form $(b-\varepsilon,b+\varepsilon)$ contains points greater than $b$.
+\\
+\\
+Thus, there exists a set that is open in $\mathcal{T}_{ul}$ but not open in $\mathcal{T}_u$.
+\\
+\\
+Hence, the upper-limit topology is \emph{strictly finer} (Definition 2.2.6) than the usual topology on $\mathbb{R}$. $\blacksquare$
+
+\newpage
+\subsection*{Problem 3}
+Let $(X,\mathcal T)$ be a topological space. Then $\mathcal T$ is the discrete topology on $X$ if and only if
+\[
+\{x\} \in \mathcal T \quad \text{for all } x \in X.
+\]
+\subsection*{Proof}
+($\Rightarrow$) Recall that the discrete topology on a set $X$ is defined as $\mathcal{T} = \mathcal{P}(X)$, the power set of $X$ (Example 2.2.3), which means it contains all subsets of $X$.
+\\
+\\
+A singleton $\{x\}$ is, by definition, a subset of $X$. Since $\mathcal{T}$ contains every subset, it must include $\{x\}$ for each $x \in X$.
+\\
+\\
+Therefore, every singleton is an open set in the discrete topology.
+\\
+\\
+($\Leftarrow$)Suppose that $\{x\} \in \mathcal T$ for all $x \in X$. Let $U \subset X$ be arbitrary. Then
+\[
+U = \bigcup_{x \in U} \{x\}.
+\]
+Since each singleton $\{x\}$ is open and $\mathcal T$ is closed under arbitrary unions, it follows that $U \in \mathcal T$.
+\\
+\\
+Therefore, every subset of $X$ is open, so $\mathcal T = \mathcal P(X)$ and $\mathcal T$ is the discrete topology. \(\blacksquare\)
+
+\end{document}
+
+
+
+\end{document}

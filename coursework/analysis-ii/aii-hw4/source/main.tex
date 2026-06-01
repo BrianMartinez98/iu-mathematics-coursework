@@ -1,0 +1,70 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{HW4}
+\author{Brian Martínez}
+\date{Feb 2026}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+\textbf{Show that the $\sigma$-algebra $B$ of Borel sets contains all closed sets.}
+\subsection*{Proof}
+Let $F$ be a closed set in $\mathbb{R}$. Since $F$ is closed, its complement $F^c$ is open. By definition, the $\sigma$-algebra of Borel sets $B$ contains all open sets, so $F^c \in B$. Since $B$ is closed under complements, $F = (F^c)^c \in B$. Therefore, all closed sets are Borel sets.
+
+\subsection*{Problem 2}
+\textbf{Show that the $\sigma$-algebra $B$ of Borel sets contains all $F_\sigma$-sets.}
+\subsection*{Proof}
+An $F_\sigma$-set is a countable union of closed sets. Let $\{F_n\}_{n=1}^\infty$ be a countable collection of closed sets. By Problem 1, each $F_n \in B$. Since $B$ is a $\sigma$-algebra, it is closed under countable unions, so $\bigcup_{n=1}^\infty F_n \in B$. Thus, all $F_\sigma$-sets are Borel sets.
+
+\subsection*{Problem 3}
+Let $A$ be the set of irrational numbers in $[0,1]$ and let $B$ be the set of rational numbers in $[0,1]$.
+\subsection*{Proof}
+\textbf{Part (a): Show that $m^*(B) = 0$.}
+\\
+\\
+The set of rational numbers $B$ in $[0,1]$ is countable. Let $B = \{q_1, q_2, q_3, \ldots\}$. The outer measure $m^*$ satisfies countable subadditivity, so:
+\[
+m^*(B) = m^*\left(\bigcup_{n=1}^\infty \{q_n\}\right) \leq \sum_{n=1}^\infty m^*(\{q_n\}).
+\]
+Since each $\{q_n\}$ is a singleton set, $m^*(\{q_n\}) = 0$. Therefore,
+\[
+m^*(B) \leq \sum_{n=1}^\infty 0 = 0.
+\]
+Thus, $m^*(B) = 0$.
+\\
+\\
+\textbf{Part (b): Show that $m^*(A) = 1$.}
+\\
+\\
+The interval $[0,1]$ can be written as the union of the set of rational numbers $B$ and the set of irrational numbers $A$, i.e., $[0,1] = A \cup B$. Since $m^*$ is a measure on $[0,1]$, we have:
+\[
+m^*([0,1]) = m^*(A \cup B).
+\]
+By the subadditivity property of the outer measure, we have:
+\[
+m^*(A \cup B) \leq m^*(A) + m^*(B).
+\]
+We know that $m^*([0,1]) = 1$ and from Part (a), $m^*(B) = 0$. Therefore,
+\[
+1 = m^*([0,1]) \leq m^*(A) + 0,
+\]
+which implies:
+\[
+m^*(A) \geq 1.
+\]
+Since $A \subseteq [0,1]$, we also have $m^*(A) \leq m^*([0,1]) = 1$. Combining these inequalities, we get:
+\[
+m^*(A) = 1.
+\]
+
+\end{document}

@@ -1,0 +1,81 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{HW10}
+\author{Brian Martínez}
+\date{March 2026}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Show that \( \mathbb{N} \) with the discrete topology is not limit point compact.
+\subsection*{Proof}
+Suppose, for contradiction, that \( \mathbb{N} \) with the discrete topology \emph{is} limit point compact. Then, every infinite subset of \( \mathbb{N} \) must have a limit point.
+\\
+\\
+Consider the infinite subset \( A = \mathbb{N} \). For \( A \) to have a limit point \( p \in \mathbb{N} \), then by 10.3.4, every open set containing \( p \) must contain another point of \( A \) distinct from \( p \).
+\\
+\\
+However, in the discrete topology every singleton set \( \{n\} \) is open (and closed). Therefore, for any \( n \in \mathbb{N} \), the set \( \{n\} \) is open and contains no other points of \( \mathbb{N} \). The only open set containing \( p \) and no other points is \( \{p\} \) itself. Thus, there is no other point of \( A \) in \( \{p\} \) distinct from \( p \).
+\\
+\\
+This contradicts the definition of a limit point. Therefore, \( \mathbb{N} \) with the discrete topology is \emph{not} limit point compact.\(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2}
+Let \( X \) be a sequentially compact space and \( f: X \to Y \) be a surjective continuous function. Prove that \( Y \) is sequentially compact.
+\subsection*{Proof}
+We will use the fact that \( X \) is sequentially compact and \( f \) is continuous and surjective to show that \( Y \) is sequentially compact.
+\\
+\\
+By Definition 10.3.2, A topological space \( X \) is \emph{sequentially compact} if every sequence in \( X \) has a convergent subsequence.
+\\
+\\
+Let \( \{y_n\} \) be a sequence in \( Y \). Since \( f \) is surjective, for each \( y_n \), there exists \( x_n \in X \) such that \( f(x_n) = y_n \).
+\\
+\\
+Because \( X \) is sequentially compact, the sequence \( \{x_n\} \) has a convergent subsequence \( \{x_{n_k}\} \) that converges to some \( x \in X \).
+\\
+\\
+By the continuity of \( f \), the subsequence \( \{f(x_{n_k})\} = \{y_{n_k}\} \) converges to \( f(x) \in Y \).
+\\
+\\
+Therefore, every sequence in \( Y \) has a convergent subsequence, which means \( Y \) is sequentially compact. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3}
+Let \( X \) be compact and \( Y \) be countably compact. Prove that \( X \times Y \) is countably compact.
+\subsection*{Proof}
+We will use the fact that \( X \) is compact and \( Y \) is countably compact to show that \( X \times Y \) is countably compact.
+\\
+\\
+By Definition 10.3.5, a topological space is \emph{countably compact} if every countable open cover has a finite subcover.
+\\
+\\
+Let \( \mathscr{U} = \{U_n\}_{n \in \mathbb{N}} \) be a countable open cover of \( X \times Y \). For each \( x \in X \), the fiber \( \{x\} \times Y \) is homeomorphic to \( Y \), which is countably compact.
+\\
+\\
+For each \( x \in X \), the collection \( \{U_n \cap (\{x\} \times Y)\}_{n \in \mathbb{N}} \) is a countable open cover of \( \{x\} \times Y \). Since \( Y \) is countably compact, there exists a finite subcollection \( \{U_{n_1}, \ldots, U_{n_k}\} \) of \( \mathscr{U} \) that covers \( \{x\} \times Y \).
+\\
+\\
+For each \( i \in \{1, \ldots, k\} \), define \( V_i(x) = \{x' \in X \mid \{x'\} \times Y \subseteq U_{n_i}\} \). Since \( U_{n_i} \) is open, \( V_i(x) \) is open in \( X \). The collection \( \{V_i(x)\}_{i=1}^k \) covers \( X \), because for each \( x' \in X \), \( \{x'\} \times Y \) is covered by some \( U_{n_i} \), so \( x' \in V_i(x) \).
+\\
+\\
+Since \( X \) is compact, there exists a finite subset \( \{x_1, \ldots, x_m\} \) of \( X \) such that \( \{V_i(x_j) \mid j \in \{1, \ldots, m\}, i \in \{1, \ldots, k\}\} \) covers \( X \).
+\\
+\\
+For each \( j \) and \( i \), the collection \( \{U_{n_i}\} \) covers \( V_i(x_j) \times Y \). Therefore, the finite union of the \( \{U_{n_i}\} \) for \( i \in \{1, \ldots, k\} \) and \( j \in \{1, \ldots, m\} \) covers \( X \times Y \).
+\\
+\\
+Therefore, \( X \times Y \) is countably compact. \(\blacksquare\)
+
+\end{document}

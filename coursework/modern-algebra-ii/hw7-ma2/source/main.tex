@@ -1,0 +1,175 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+\title{HW7 First Draft}
+\author{Brian Martínez}
+\date{March 2025}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Find $\text{irr}(\alpha, \mathbb{Q})$ and $\deg(\alpha, \mathbb{Q})$ for the given algebraic number $\alpha = \sqrt{2} + i \in \mathbb{C}$.
+\subsection*{Proof:}
+Consider $\alpha = \sqrt{2} + i$. We express it as a root of a polynomial.
+\\
+\\
+The complex conjugate of $\alpha$ is $\overline{\alpha} = \sqrt{2} - i$.
+\\
+\\
+Define $x = \sqrt{2} + i$. Squaring both sides:
+\[
+x - i = \sqrt{2}
+\]
+\[
+(x - i)^2 = 2
+\]
+Expanding:
+\[
+x^2 - 2ix - 1 = 2
+\]
+\[
+x^2 - 2ix - 3 = 0
+\]
+To eliminate $i$, multiply by its conjugate $(x^2 + 3 + 2ix)$:
+\[
+(x^2 - 2ix - 3)(x^2 + 2ix - 3) = 0
+\]
+Expanding:
+\[
+(x^2 - 3)^2 - (2ix)^2 = 0
+\]
+Since $i^2 = -1$:
+\[
+(x^2 - 3)^2 + 4x^2 = 0
+\]
+\[
+x^4 + 4x^2 + 9 = 0
+\]
+The polynomial $x^4 + 4x^2 + 9$ is the minimal polynomial over $\mathbb{Q}$.
+The degree of $\alpha$ over $\mathbb{Q}$ is $\deg(\alpha, \mathbb{Q}) = 4$ (Definition 39.15).
+\\
+\\
+Thus, we conclude:
+\[
+\text{irr}(\alpha, \mathbb{Q}) = x^4 + 4x^2 + 9, \quad \deg(\alpha, \mathbb{Q}) = 4.
+ \blacksquare 
+\]
+
+\newpage
+\subsection*{Problem 2}
+Let $E$ be an extension field of a finite field $F$, where $F$ has $q$ elements. Let $\alpha \in E$ be algebraic over $F$ of degree $n$. Prove that $F(\alpha)$ has $q^n$ elements.
+\subsection*{Proof:}
+We are given that $F$ is a finite field with $q$ elements and that $\alpha$ is algebraic over $F$ with degree $n$. We aim to show that the field extension $F(\alpha)$ has exactly $q^n$ elements.
+\\
+\\
+Since $\alpha$ is algebraic over $F$ with degree $n$, the minimal polynomial of $\alpha$ over $F$ has degree $n$. This implies that the field extension $F(\alpha)$ has degree $n$ over $F$, i.e.,
+\[
+[F(\alpha) : F] = n.
+\]
+if $F$ is a finite field with $q$ elements and $E$ is a finite extension of $F$ with $[E : F] = n$, then $E$ has exactly $q^n$ elements. That is,
+\[
+|F(\alpha)| = q^n.
+\]
+The elements of $F(\alpha)$ can be expressed as:
+\[
+F(\alpha) = \{ a_0 + a_1\alpha + a_2\alpha^2 + \dots + a_{n-1}\alpha^{n-1} \mid a_i \in F \}.
+\]
+Since each $a_i$ can take any of the $q$ values in $F$, and there are $n$ coefficients, the total number of elements in $F(\alpha)$ is:
+\[
+q^n.
+\]
+We have proven that the number of elements in the field extension $F(\alpha)$ is given by:
+\[
+|F(\alpha)| = q^n.
+\]
+
+\newpage
+\subsection*{Problem 3}
+Show that the set 
+\[
+S = \{a + b \sqrt[3]{2} + c (\sqrt[3]{2})^2 \mid a, b, c \in \mathbb{Q} \}
+\]
+is a subfield of $\mathbb{R}$ using the ideas from field extensions rather than a formal verification of the field axioms.
+\subsection*{Proof:}
+We aim to show that $S$ is a subfield of $\mathbb{R}$. The concepts from field extensions will help establish closure under addition, multiplication, and the existence of inverses.
+\\
+\\
+\\
+The set $S$ consists of all elements of the form:
+\[
+a + b \sqrt[3]{2} + c (\sqrt[3]{2})^2, \quad \text{where } a, b, c \in \mathbb{Q}.
+\]
+This suggests that $S$ is a candidate for a field extension of $\mathbb{Q}$.
+\\
+\\
+From field theory, an \textit{extension field} is a larger field containing a base field and closed under field operations. Here, $S$ appears to be an extension of $\mathbb{Q}$.
+\\
+\\
+For $S$ to be a subfield of $\mathbb{R}$, it must be closed under \textbf{addition}, \textbf{subtraction}, \textbf{multiplication}, and \textbf{division}.
+
+\begin{itemize}
+    \item \textbf{Addition and Subtraction:}  
+    Since any two elements of $S$ are sums of terms of the form $a + b\sqrt[3]{2} + c (\sqrt[3]{2})^2$, their sum or difference remains in this form. Thus, $S$ is closed under addition and subtraction.
+
+    \item \textbf{Multiplication:}  
+    The key observation is that $\sqrt[3]{2}$ satisfies the minimal polynomial:
+    \[
+    x^3 - 2 = 0.
+    \]
+    This means that multiplying any two elements in $S$ results in an expression that can always be rewritten in the form $a + b\sqrt[3]{2} + c (\sqrt[3]{2})^2$, ensuring closure under multiplication.
+\end{itemize}
+\\
+\\
+To verify closure under division, consider the reciprocal of a nonzero element $p \in S$. We seek an inverse in the form
+\[
+\frac{1}{p} = d + e\sqrt[3]{2} + f (\sqrt[3]{2})^2.
+\]
+Multiplying both sides by $p$ and solving for $d, e, f$ in terms of $a, b, c$ confirms that the inverse remains in $S$. This follows from the fact that $x^3 - 2$ is irreducible over $\mathbb{Q}$, ensuring that every nonzero element of $S$ has an inverse.
+\\
+\\
+Since $S$ is closed under addition, multiplication, and inverses, it forms a \textbf{subfield of} $\mathbb{R}$. This follows from the field extension properties outlined in the reference material.
+
+Thus, we conclude:
+\[
+S \text{ is a subfield of } \mathbb{R}.
+\]
+
+\newpage
+\subsection*{Problem 4}
+Determine whether the following statement is true or false. Justify your answer with a proof or a counterexample.
+\\
+\\
+ "Every nonconstant polynomial in $F[x]$ has a zero in every extension field of $F$."
+\subsection*{Proof:}
+A polynomial $f(x) \in F[x]$ has a root in an extension field $E$ of $F$ if there exists some $\alpha \in E$ such that (Theorem 39.3)
+\[
+f(\alpha) = 0.
+\]
+The statement claims that every extension field of $F$ must contain at least one root of every nonconstant polynomial in $F[x]$.
+\\
+\\
+To disprove the statement, we need to find a nonconstant polynomial $f(x) \in F[x]$ and an extension field $E$ of $F$ where $f(x)$ has no root.
+\\
+\\
+Consider the polynomial:
+\[
+f(x) = x^2 + 1 \in \mathbb{Q}[x].
+\]
+This polynomial has no root in $\mathbb{Q}$, as solving $x^2 + 1 = 0$ requires $x = \pm i$, which are not in $\mathbb{Q}$.
+
+Now, let’s examine different extension fields of $\mathbb{Q}$:
+\begin{itemize}
+    \item In $\mathbb{Q}(i)$, the field obtained by adjoining $i$, the polynomial $x^2 + 1$ has roots $\pm i$.
+    \item However, in $\mathbb{Q}(\sqrt[3]{2})$, the field obtained by adjoining $\sqrt[3]{2}$, the polynomial $x^2 + 1$ has no root, since $i \notin \mathbb{Q}(\sqrt[3]{2})$.
+\end{itemize}
+
+Since $f(x) = x^2 + 1$ does \textbf{not} have a root in every extension of $\mathbb{Q}$, the given statement is false.
+
+\end{document}

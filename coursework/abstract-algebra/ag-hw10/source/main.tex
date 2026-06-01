@@ -1,0 +1,124 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{HW10}
+\author{Brian Martínez}
+\date{Nov 2025}
+
+\begin{document}
+
+\maketitle
+
+\section*{Problem 1}
+Let \( J = \langle x^2 + y^2 - 1, y - 1 \rangle \) be an ideal in \( k[x, y] \). Find a polynomial \( f \in \mathbf{I}(\mathbf{V}(J)) \) such that \( f \notin J \).
+
+\section*{Solution}
+
+The variety \(\mathbf{V}(J)\) is the set of all points \((a, b) \in k^2\) that satisfy both equations in \(J\):
+\[
+\begin{cases}
+x^2 + y^2 - 1 = 0 \\
+y - 1 = 0
+\end{cases}
+\]
+
+From the second equation, we have \( y = 1 \). Substituting \( y = 1 \) into the first equation
+\[
+x^2 + 1^2 - 1 = 0 \implies x^2 = 0 \implies x = 0
+\]
+
+Therefore, the variety \(\mathbf{V}(J)\) consists of a single point:
+\[
+\mathbf{V}(J) = \{(0, 1)\}
+\]
+
+The ideal \(\mathbf{I}(\mathbf{V}(J))\) is the set of all polynomials in \(k[x, y]\) that vanish at the point \((0, 1)\). This is the maximal ideal:
+\[
+\mathbf{I}(\mathbf{V}(J)) = \langle x, y - 1 \rangle
+\]
+
+We need to find a polynomial that vanishes at \((0, 1)\) but is not in the ideal \( J = \langle x^2 + y^2 - 1, y - 1 \rangle \). First, I am going to compute the Grobner Basis of \(J\) using SageMath.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{image1.png}
+\end{figure}
+
+Now, consider the polynomial \( f = x \)
+\\
+\\
+\( f(0, 1) = 0 \), so \( f \in \mathbf{I}(\mathbf{V}(J)) \).
+\\
+\\
+We need to check if \( f \in J \).
+\\
+\\
+To verify if \( x \in J \), we need to see if \( x \) can be written as a combination of the generators of \( J \). Using the Grobner Basis and SageMath, we can compute the remainder
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{image3.png}
+\end{figure}
+
+Since the remainder is different from zero, \(x - 1 \notin J\). On the other hand, we can use the same algorithm with \(\mathbf{I}(\mathbf{V}(J))\).
+
+Therefore, we have found a polynomial \(f\) that satisfies \( f \in \mathbf{I}(\mathbf{V}(J)) \) such that \( f \notin J \).
+
+\newpage
+\section*{Problem 2}
+Determine whether or not \(x + y \in \sqrt{\langle x^3, y^3, xy(x+y)\rangle}\). If it is, determine the smallest power of \(x + y\) that is in the ideal.
+\section*{Solution}
+We use the Radical Membership Algorithm (Proposition 4.2-8). Let \(f = x + y\) and \(I = \langle x^3, y^3, xy(x+y) \rangle\).
+\\
+\\
+We need to check if \(1 \in \tilde{I} = \langle x^3, y^3, xy(x+y), 1 - z(x+y) \rangle\).
+\\
+\\
+We compute a reduced Gröbner basis for \(\tilde{I}\) with respect to a suitable monomial order.
+\\
+\\
+Using SageMath, we find the reduced Gröbner basis for \(\tilde{I}\)
+\[
+\tilde{I} = \langle x^3, y^3, xy(x+y), 1 - z(x+y) \rangle
+\]
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{image7.png}
+\end{figure}
+After computing the Gröbner basis, since it is \(\{1\}\) indicates that \(x + y \in \sqrt{I}\).
+\\
+\\
+To find the smallest power of \(x + y\) that is in \(I\), we check powers of \(x + y\) incrementally:
+\\
+\\
+\[(x + y)^1 = x + y\]
+\[(x + y)^2 = x^2 + 2xy + y^2\]
+\[(x + y)^3 = x^3 + 3x^2y + 3xy^2 + y^3\]
+\[(x + y)^4 = x^4 + 4x^3y + 6x^2y^2 + 4xy^3 + y^4\]
+\[(x + y)^5 = x^5 + 5x^4y + 10x^3y^2 + 10x^2y^3 + 5xy^4 + y^5\]
+\[(x + y)^6 = x^6 + 6x^5y + 15x^4y^2 + 20x^3y^3 + 15x^2y^4 + 6xy^5 + y^6\]
+\\
+\\
+We need to check if any of these powers are in \(I = \langle x^3, y^3, xy(x+y) \rangle\).
+\\
+\\
+Already for \((x + y)^3\) we have:
+\[
+(x+y)^3 = x^3 + y^3 + 3xy(x+y),
+\]
+and since \(x^3, y^3, xy(x+y) \in I\), it follows that
+\[
+(x+y)^3 \in I.
+\]
+On the other hand, \((x+y)^1\) and \((x+y)^2\) have degrees \(1\) and \(2\), while every nonzero element of \(I\) has degree at least \(3\), so neither of them is in \(I\).
+\\
+\\
+Therefore, the smallest power of \(x + y\) that is in \(I\) is \(3\).
+
+\end{document}

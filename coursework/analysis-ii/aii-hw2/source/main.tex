@@ -1,0 +1,351 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{HW2}
+\author{Brian Martínez}
+\date{January 2026}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1. e}
+Find the radius of convergence \(R\) and the interval of convergence \(C\) for each series
+\[
+\sum_{n=1}^{\infty} \left(\frac{x}{n}\right)^n
+\]
+\subsection*{Solution}
+I am going to proceed by the \textbf{Ratio Criterion.}
+\[
+\left|\frac{a_n}{a_{n+1}}\right|
+= \frac{\frac{1}{n^n}}{\frac{1}{(n+1)^{n+1}}}
+= \frac{{(n+1)^{n+1}}}{n^n}
+= \frac{{(n+1)^n(n+1)}}{n^n}
+= \frac{{n^n(1+\frac{1}{n})^n(n+1)}}{n^n}
+= (1+\frac{1}{n})^n(n+1)
+\]
+
+Taking the limit as \(n \to \infty\), and using the fact that
+\[
+\lim \left|\frac{a_n}{a_{n+1}}\right|
+= \lim(1+\frac{1}{n})^n \lim(n+1)
+= \infty
+\]
+
+Since this limit is greater than \(1\), the ratio criterion implies that the series converges for all real \(x\).
+(The case \(x = 0\) is trivially convergent.)
+
+Therefore, the radius of convergence is
+\[
+R = \infty. \blacksquare
+\]
+
+\newpage
+\subsection*{Problem 1. j}
+Find the radius of convergence \(R\) and the interval of convergence \(C\) for each series
+\[
+\sum_{n=1}^{\infty} \left(2^{-n}\right)(x - 5)^{2n}
+\]
+\subsection*{Solution}
+I am going to proceed with the root test.
+\[
+a_n = 2^{-n}, \quad \text{and consider } |a_n (x-5)^{2n}| = 2^{-n} |x-5|^{2n}.
+\]
+The root test uses
+\[
+\lim_{n \to \infty} \sqrt[n]{|a_n (x-5)^{2n}|} < 1 \quad \text{for convergence.}
+\]
+Compute:
+\[
+\sqrt[n]{|a_n (x-5)^{2n}|} = \sqrt[n]{2^{-n}} \cdot \sqrt[n]{|x-5|^{2n}} = \frac{1}{2} \cdot |x-5|^2.
+\]
+\[
+\frac{|x-5|^2}{2} < 1 \implies |x-5|^2 < 2 \implies |x-5| < \sqrt{2}.
+\]
+Thus, the \textbf{radius of convergence} is
+\[
+R = \sqrt{2}.
+\]
+The open interval is
+\[
+5 - \sqrt{2} < x < 5 + \sqrt{2}.
+\]
+Now, lets Check the endpoints.
+\begin{itemize}
+    \item Left endpoint: \(x = 5 - \sqrt{2}\)  
+    \[
+    (x-5)^{2n} = (-\sqrt{2})^{2n} = (\sqrt{2})^{2n} = 2^n
+    \]
+    \[
+    a_n (x-5)^{2n} = 2^{-n} \cdot 2^n = 1
+    \]
+    The series \(\sum 1\) diverges.
+    
+    \item Right endpoint: \(x = 5 + \sqrt{2}\)  
+    \[
+    (x-5)^{2n} = (\sqrt{2})^{2n} = 2^n
+    \]
+    \[
+    a_n (x-5)^{2n} = 2^{-n} \cdot 2^n = 1
+    \]
+    The series \(\sum 1\) diverges.
+\end{itemize}
+\[
+\text{Radius of convergence: } R = \sqrt{2}, \quad
+\text{Interval of convergence: } (5 - \sqrt{2}, 5 + \sqrt{2}). \blacksquare
+\]
+
+\newpage
+\subsection*{Problem 2}
+Prove that the series $\sum_{n=0}^{\infty} a_n x^n$ and $\sum_{n=0}^{\infty} n a_n x^n$ have the same radius of convergence (finite or infinite).
+\subsection*{Proof}
+Let $R$ be the radius of convergence of the power series
+\[
+\sum_{n=0}^{\infty} a_n x^n.
+\]
+By definition of the radius of convergence, the series converges absolutely for all
+$|x| < R$ and diverges for all $|x| > R$.
+\\
+\\
+Assume $|x| < R$. Then the series
+\[
+\sum_{n=0}^{\infty} |a_n| |x|^n
+\]
+converges.
+\\
+\\
+Consider the series
+\[
+\sum_{n=0}^{\infty} n |a_n| |x|^n.
+\]
+Since $|x| < R$, there exists a number $r$ such that $|x| < r < R$.
+Then
+\[
+n |a_n| |x|^n = n |a_n| r^n \left(\frac{|x|}{r}\right)^n.
+\]
+Because $\sum |a_n| r^n$ converges and $\left(\frac{|x|}{r}\right)^n$ decays exponentially,
+the factor $n$ does not prevent convergence. Hence,
+\[
+\sum_{n=0}^{\infty} n |a_n| |x|^n
+\]
+converges by comparison.
+\\
+\\
+Therefore,
+\[
+\sum_{n=0}^{\infty} n a_n x^n
+\]
+converges absolutely for all $|x| < R$.
+\\
+\\
+Now assume $|x| > R$. Then the series
+\[
+\sum_{n=0}^{\infty} a_n x^n
+\]
+diverges.
+\\
+\\
+Since
+\[
+|n a_n x^n| \ge |a_n x^n|
+\]
+for all $n \ge 1$, it follows that
+\[
+\sum_{n=0}^{\infty} n a_n x^n
+\]
+also diverges.
+\\
+\\
+The two series converge for exactly the same values of $x$.
+Hence, they have the same radius of convergence. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3}
+Prove the converse part of Theorem 9.1.10.
+\\
+\\
+Theorem 9.1.10 states: ``Let $(f_n)$ be a sequence of functions defined on a subset $S$ of the real numbers. There exists a function $f$ such that $(f_n)$ converges to $f$ uniformly on $S$ if and only if the following condition (called the Cauchy criterion) is satisfied: For every $\epsilon > 0$ there exists a natural number $N$ such that 
+\[
+|f_n(x) - f_m(x)| < \epsilon
+\] 
+for all $x \in S$ and all $m,n \ge N$.''
+\subsection*{Proof}
+Assume that the sequence of functions $(f_n)$ satisfies the Cauchy criterion uniformly on $S$; that is, for every $\varepsilon > 0$ there exists $N \in \mathbb{N}$ such that
+\[
+|f_n(x) - f_m(x)| < \varepsilon
+\]
+for all $x \in S$ and all $m,n \ge N$.
+
+Fix $x \in S$. Then the sequence of real numbers $(f_n(x))$ is a Cauchy sequence in $\mathbb{R}$, since
+\[
+|f_n(x) - f_m(x)| < \varepsilon
+\quad \text{for all } m,n \ge N.
+\]
+Because $\mathbb{R}$ is complete, the sequence $(f_n(x))$ converges. Define
+\[
+f(x) := \lim_{n \to \infty} f_n(x).
+\]
+Thus, $f : S \to \mathbb{R}$ is a well-defined function.
+
+Let $\varepsilon > 0$ be given. By the Cauchy criterion, there exists $N \in \mathbb{N}$ such that
+\[
+|f_n(x) - f_m(x)| < \varepsilon
+\quad \text{for all } x \in S \text{ and all } m,n \ge N.
+\]
+Fix $n \ge N$ and let $m \to \infty$. Since $f_m(x) \to f(x)$, taking limits in the inequality yields
+\[
+|f_n(x) - f(x)| \le \varepsilon
+\quad \text{for all } x \in S.
+\]
+
+Hence,
+\[
+\sup_{x \in S} |f_n(x) - f(x)| \le \varepsilon
+\quad \text{for all } n \ge N,
+\]
+which shows that $(f_n)$ converges uniformly to $f$ on $S$. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 4}
+Suppose that the sequence $(f_n)$ converges uniformly to $f$ on a set $S$ and that, for each natural number $n$, $f_n$ is bounded on $S$. \begin{itemize} \item \textbf{Part (a):} Prove that $f$ is bounded on $S$. \item \textbf{Part (b):} Prove that the sequence $(f_n)$ is uniformly bounded on $S$. That is, there exists a number $M$ such that $|f_n(x)| \leq M$ for all $x \in S$ and all natural numbers $n$. \item \textbf{Part (c):} Find a sequence of bounded functions that converges (pointwise) to a function that is not bounded. \end{itemize}
+\subsection*{Proof}
+(a) Since $(f_n)$ converges uniformly to $f$ on $S$, for any $\varepsilon > 0$ there exists $N \in \mathbb{N}$ such that for all $n \ge N$ and all $x \in S$,  
+\[
+|f(x) - f_n(x)| < \varepsilon.
+\]
+Fix such an $n \ge N$. Then, for all $x \in S$, we have  
+\[
+|f(x)| = |f(x) - f_n(x) + f_n(x)| \le |f(x) - f_n(x)| + |f_n(x)| < \varepsilon + |f_n(x)|.
+\]
+Since $f_n$ is bounded on $S$, there exists $M_n > 0$ such that $|f_n(x)| \le M_n$ for all $x \in S$. Thus,  
+\[
+|f(x)| < \varepsilon + M_n \quad \text{for all } x \in S.
+\]
+Choosing $\varepsilon = 1$ (or any positive number), we get a bound  
+\[
+|f(x)| \le M := M_n + 1 \quad \text{for all } x \in S,
+\]  
+so $f$ is bounded on $S$. \(\blacksquare\)
+\\
+\\
+(b) We want to show that the sequence $(f_n)$ is uniformly bounded on $S$. That is, there exists a number $M$ such that 
+$|f_n(x)| \le M$ for all $x \in S$ and all $n \in \mathbb{N}$.
+\\
+\\
+Since $(f_n)$ converges uniformly to $f$ on $S$, choose $\varepsilon = 1$. Then there exists $N \in \mathbb{N}$ such that for all $n \ge N$ and all $x \in S$:
+\[
+|f_n(x) - f(x)| < 1.
+\]
+Then, for all $n \ge N$ and all $x \in S$, we have
+\[
+|f_n(x)| = |f_n(x) - f(x) + f(x)| \le |f_n(x) - f(x)| + |f(x)| < 1 + |f(x)|.
+\]
+From part (a), we know that $f$ is bounded on $S$, so there exists $M_f > 0$ such that $|f(x)| \le M_f$ for all $x \in S$. Therefore, for $n \ge N$:
+\[
+|f_n(x)| \le 1 + M_f \quad \forall x \in S.
+\]
+For the finitely many remaining terms $f_1, f_2, \dots, f_{N-1}$, each is bounded on $S$, say
+\[
+|f_k(x)| \le M_k \quad \text{for } k = 1, 2, \dots, N-1.
+\]
+Finally, define
+\[
+M = \max\{M_1, M_2, \dots, M_{N-1}, 1 + M_f\}.
+\]
+Then, for all $n \in \mathbb{N}$ and all $x \in S$, we have
+\[
+|f_n(x)| \le M.
+\]
+Hence, the sequence $(f_n)$ is uniformly bounded on $S$. \(\blacksquare\)
+\\
+\\
+(c) Consider the sequence of functions $(f_n)$ defined on $\mathbb{R}$ by
+\[
+f_n(x) = 
+\begin{cases}
+x & \text{if } |x| \le n, \\
+n & \text{if } x > n, \\
+-n & \text{if } x < -n.
+\end{cases}
+\]
+- Each $f_n$ is bounded on $\mathbb{R}$ because for all $x \in \mathbb{R}$, $|f_n(x)| \le n$.
+\\
+- As $n \to \infty$, for each fixed $x \in \mathbb{R}$, eventually $n > |x|$ and thus $f_n(x) = x$.
+\\
+- Therefore, $(f_n)$ converges pointwise to the function
+\[
+f(x) = x,
+\]
+which is not bounded on $\mathbb{R}$.
+\\
+\\
+Hence, this sequence of bounded functions converges pointwise to an unbounded function. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 5}
+Let 
+\[
+f_n(x) = x + \frac{1}{n} \quad \text{and} \quad f(x) = x
+\] 
+for all real numbers $x$.
+\\
+\\
+\textbf{Part (a):} Show that $(f_n)$ converges uniformly to $f$ on the set of real numbers.
+\\
+\\
+\textbf{Part (b):} Show that $(f_n^2)$ converges pointwise to $f^2$ on the set of real numbers, but not uniformly.
+\subsection*{Proof}
+\textbf{(a)} Uniform convergence of $f_n$ to $f$
+Compute the difference:
+\[
+|f_n(x) - f(x)| = \left| x + \frac{1}{n} - x \right| = \frac{1}{n}.
+\]
+Since this does not depend on $x$, for any $\varepsilon > 0$, choose
+\[
+N = \left\lceil \frac{1}{\varepsilon} \right\rceil.
+\]
+Then for all $n \ge N$ and all $x \in \mathbb{R}$:
+\[
+|f_n(x) - f(x)| = \frac{1}{n} \le \frac{1}{N} \le \varepsilon.
+\]
+Hence, $(f_n)$ converges uniformly to $f$ on $\mathbb{R}$.
+\\
+\\
+\textbf{(b)} Pointwise but not uniform convergence of $f_n^2$ to $f^2$
+Compute the square difference:
+\[
+f_n^2(x) = \left(x + \frac{1}{n}\right)^2 = x^2 + \frac{2x}{n} + \frac{1}{n^2}, \quad f^2(x) = x^2,
+\]
+so
+\[
+|f_n^2(x) - f^2(x)| = \frac{2|x|}{n} + \frac{1}{n^2}.
+\]
+For fixed $x \in \mathbb{R}$, as $n \to \infty$,
+\[
+\frac{2|x|}{n} + \frac{1}{n^2} \to 0.
+\]
+Thus, $(f_n^2)$ converges pointwise to $f^2$.
+\\
+\\
+Suppose uniform convergence holds. Then we would need some $N$ such that
+\[
+|f_n^2(x) - f^2(x)| < \varepsilon \quad \text{for all } x \in \mathbb{R} \text{ and all } n \ge N.
+\]
+However, for any fixed $n$, choose $x = n \varepsilon$. Then
+\[
+|f_n^2(x) - f^2(x)| = \frac{2|x|}{n} + \frac{1}{n^2} \ge \frac{2(n \varepsilon)}{n} = 2 \varepsilon > \varepsilon,
+\]
+which violates the uniform convergence condition. 
+\\
+\\
+Therefore, $(f_n^2)$ does \textbf{not} converge uniformly to $f^2$. \(\blacksquare\)
+
+
+\end{document}

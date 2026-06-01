@@ -1,0 +1,390 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+\title{HW6 MA}
+\author{Brian Martínez}
+\date{February 2024}
+
+\begin{document}
+
+\maketitle
+
+\section{\textit{Section 8}}
+\subsection*{Problem 18}
+Find all the orbits of the given permutations.
+\\
+\\
+\[
+\left(
+\begin{array}{cccccccc}
+1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+5 & 6 & 2 & 4 & 8 & 3 & 1 & 7\\
+\end{array}
+\right)
+\]
+\subsection*{Sol:}
+If we represent the permutation as a disjoint cycles we get:
+\\
+\\
+\[
+\left(
+\begin{array}{cccccccc}
+1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+5 & 3 & 2 & 8 & 4 & 7 & 6 & 1\\
+\end{array}
+\right)
+= (1, 5, 8, 7)(2, 6, 3)(4)
+\]
+Then we can calculate the orbit of the number by taking those numbers that are related to each other
+\\
+\\
+Therefore, \(\{1, 5, 8, 7\}\) is the orbit of the first cycle and \(\{2, 6, 3\}\) is the orbit of the second cycle. Finally, \(\{4\}\) is the orbit of \((4)\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 25}
+Express the permutation as a product of disjoint cycles, and then as a product of transpositions.
+\\
+\\
+\[
+\left(
+\begin{array}{cccccccc}
+1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+5 & 3 & 2 & 8 & 4 & 7 & 6 & 1\\
+\end{array}
+\right)
+\]
+\subsection*{Sol:}
+First, we need to find the cycles.
+\\
+\\
+\[
+\left(
+\begin{array}{cccccccc}
+1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+5 & 3 & 2 & 8 & 4 & 7 & 6 & 1\\
+\end{array}
+\right)
+= (1, 5, 4, 8)(2, 3)(6, 7)
+\]
+\\
+\\
+Now, we need to break into transpositions those cycles with more than two elements. 
+\\
+\\
+In this case is just the first cycle, \((1, 5, 4, 8)= (1, 5)(1, 4)(1, 8)\).
+\\
+\\
+Therefore, \((1, 5, 4, 8)(2, 3)(6, 7) = (1, 8)(1, 4)(1, 5)(2, 3)(6, 7)\)
+
+\newpage
+\subsection*{Problem 43}
+Show that for every permutation \(H\) of \(S_n\) for \(n \geq 2\), either all the permutation in \(H\) are even or exactly half of them are even.
+\subsection*{Proof:}
+if \(H\) has just even elements, we are done. Therefore, Suppose all the permutations in \(H\) are not even. Therefore, there are at least one permutation \(\sigma\) which is odd.
+\\
+\\
+Now consider the function \(f : H_1 \rightarrow H_2, f(x) = \sigma x\) for all \(x \in H_1\) where \(H_1\) the set of odd permutations in \(H\) and \(H_2\) is a set of even permutations in \(H\).
+\\
+\\
+Therefore, we need to proof that this function is a one-to-one correspondence.
+\\
+\\
+Let \(h_1, h_2 \in H_1\), then 
+\\
+\\
+\(f(h_1) = f(h_2)\)
+\\
+\\
+\(\sigma h_1 = \sigma h_2\)
+\\
+\\
+\(\sigma^{-1} \sigma h_1 = \sigma^{-1} \sigma h_2\)
+\\
+\\
+In fact, \(h_1 = h_2\), and \(f\) is one-to-one.
+\\
+\\
+Now, we need to prove that \(f\) is onto. For that, let \(y \in H_2\), then \(y\) is an even permutation and we need to find an odd permutation \(x \in H_1\) such that \(f(x) = y\). 
+\\
+\\
+Now, consider \(x = \sigma^{-1}y\).
+\\
+\\
+Therefore, \(f(x) = \sigma \sigma^{-1}y = y\).
+\\
+\\
+Therefore, \(f\) is onto. Hence, \(|H_1| = |H_2| = \frac{|H|}{2}\). \(\blacksquare\)
+
+\newpage
+\section{\textit{Section 9}}
+\subsection*{Problem 6}
+Find the order of the given element of the direct product.
+\\
+\\
+\((3, 10, 9)\) in \(\mathbb{Z}_4 X \mathbb{Z}_{12} X \mathbb{Z}_{15}\)
+\subsection*{Sol:}
+First, we need to find the greatest common divisors of the each element in their group.
+\\
+\\
+Thus, \(3\) in \(\mathbb{Z}_4\), \(gcd(3, 4) = 1\). \(10\) in \(\mathbb{Z}_{10}\), \(gcd(10, 12) = 2\). \(9\) in \(\mathbb{Z}_{15}\), \(gcd(9, 15) = 3\).
+\\
+\\
+Now, we need to to use 6.15 in order to find the order of each subgroup.
+\\
+\\
+\(\frac{4}{1} = 4\)
+\\
+\\
+\(\frac{12}{2} = 6\)
+\\
+\\
+\(\frac{15}{3} = 5\)
+\\
+\\
+Finally, we need to compute the least common multiple. 
+\\
+\\
+\(lcm(4, 5, 6) = 60\).
+\\
+\\
+Therefore, by 9.9, the order of \((3, 10, 9)\) in \(\mathbb{Z}_4 X \mathbb{Z}_{12} X \mathbb{Z}_{15}\) is \(60\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 24}
+Find all abelian groups, up to isomorphism, of the given order. For each group find the invariant factors.
+\\
+\\
+Order \(720\).
+\subsection*{Sol:}
+First, we need to find the prime factorization of \(720\). In this case, \(720 = 2^43^25\).
+\\
+\\
+Therefore, \(\mathbb{Z}_2 X \mathbb{Z}_2 X \mathbb{Z}_2 X \mathbb{Z}_2 X \mathbb{Z}_3 X \mathbb{Z}_3 X \mathbb{Z}_5\)
+\\
+\\
+Now, in order to find the invariant factors, we need to greatest factor of each element.
+\\
+\\
+\begin{tabular}{|c|c|c|c|} % Definición de la tabla con 4 columnas, cada una centrada
+\hline % Línea horizontal en la parte superior de la tabla
+2 & 2 & 2 & 2 \\ % Contenido de la primera fila, separado por "&"
+\hline % Línea horizontal
+3 & 3 & 1 & 1 \\ % Contenido de la segunda fila
+\hline % Línea horizontal
+5 & 1 & 1 & 1 \\ % Contenido de la tercera fila
+\hline % Línea horizontal en la parte inferior de la tabla
+\end{tabular}
+\\
+\\
+Then the invariant factors version is \(\mathbb{Z}_2 X \mathbb{Z}_2 X \mathbb{Z}_6 X \mathbb{Z}_{30}\)
+\\
+\\
+Now, we need to get the rest of the combinations.
+\\
+\\
+Therefore, \(\mathbb{Z}_2 X \mathbb{Z}_2 X \mathbb{Z}_2 X \mathbb{Z}_2 X \mathbb{Z}_9 X \mathbb{Z}_5\)
+\\
+\\
+\begin{tabular}{|c|c|c|c|} % Definición de la tabla con 4 columnas, cada una centrada
+\hline % Línea horizontal en la parte superior de la tabla
+2 & 2 & 2 & 2 \\ % Contenido de la primera fila, separado por "&"
+\hline % Línea horizontal
+9 & 1 & 1 & 1 \\ % Contenido de la segunda fila
+\hline % Línea horizontal
+5 & 1 & 1 & 1 \\ % Contenido de la tercera fila
+\hline % Línea horizontal en la parte inferior de la tabla
+\end{tabular}
+\\
+\\
+Then the invariant factors version is \(\mathbb{Z}_2 X \mathbb{Z}_2 X \mathbb{Z}_2 X \mathbb{Z}_{90}\)
+\\
+\\
+\(\mathbb{Z}_2 X \mathbb{Z}_2 X \mathbb{Z}_4 X \mathbb{Z}_3 X \mathbb{Z}_3 X \mathbb{Z}_5\)
+\\
+\\
+\begin{tabular}{|c|c|c|c|} % Definición de la tabla con 4 columnas, cada una centrada
+\hline % Línea horizontal en la parte superior de la tabla
+4 & 2 & 2 & 1 \\ % Contenido de la primera fila, separado por "&"
+\hline % Línea horizontal
+3 & 3 & 1 & 1 \\ % Contenido de la segunda fila
+\hline % Línea horizontal
+5 & 1 & 1 & 1 \\ % Contenido de la tercera fila
+\hline % Línea horizontal en la parte inferior de la tabla
+\end{tabular}
+\\
+\\
+Then the invariant factors version is \(\mathbb{Z}_2 X \mathbb{Z}_6 X \mathbb{Z}_{60}\)
+\\
+\\
+\(\mathbb{Z}_2 X \mathbb{Z}_2 X \mathbb{Z}_4 X \mathbb{Z}_9 X \mathbb{Z}_5\)
+\\
+\\
+\begin{tabular}{|c|c|c|c|} % Definición de la tabla con 4 columnas, cada una centrada
+\hline % Línea horizontal en la parte superior de la tabla
+4 & 2 & 2 & 1 \\ % Contenido de la primera fila, separado por "&"
+\hline % Línea horizontal
+9 & 1 & 1 & 1 \\ % Contenido de la segunda fila
+\hline % Línea horizontal
+5 & 1 & 1 & 1 \\ % Contenido de la tercera fila
+\hline % Línea horizontal en la parte inferior de la tabla
+\end{tabular}
+\\
+\\
+Then the invariant factors version is \(\mathbb{Z}_2 X \mathbb{Z}_2 X \mathbb{Z}_{180}\)
+\\
+\\
+\(\mathbb{Z}_2 X \mathbb{Z}_8 X \mathbb{Z}_3 X \mathbb{Z}_3 X \mathbb{Z}_5\)
+\\
+\\
+\begin{tabular}{|c|c|c|c|} % Definición de la tabla con 4 columnas, cada una centrada
+\hline % Línea horizontal en la parte superior de la tabla
+8 & 2 & 1 & 1 \\ % Contenido de la primera fila, separado por "&"
+\hline % Línea horizontal
+3 & 3 & 1 & 1 \\ % Contenido de la segunda fila
+\hline % Línea horizontal
+5 & 1 & 1 & 1 \\ % Contenido de la tercera fila
+\hline % Línea horizontal en la parte inferior de la tabla
+\end{tabular}
+\\
+\\
+Then the invariant factors version is \(\mathbb{Z}_6 X \mathbb{Z}_{120}\)
+\\
+\\
+\(\mathbb{Z}_2 X \mathbb{Z}_8 X \mathbb{Z}_9 X \mathbb{Z}_5\)
+\\
+\\
+\begin{tabular}{|c|c|c|c|} % Definición de la tabla con 4 columnas, cada una centrada
+\hline % Línea horizontal en la parte superior de la tabla
+8 & 2 & 1 & 1 \\ % Contenido de la primera fila, separado por "&"
+\hline % Línea horizontal
+9 & 1 & 1 & 1 \\ % Contenido de la segunda fila
+\hline % Línea horizontal
+5 & 1 & 1 & 1 \\ % Contenido de la tercera fila
+\hline % Línea horizontal en la parte inferior de la tabla
+\end{tabular}
+\\
+\\
+Then the invariant factors version is \(\mathbb{Z}_2 X \mathbb{Z}_{360}\)
+\\
+\\
+\(\mathbb{Z}_4 X \mathbb{Z}_4 X \mathbb{Z}_3 X \mathbb{Z}_3 X \mathbb{Z}_5\)
+\\
+\\
+\begin{tabular}{|c|c|c|c|} % Definición de la tabla con 4 columnas, cada una centrada
+\hline % Línea horizontal en la parte superior de la tabla
+4 & 4 & 1 & 1 \\ % Contenido de la primera fila, separado por "&"
+\hline % Línea horizontal
+3 & 3 & 1 & 1 \\ % Contenido de la segunda fila
+\hline % Línea horizontal
+5 & 1 & 1 & 1 \\ % Contenido de la tercera fila
+\hline % Línea horizontal en la parte inferior de la tabla
+\end{tabular}
+\\
+\\
+Then the invariant factors version is \(\mathbb{Z}_{12} X \mathbb{Z}_{60}\)
+\\
+\\
+\(\mathbb{Z}_4 X \mathbb{Z}_4 X \mathbb{Z}_9 X \mathbb{Z}_5\)
+\\
+\\
+\begin{tabular}{|c|c|c|c|} % Definición de la tabla con 4 columnas, cada una centrada
+\hline % Línea horizontal en la parte superior de la tabla
+4 & 4 & 1 & 1 \\ % Contenido de la primera fila, separado por "&"
+\hline % Línea horizontal
+9 & 1 & 1 & 1 \\ % Contenido de la segunda fila
+\hline % Línea horizontal
+5 & 1 & 1 & 1 \\ % Contenido de la tercera fila
+\hline % Línea horizontal en la parte inferior de la tabla
+\end{tabular}
+\\
+\\
+Then the invariant factors version is \(\mathbb{Z}_4 X \mathbb{Z}_{180}\)
+\\
+\\
+\(\mathbb{Z}_16 X \mathbb{Z}_3 X \mathbb{Z}_3 X \mathbb{Z}_5\)
+\\
+\\
+\begin{tabular}{|c|c|c|c|} % Definición de la tabla con 4 columnas, cada una centrada
+\hline % Línea horizontal en la parte superior de la tabla
+16 & 1 & 1 & 1 \\ % Contenido de la primera fila, separado por "&"
+\hline % Línea horizontal
+3 & 3 & 1 & 1 \\ % Contenido de la segunda fila
+\hline % Línea horizontal
+5 & 1 & 1 & 1 \\ % Contenido de la tercera fila
+\hline % Línea horizontal en la parte inferior de la tabla
+\end{tabular}
+\\
+\\
+Then the invariant factors version is \(\mathbb{Z}_3 X \mathbb{Z}_{240}\)
+\\
+\\
+\(\mathbb{Z}_16 X \mathbb{Z}_9 X \mathbb{Z}_5\)
+\\
+\\
+\begin{tabular}{|c|c|c|c|} % Definición de la tabla con 4 columnas, cada una centrada
+\hline % Línea horizontal en la parte superior de la tabla
+16 & 1 & 1 & 1 \\ % Contenido de la primera fila, separado por "&"
+\hline % Línea horizontal
+9 & 1 & 1 & 1 \\ % Contenido de la segunda fila
+\hline % Línea horizontal
+5 & 1 & 1 & 1 \\ % Contenido de la tercera fila
+\hline % Línea horizontal en la parte inferior de la tabla
+\end{tabular}
+\\
+\\
+Then the invariant factors version is \(\mathbb{Z}_{720}\) \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 47}
+Let \(G\) be an abelian group. Let \(H\) be a subset \(G\) consisting of ht identity together with all elements of \(G\) of order \(2\). Show that \(H\) is a subgroup of \(G\).
+\subsection*{Proof:}
+Let \(G\) be an abelian group and \(H = \{g \in G : |g| = 2 or g = e\}\).
+\\
+\\
+First, we need to prove that \(H\) is close.
+\\
+\\
+Consider \(g_1, g_2 \in H\). Then \((g_1g_2)^2 = (g_1g_2)(g_1g_2)\) and since \(G\) is abelian, \((g_1g_2)(g_1g_2) = (g_1g_1g_2g_2) = g_1^2g_2^2\) and since \(H\) has the identity element and elements of order \(2\), \(g_1^2g_2^2 = ee = e\). Therefore, \(H\) is close.
+\\
+\\
+Now, by definition of \(H\), the identity element \(e \in H\), hence we only need to prove that ther are inverse elements. 
+\\
+\\
+Consider that \(a \in H\), then
+\\
+\\
+\(a^2 = e\)
+\\
+\\
+\(aa = e\)
+\\
+\\
+\(aaa^{-1} = ea^{-1}\)
+\\
+\\
+\(a = a^{-1}\)
+\\
+\\
+Therefore, \(a^{-1} \in H\), and \(H \leq G\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 49}
+Find a counterexample of \textbf{Problem 47} with the hypothesis that \(G\) is abelian omitted.
+\subsection*{Proof:}
+Consider \(G = S_3 = \{i, (1, 2), (1, 3), (2, 3), (1, 2, 3), (1, 3, 2)\}\).
+\\
+\\
+Then \(H = \{i, (1, 2), (1, 3), (2, 3)\}\) is a subgroup of \(G\).
+\\
+\\
+For example, take \((1, 2)\) and \((2, 3)\). Both are order two, since \((1, 2)^2 = (1)(2) = i\) and \((2, 3)^2 = (2)(3) = i\), but \(((1, 2)(2, 3))^2 = (1, 2)(2, 3)(1, 2)(2, 3) = (1, 2, 3)(1, 2, 3) = (2, 3, 1)\) which is not in \(H\).
+\\
+\\
+Therefore, \(H\) is not close. \(\blacksquare\)
+
+\end{document}

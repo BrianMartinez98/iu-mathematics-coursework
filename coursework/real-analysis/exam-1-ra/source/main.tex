@@ -1,0 +1,570 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{mathrsfs}
+
+\title{MATH-M413: Midterm Exam}
+\author{Brian Martínez}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Consider the set $A = \{x \in \mathbb{Q} \, : \, x \geq 0\text{ and } x^2 < 3\}$.
+Find each of the following if they exist. If they do not exist, state why.
+\begin{enumerate}
+\item[(a)] The supremum of $A$, $\sup(A)$.
+\item[(b)] The maximum of $A$, $\max(A)$.
+\item[(c)] The infimum of $A$, $\inf(A)$.
+\item[(d)] The minimum of $A$, $\min(A)$.
+\end{enumerate}
+
+\subsection*{Proof}
+(a) The set $A$ consists of all rational numbers $x \geq 0$ such that $x^2 < 3$. The set of real numbers satisfying $x^2 < 3$ is $(-\sqrt{3}, \sqrt{3})$, but we only consider rational numbers in this interval. 
+\\
+\\
+Since $\sqrt{3}$ is irrational, it does not belong to $A$. However, for any $\epsilon > 0$, we can find a rational number $q \in A$ such that $\sqrt{3} - \epsilon < q < \sqrt{3}$. This means that $\sup(A) = \sqrt{3}$.
+\[
+\sup(A) = \sqrt{3}
+\]
+(b) Suppose, for contradiction, that there exists a rational number \(m \in A\) such that \(m = \max(A)\), meaning \(m\) is the largest element of \(A\).  
+By the definition of \(A\), we have
+\[
+m^2 < 3.
+\]
+Since \(\sqrt{3}\) is irrational and is the least upper bound of \(A\), we define
+\[
+m' = m + \frac{\sqrt{3} - m}{2}.
+\]
+Clearly, \(m'\) is rational because it is the midpoint between two rationally approximable numbers. Moreover, since \(m < \sqrt{3}\), we have
+\[
+m' = \frac{m + \sqrt{3}}{2} < \sqrt{3}.
+\]
+Now, we verify that \((m')^2 < 3\)
+\[
+(m')^2 = \left(\frac{m + \sqrt{3}}{2}\right)^2 = \frac{m^2 + 2m\sqrt{3} + 3}{4}.
+\]
+Since \(m^2 < 3\), let \(m^2 = 3 - \epsilon\) for some \(\epsilon > 0\), so
+\[
+(m')^2 = \frac{(3 - \epsilon) + 2m\sqrt{3} + 3}{4} = \frac{6 - \epsilon + 2m\sqrt{3}}{4}.
+\]
+Since \(2m\sqrt{3} < 6\), we get
+\[
+(m')^2 < \frac{12 - \epsilon}{4} = 3 - \frac{\epsilon}{4} < 3.
+\]
+Thus, \(m' \in A\), contradicting the assumption that \(m\) was the maximum. Therefore
+\[
+\max(A) \text{ does not exist.}
+\]
+(c) Since $x \geq 0$ for all $x \in A$, the greatest lower bound (infimum) of $A$ is 0. Moreover, since 0 is in $A$, we conclude
+\[
+\inf(A) = 0
+\]
+(d) A minimum element of $A$ would be the smallest element in $A$. Since $0 \in A$ and there is no rational number in $A$ smaller than 0, the minimum of $A$ is
+\[
+\min(A) = 0
+\]
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+
+\newpage
+\subsection*{Problem 2}
+Let $S \subseteq \mathbb{R}$. Define $S^0 = \bigcup \{U \, : \,, U \subseteq S \
+text{ and } U \text{is open}\}$. That is, $S^0$ is the union of all open subsets of
+$S$.
+\begin{enumerate}
+\item[(a)] Prove that $S^0$ is an open subset of $S$.
+\item[(b)] Show that $S^0$ is the largest open subset of $S$, that is, show that if
+$V \subseteq S$ is open, then $V \subseteq S^0$.
+\end{enumerate}
+
+\subsection*{Proof}
+For this problem, I will use the Definition 3.3.5.
+\\
+\\
+(a) By Theorem 3.4.10(a), the union of any collection of open sets is open. Since \(S^0\) is defined as the union of all open subsets of \(S\), it follows immediately that \(S^0\) is open in \(S\).
+\\
+\\
+(b) We prove this by contradiction. Suppose there exists an open subset \(V \subseteq S\) such that \(S^0 \subsetneq V\), meaning there is some \(x \in V \setminus S^0\).
+\\
+\\
+Since \(V\) is open in \(S\), there exists an open set \(U\) such that \(x \in U \subseteq V\). By definition, every open subset of \(S\) is contained in \(S^0\), so \(U \subseteq S^0\). But this contradicts the assumption that \(x \notin S^0\), since \(x \in U \subseteq S^0\).
+\\
+\\
+Thus, no such \(V\) can exist, and we conclude that \(V = S^0\), meaning \(S^0\) is the largest open subset of \(S\).
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+
+\newpage
+\subsection*{Problem 3 (a)}
+Let $K_1$ and $K_2$ be compact subsets of $\mathbb{R}$.
+\begin{enumerate}
+\item[(a)] Use the definition of compactness to prove that $K_1 \cup K_2$ is
+compact.
+\end{enumerate}
+\subsection*{Proof}
+Let \(K_1\) and \(K_2\) be compact subsets of \(\mathbb{R}\).
+\\
+\\
+Since \(K_1\) is compact, there exists a finite subcover \(\{U_{\alpha_1}, U_{\alpha_2}, \dots, U_{\alpha_n}\}\) of \( K_1 \) from the collection \(\{U_\alpha \}_{\alpha \in A}\),
+\[
+K_1 \subseteq \bigcup_{i=1}^{n} U_{\alpha_i}.
+\]
+Similarly, since \( K_2 \) is compact, there exists a finite subcover \( \{ U_{\beta_1}, U_{\beta_2}, \dots, U_{\beta_m} \} \) of \( K_2 \) from the same collection \( \{ U_\alpha \}_{\alpha \in A} \), i.e.,
+\[
+K_2 \subseteq \bigcup_{j=1}^{m} U_{\beta_j}.
+\]
+Now, consider the union of these two finite subcovers:
+\[
+\{ U_{\alpha_1}, U_{\alpha_2}, \dots, U_{\alpha_n}, U_{\beta_1}, U_{\beta_2}, \dots, U_{\beta_m} \}.
+\]
+Now, consider the union of both covers
+\[
+K_1 \cup K_2 \subseteq \bigcup_{i=1}^{n} U_{\alpha_i} \cup \bigcup_{j=1}^{m} U_{\beta_j}.
+\]
+Thus, the collection \( \{ U_{\alpha_1}, U_{\alpha_2}, \dots, U_{\alpha_n}, U_{\beta_1}, U_{\beta_2}, \dots, U_{\beta_m} \} \) is a finite subcover of \( K_1 \cup K_2 \).
+\\
+\\
+Since every open cover of \(K_1 \cup K_2\) has a finite subcover, we conclude that \(K_1 \cup K_2\) is compact.
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+
+\newpage
+\subsection*{Problem 3 (b)}
+Let $K_1$ and $K_2$ be compact subsets of $\mathbb{R}$.
+\begin{enumerate}
+\item[(b)] Use the Heine-Borel Theorem to prove that $K_1 \cup K_2$ is compact.
+\end{enumerate}
+\subsection*{Proof}
+By the Heine-Borel Theorem, if \(K_1 \cup K_2\) is both closed and bounded, then \(K_1 \cup K_2\) is compact.
+\\
+\\
+1. Since \(K_1\) and \(K_2\) are compact, they are both closed and bounded by the Heine-Borel Theorem in \(\mathbb{R}\).
+\\
+\\
+Since \(K_1\) and \(K_2\) are bounded, there exist real numbers \(M_1, M_2 > 0\) such that
+\[
+|x| \leq M_1 \quad \text{for all} \quad x \in K_1
+\]
+and
+\[
+|y| \leq M_2 \quad \text{for all} \quad y \in K_2.
+\]
+Thus, any element \(z \in K_1 \cup K_2\) satisfies
+\[
+|z| \leq \max(M_1, M_2).
+\]
+This shows that \(K_1 \cup K_2\) is bounded.
+\\
+\\
+2. Since \(K_1\) is closed and \(K_2\) is closed, and by Corollary 3.4.11(b), which states that the union of a finite number of closed sets is closed, we conclude that \(K_1 \cup K_2\) is closed.
+\\
+\\
+Therefore, since \(K_1 \cup K_2\) is both closed and bounded, by the Heine-Borel Theorem, \(K_1 \cup K_2\) is compact.
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+
+\newpage
+\subsection*{Problem 4 (a)}
+We define the sequence $(s_n)$ recursively by letting $s_1 = 1$, and $s_{n + 1} = \sqrt{2s_n + 2}$.
+\begin{enumerate}
+\item[(a)] Prove that $(s_n)$ is convergent.
+\end{enumerate}
+\subsection*{Proof}
+To prove that \((s_n)\) is convergent, we will first show that it is bounded and monotonic.
+\\
+\\
+We will prove by induction that \(s_n \leq 3\) for all \(n\).
+\\
+\\
+\textit{Base case:} For \(n = 1\), we have
+\[
+s_1 = 1 \leq 3.
+\]
+Thus, the base case holds.
+\\
+\\
+\textit{Inductive step:} Suppose that \(s_n \leq 3\) for some \(n\). We need to show that \(s_{n+1} \leq 3\). From the recursive relation, we have
+\[
+s_{n+1} = \sqrt{2s_n + 2}.
+\]
+Using the inductive hypothesis \(s_n \leq 3\), we get
+\[
+s_{n+1} = \sqrt{2s_n + 2} \leq \sqrt{2 \cdot 3 + 2} = \sqrt{8} = 2.828.
+\]
+Since \(2.828\) is less than $3$, the sequence is bounded.
+\\
+\\
+Now we will prove by induction that the sequence \((s_n)\) is increasing, \(s_{n+1} \geq s_n\) for all \(n\).
+\\
+\\
+\textit{Base case:} For \(n = 1\), we have
+\[
+s_1 = 1, \quad s_2 = \sqrt{2s_1 + 2} = \sqrt{2 \cdot 1 + 2} = \sqrt{4} = 2.
+\]
+Thus, \(s_2 \geq s_1\), so the base case holds.
+\\
+\\
+\textit{Inductive step:} Suppose that \(s_n \leq s_{n+1}\) for some \(n\), \(s_n \leq \sqrt{2s_n + 2}\). We need to show that \(s_{n+1} \leq s_{n+2}\).
+\\
+\\
+From the recursive relation
+\[
+s_{n+1} = \sqrt{2s_n + 2}, \quad s_{n+2} = \sqrt{2s_{n+1} + 2}.
+\]
+We want to show that
+\[
+\sqrt{2s_n + 2} \leq \sqrt{2s_{n+1} + 2}.
+\]
+Squaring both sides
+\[
+2s_n + 2 \leq 2s_{n+1} + 2.
+\]
+This simplifies to
+\[
+s_n \leq s_{n+1}.
+\]
+By the inductive hypothesis, we have \(s_n \leq s_{n+1}\), so the inequality holds, and the sequence is increasing.
+\\
+\\
+Since \((s_n)\) is both bounded above and increasing, by the Monotone Convergence Theorem, the sequence \((s_n)\) is convergent.
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+
+\newpage
+\subsection*{Problem 4 (b)}
+We define the sequence $(s_n)$ recursively by letting $s_1 = 1$, and $s_{n + 1} = \sqrt{2s_n + 2}$.
+\begin{enumerate}
+\item[(b)] Find $\lim s_n$.
+\end{enumerate}
+\subsection*{Proof}
+Let \(L = \lim s_n\). By theorem 4.1.14, If a sequence converges, its limit is unique. Therefore, taking the limit of both sides of the recursive relation
+\[
+L = \sqrt{2L + 2}.
+\]
+Squaring both sides
+\[
+L^2 = 2L + 2.
+\]
+Rearranging:
+\[
+L^2 - 2L - 2 = 0.
+\]
+Solving this quadratic equation
+\[
+L = \frac{-(-2) \pm \sqrt{(-2)^2 - 4(1)(-2)}}{2(1)} = \frac{2 \pm \sqrt{4 + 8}}{2} = \frac{2 \pm \sqrt{12}}{2} = \frac{2 \pm 2\sqrt{3}}{2} = 1 \pm \sqrt{3}.
+\]
+Since \(L\) must be positive, because $s_n$ is an increasing sequence, we have \(L = 1 + \sqrt{3}\).
+\\
+\\
+Thus,
+\[
+\lim s_n = 1 + \sqrt{3}.
+\]
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+
+\newpage
+\subsection*{Problem 5}
+Suppose that $f: [a,b] \rightarrow \mathbb{R}$ is continuous and $f([a,b]) \
+subseteq \mathbb{Q}$. Prove that $f$ is constant.
+\subsection*{Proof}
+We know that the interval \([a,b]\) is a connected subset of \(\mathbb{R}\). The image of a connected set under a continuous function is also connected. Since \(f\) is continuous, the image \(f([a,b])\) must be a connected subset of \(\mathbb{R}\).
+\\
+\\
+The set of rational numbers \(\mathbb{Q}\) is totally disconnected, meaning that the only connected subsets of \(\mathbb{Q}\) are singletons. A connected set in \(\mathbb{R}\) can only be a point, because any two distinct rational numbers can be separated by an irrational number, which breaks connectivity.
+\\
+\\
+Since \(f([a,b]) \subseteq \mathbb{Q}\) and \(f([a,b])\) is connected (as \([a,b]\) is connected and \(f\) is continuous), it follows that \(f([a,b])\) must be a single point in \(\mathbb{Q}\).
+\\
+\\
+Thus, there exists a constant \(c \in \mathbb{Q}\) such that for all \(x \in [a,b]\), \(f(x) = c\). Therefore, \(f\) is a constant function.
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+
+\end{document}

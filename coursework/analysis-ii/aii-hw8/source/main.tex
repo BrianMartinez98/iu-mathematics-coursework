@@ -1,0 +1,236 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{HW8}
+\author{Brian Martínez}
+\date{Mar 2026}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Let $E \subseteq \mathbb{R}$. Show that $E$ is measurable if and only if $\chi_E$ is measurable.
+\subsection*{Proof}
+($\Rightarrow$) Suppose that $E$ is measurable.
+\\
+\\
+Recall that $\chi_E : \mathbb{R} \to \mathbb{R}$ is defined by
+\[
+\chi_E(x) =
+\begin{cases}
+1 & \text{if } x \in E, \\
+0 & \text{if } x \notin E.
+\end{cases}
+\]
+Let $c \in \mathbb{R}$. We show that the set
+\[
+\{x \in \mathbb{R} : \chi_E(x) > c\}
+\]
+is measurable.
+
+\begin{itemize}
+    \item \textbf{Case 1:} $c < 0$. Then $\chi_E(x) \ge 0$ for all $x$, so
+    \[
+    \{x \in \mathbb{R} : \chi_E(x) > c\} = \mathbb{R},
+    \]
+    which is measurable.
+
+    \item \textbf{Case 2:} $0 \le c < 1$. Then $\chi_E(x) > c$ if and only if $\chi_E(x) = 1$, i.e., $x \in E$. Hence,
+    \[
+    \{x \in \mathbb{R} : \chi_E(x) > c\} = E,
+    \]
+    which is measurable by assumption.
+
+    \item \textbf{Case 3:} $c \ge 1$. Then $\chi_E(x) \le 1$ for all $x$, so
+    \[
+    \{x \in \mathbb{R} : \chi_E(x) > c\} = \emptyset,
+    \]
+    which is measurable.
+\end{itemize}
+
+Since in all cases the set $\{x : \chi_E(x) > c\}$ is measurable, it follows that $\chi_E$ is measurable.
+\\
+\\
+($\Leftarrow$) Suppose that $\chi_E$ is measurable.
+\\
+\\
+Since $\chi_E$ is measurable, for every $c \in \mathbb{R}$ the set
+\[
+\{x \in \mathbb{R} : \chi_E(x) > c\}
+\]
+is measurable.
+\\
+\\
+Now choose $c$ such that $0 \le c < 1$. Then
+\[
+\{x \in \mathbb{R} : \chi_E(x) > c\} = E.
+\]
+Therefore, $E$ is measurable.
+\\
+\\
+$E$ is measurable if and only if $\chi_E$ is measurable. $\blacksquare$
+
+\newpage
+\subsection*{Problem 2}
+Prove that the assumption that $m(E)$ is finite in Egoroff's Theorem cannot be removed.
+\subsection*{Proof}
+We construct a counterexample when $m(E) = \infty$.
+\\
+\\
+Let $E = [0,\infty)$, so $m(E) = \infty$, and define
+\[
+f_n(x) = \min\{x,n\}, \quad n \geq 1.
+\]
+First, each $f_n$ is measurable, since
+\[
+f_n(x) = \min\{x,n\} = \min\{g_1(x), g_2(x)\},
+\]
+where $g_1(x) = x$ is continuous (hence measurable) and $g_2(x) = n$ is constant (hence measurable). The minimum of measurable functions is measurable.
+\\
+\\
+Next, we show that $f_n(x) \to f(x) = x$ pointwise on $E$. Let $x \in [0,\infty)$ and $\varepsilon > 0$. Choose $N > x$. Then for all $n \geq N$,
+\[
+f_n(x) = \min\{x,n\} = x,
+\]
+and hence
+\[
+|f_n(x) - x| = 0 < \varepsilon.
+\]
+Thus, $f_n(x) \to x$ for all $x \in E$.
+\\
+\\
+Finally, let $F \subseteq E$ be closed with $m(E \setminus F) < 1$. Since
+\[
+E = F \cup (E \setminus F)
+\]
+is a disjoint union, we have
+\[
+m(E) = m(F) + m(E \setminus F).
+\]
+Because $m(E) = \infty$ and $m(E \setminus F) < 1$, it follows that $m(F) = \infty$, so $F$ is unbounded.
+\\
+\\
+We now show that the convergence is not uniform on $F$. Fix $N \in \mathbb{N}$. Since $F$ is unbounded, there exists $x \in F$ such that $x \geq N+1$. Then
+\[
+|f_N(x) - f(x)| = |\min\{x,N\} - x| = x - N \geq 1.
+\]
+Thus,
+\[
+|f_N(x) - f(x)| \geq 1,
+\]
+for every $N$. Therefore, $(f_n)$ does not converge uniformly to $f$ on $F$.
+\\
+\\
+We have constructed a sequence $(f_n)$ of measurable functions on a set $E$ with infinite measure that converges pointwise but fails to converge uniformly on any closed set $F \subseteq E$ with $m(E \setminus F) < 1$. Hence, the finiteness assumption in Egoroff's Theorem is essential. $\blacksquare$
+
+\newpage
+\subsection*{Problem 3}
+Complete the proof of Lemma 3.12.
+\\
+\\
+\textbf{Lemma 3.12:} Let $F \subseteq \mathbb{R}$ be a closed set and suppose that $g: F \to \mathbb{R}$ is continuous. Then there exists an extension $G: \mathbb{R} \to \mathbb{R}$ of $g$ such that $G$ is continuous.
+\subsection*{Proof}
+Since $F$ is closed, $\mathbb{R} \setminus F$ is open. Therefore, $\mathbb{R} \setminus F$ can be written as a disjoint union of countably many open intervals
+\[
+\mathbb{R} \setminus F = \bigcup_{i=1}^\infty (a_i,b_i),
+\]
+where the intervals may be bounded or unbounded.
+\\
+\\
+We define $G$ on $\mathbb{R}$ by extending $g$ from $F$ to each interval.
+\\
+\\
+First, for $x \in F$, define
+\[
+G(x) = g(x).
+\]
+Now consider each interval $(a_i,b_i)$.
+\\
+\\
+If $(a_i,b_i)$ is bounded, then $a_i, b_i \in F$. Define $G$ on $[a_i,b_i]$ to be the linear function joining $(a_i,g(a_i))$ and $(b_i,g(b_i))$,
+\[
+G(x) = g(a_i) + \frac{g(b_i) - g(a_i)}{b_i - a_i}(x - a_i), \quad x \in (a_i,b_i).
+\]
+Next, we consider the unbounded cases.
+
+\begin{itemize}
+    \item \textbf{Case 1:} $(a_i,b_i) = (a_i,\infty)$.
+
+    Here $a_i \in F$. Define
+    \[
+    G(x) = g(a_i), \quad x \in (a_i,\infty).
+    \]
+    Then $G$ is constant on $(a_i,\infty)$ and agrees with $g$ at $a_i$, hence $G$ is continuous on $[a_i,\infty)$.
+
+    \item \textbf{Case 2:} $(a_i,b_i) = (-\infty,b_i)$.
+
+    Here $b_i \in F$. Define
+    \[
+    G(x) = g(b_i), \quad x \in (-\infty,b_i).
+    \]
+    Then $G$ is constant on $(-\infty,b_i)$ and agrees with $g$ at $b_i$, hence $G$ is continuous on $(-\infty,b_i]$.
+\end{itemize}
+
+Thus, $G$ is defined on all of $\mathbb{R}$.
+\\
+\\
+It remains to check continuity. On each interval $(a_i,b_i)$, $G$ is continuous by construction. On $F$, $G = g$ is continuous. At each endpoint $a_i$ or $b_i$, continuity holds because the definitions on the intervals match the values of $g$ at those points.
+\\
+\\
+Therefore, $G$ is continuous on $\mathbb{R}$ and extends $g$.
+\\
+\\
+There exists a continuous function $G: \mathbb{R} \to \mathbb{R}$ such that $G|_F = g$. $\blacksquare$
+
+\newpage
+\subsection*{Problem 4}
+Suppose that $E$ is a measurable set of finite measure and that $(f_n)$ is a sequence of measurable functions which converges pointwise to a real-valued function $f$ on $E$.
+\\
+\\
+Show that there exist
+\\
+\\
+closed sets $\{F_k : k \in \mathbb{N}\}$ such that $(f_n)$ converges uniformly on each set $F_k$ and $m\left(E \setminus \bigcup_{k=1}^{\infty} F_k\right) = 0$.
+\subsection*{Proof}
+By Egoroff's Theorem, for each $k \in \mathbb{N}$, there exists a closed set $F_k \subseteq E$ such that $(f_n)$ converges uniformly to $f$ on $F_k$ and
+\[
+m(E \setminus F_k) < \frac{1}{k}.
+\]
+It remains to show that
+\[
+m\left(E \setminus \bigcup_{k=1}^{\infty} F_k\right) = 0.
+\]
+Using De Morgan's Law,
+\[
+E \setminus \bigcup_{k=1}^{\infty} F_k = \bigcap_{k=1}^{\infty} (E \setminus F_k).
+\]
+Observe that
+\[
+\bigcap_{k=1}^{\infty} (E \setminus F_k) \subseteq E \setminus F_k \quad \text{for every } k.
+\]
+By monotonicity of measure, we have
+\[
+m\left(\bigcap_{k=1}^{\infty} (E \setminus F_k)\right) \leq m(E \setminus F_k) < \frac{1}{k}
+\quad \text{for all } k \in \mathbb{N}.
+\]
+Since this holds for every $k$, it follows that
+\[
+m\left(\bigcap_{k=1}^{\infty} (E \setminus F_k)\right) = 0.
+\]
+Therefore,
+\[
+m\left(E \setminus \bigcup_{k=1}^{\infty} F_k\right) = 0.
+\]
+\\
+\\
+There exist closed sets $\{F_k\}$ such that $(f_n)$ converges uniformly on each $F_k$ and their union covers $E$ up to a set of measure zero. $\blacksquare$
+
+\end{document}

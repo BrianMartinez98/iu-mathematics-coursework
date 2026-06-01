@@ -1,0 +1,137 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+\title{HW2}
+\author{Brian Martínez}
+\date{Sep 2025}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Every finite subset \( X = \{P_1, P_2, \ldots, P_m\} \) of \( k^n \) is an affine variety.
+\subsection*{Proof}
+We proceed by induction on the number of points \( m \) in \( X \).
+\\
+\\
+\textbf{Base case (\( m = 1 \)):}
+Consider \( X = \{P_1\} \), where \( P_1 = (a_1, a_2, \ldots, a_n) \in k^n \).
+Define the polynomials \( f_i = x_i - a_i \) for \( i = 1, 2, \ldots, n \).
+Then, \( \mathbf{V}(f_1, f_2, \ldots, f_n) = \{P_1\} \).
+Thus, \( X \) is an affine variety.
+\\
+\\
+\textbf{Inductive step:}
+Assume that every subset of \( k^n \) with \( m \) points is an affine variety.
+Consider a subset \( X = \{P_1, P_2, \ldots, P_{m+1}\} \) with \( m+1 \) points.
+By the inductive hypothesis, the set \( \{P_1, P_2, \ldots, P_m\} \) is an affine variety.
+That is, there exists a set of polynomials \( S = \{f_1, \ldots, f_s\} \) such that \( \mathbf{V}(S) = \{P_1, P_2, \ldots, P_m\} \).
+\\
+\\
+Now, consider the point \( P_{m+1} = (a_1, a_2, \ldots, a_n) \).
+Define the polynomials \( g_i = x_i - a_i \) for \( i = 1, 2, \ldots, n \).
+The set \( \mathbf{V}(g_1, g_2, \ldots, g_n) = \{P_{m+1}\} \).
+\\
+\\
+By \textbf{Lemma 1.2-2}, the union of affine varieties is an affine variety.
+Thus, the union \( \mathbf{V}(S) \cup \mathbf{V}(g_1, g_2, \ldots, g_n) \) is an affine variety.
+Specifically, it is defined by the polynomials \( \{f_i g_j : 1 \leq i \leq s, 1 \leq j \leq n\} \).
+\\
+\\
+Therefore, \( X = \{P_1, P_2, \ldots, P_{m+1}\} \) is an affine variety. \( \blacksquare \)
+
+\newpage
+\subsection*{Problem 2}
+Prove that any finite intersection of affine varieties is an affine variety and any finite union of affine varieties is an affine variety.
+
+\subsection*{Proof}
+Let \( V = \mathbf{V}(f_{1}, \ldots, f_{s}) \) and \( W = \mathbf{V}(g_{1}, \ldots, g_{t}) \) be affine varieties in \( k^n \).
+\\
+\\
+The intersection \( V \cap W \) is the set of points that satisfy both the equations defining \( V \) and the equations defining \( W \). According to Lemma 1.2-2, the intersection can be defined as
+\[
+V \cap W = \mathbf{V}(f_{1}, \ldots, f_{s}, g_{1}, \ldots, g_{t}).
+\]
+This is an affine variety because it is the set of common zeros of a set of polynomials.
+\\
+\\
+We prove by induction that any finite intersection of affine varieties is an affine variety.
+\\
+\\
+\textbf{Base Case:} If we have a single affine variety \( V = \mathbf{V}(f_1, \ldots, f_s) \), it is clearly an affine variety.
+\\
+\\
+\textbf{Inductive Step:} Suppose that the intersection of \( n \) affine varieties is an affine variety. Consider \( n+1 \) affine varieties \( V_1, V_2, \ldots, V_{n+1} \). The intersection of the first \( n \) varieties \( V_1 \cap V_2 \cap \ldots \cap V_n \) is an affine variety by the inductive hypothesis. Now, consider the intersection of this variety with \( V_{n+1} \):
+\[
+(V_1 \cap V_2 \cap \ldots \cap V_n) \cap V_{n+1}
+\]
+Since the intersection of two affine varieties is an affine variety (by Lemma 1.2-2), the intersection of \( n+1 \) affine varieties is also an affine variety.
+\\
+\\
+By induction, any finite intersection of affine varieties is an affine variety.
+\subsubsection*{Example}
+Consider \( V = \mathbf{V}(x - y) \) and \( W = \mathbf{V}(z) \) in \( \mathbb{R}^3 \). The intersection \( V \cap W \) is the line where \( x = y \) and \( z = 0 \), which is the affine variety defined by
+\[
+V \cap W = \mathbf{V}(x - y, z).
+\]
+
+\subsubsection*{Union of Affine Varieties}
+Let \( V = \mathbf{V}(f_{1}, \ldots, f_{s}) \) and \( W = \mathbf{V}(g_{1}, \ldots, g_{t}) \) be affine varieties in \( k^n \).
+\\
+\\
+The union \( V \cup W \) is the set of points that satisfy either the equations defining \( V \) or the equations defining \( W \). According to Lemma 1.2-2, the union can be defined as
+\[
+V \cup W = \mathbf{V}(\{ f_i g_j \mid 1 \leq i \leq s, 1 \leq j \leq t\}).
+\]
+This is an affine variety because it is the set of common zeros of a set of polynomials (the products \( f_i g_j \)).
+\\
+\\
+We prove by induction that any finite union of affine varieties is an affine variety.
+\\
+\\
+\textbf{Base Case:} If we have a single affine variety \( V = \mathbf{V}(f_1, \ldots, f_s) \), it is clearly an affine variety.
+\\
+\\
+\textbf{Inductive Step:} Suppose that the union of \( n \) affine varieties is an affine variety. Consider \( n+1 \) affine varieties \( V_1, V_2, \ldots, V_{n+1} \). The union of the first \( n \) varieties \( V_1 \cup V_2 \cup \ldots \cup V_n \) is an affine variety by the inductive hypothesis. Now, consider the union of this variety with \( V_{n+1} \):
+\[
+(V_1 \cup V_2 \cup \ldots \cup V_n) \cup V_{n+1}
+\]
+Since the union of two affine varieties is an affine variety (by Lemma 1.2-2), the union of \( n+1 \) affine varieties is also an affine variety.
+\\
+\\
+By induction, any finite union of affine varieties is an affine variety.
+\subsubsection*{Example}
+Consider \( V = \mathbf{V}(x) \) and \( W = \mathbf{V}(y) \) in \( \mathbb{R}^2 \). The union \( V \cup W \) is the union of the \( y \)-axis and the \( x \)-axis, which is the affine variety defined by
+\[
+V \cup W = \mathbf{V}(xy).
+\]
+
+\newpage
+\subsubsection*{Problem 3}  
+Prove or disprove that if $V$ and $W$ are affine varieties, then $V \setminus W$ is an affine variety.  
+\subsubsection*{Proof.}  
+In general, $V \setminus W$ is not an affine variety. We will provide a counterexample to illustrate this.  
+\\
+\\
+Let $V = \mathbb{R}^3$ and $W = V(2x - y + 4z - 12)$, where $W$ is a plane in $\mathbb{R}^3$ (Definition 1.2-1).  
+\\
+\\
+The set $V \setminus W$ is $\mathbb{R}^3$ excluding the plane $W$.  
+\\
+\\
+An affine variety is defined as the set of common zeros of a set of polynomials Definition 1.2-1.  
+For $V \setminus W$ to be an affine variety, there would need to be a set of polynomials whose common zeros are exactly all points in $\mathbb{R}^3$ except those on the plane $W$.  
+\\
+\\
+However, any polynomial that is zero on all points of $V \setminus W$ must also be zero on the entire plane $W$, because polynomials are continuous functions over affine space. If a polynomial is zero on all points of $\mathbb{R}^3$ except for those on $W$, it must be zero everywhere, including on $W$. This is a contradiction, as it would imply that the polynomial is zero on all of $\mathbb{R}^3$.  
+\\
+\\
+Therefore, $V \setminus W$ cannot be expressed as the set of common zeros of a set of polynomials, and hence it is not an affine variety. \hfill $\blacksquare$  
+
+\end{document}

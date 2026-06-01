@@ -1,0 +1,94 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{amsmath}
+
+\title{HW 12}
+\author{Brian Martínez}
+\date{Nov 2025}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Show that an ideal \( I \) of \( k[x_1, \ldots, x_n] \) is a prime ideal if and only if for any ideals \( J \) and \( K \) such that \( JK \subseteq I \), either \( J \subseteq I \) or \( K \subseteq I \).
+\subsection*{Proof}
+(\(\Rightarrow\)) \( I \) is prime \(\Rightarrow\) for any ideals \( J \) and \( K \) such that \( JK \subseteq I \), either \( J \subseteq I \) or \( K \subseteq I \)
+\\
+\\
+Assume \( I \) is a prime ideal and \( JK \subseteq I \). We need to show that \( J \subseteq I \) or \( K \subseteq I \).
+\\
+\\
+Suppose, for contradiction, that \( J \not\subseteq I \) and \( K \not\subseteq I \). Then, there exist \( f \in J \) and \( g \in K \) such that \( f \notin I \) and \( g \notin I \).
+\\
+\\
+However, \( fg \in JK \subseteq I \). Since \( I \) is prime, by Definition 4.5-2, \( f \in I \) or \( g \in I \), which is a contradiction.
+\\
+\\
+Therefore, \( J \subseteq I \) or \( K \subseteq I \).
+\\
+\\
+(\(\Leftarrow\)) For any ideals \( J \) and \( K \) such that \( JK \subseteq I \), either \( J \subseteq I \) or \( K \subseteq I \) \(\Rightarrow\) \( I \) is prime
+\\
+\\
+Assume that for any ideals \( J \) and \( K \) such that \( JK \subseteq I \), either \( J \subseteq I \) or \( K \subseteq I \). We need to show that \( I \) is prime.
+\\
+\\
+Suppose \( fg \in I \) for \( f, g \in k[x_1, \ldots, x_n] \). Consider the principal ideals \( J = \langle f \rangle \) and \( K = \langle g \rangle \).
+\\
+\\
+Then, \( JK = \langle fg \rangle \subseteq I \).
+\\
+\\
+By hypothesis, \( J \subseteq I \) or \( K \subseteq I \). This means that \( f \in I \) or \( g \in I \). Therefore, by Definition 4.5-2, \( I \) is prime. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2}
+Let \( I_1, \ldots, I_n \) be ideals of \( k[x_1, \ldots, x_n] \) and \( P \) a prime ideal containing \( \bigcap_{i=1}^n I_i \). Prove that \( P \supseteq I_i \) for some \( i \). Further, if \( P = \bigcap_{i=1}^n I_i \), show that \( P = I_i \) for some \( i \).
+\subsection*{Proof}
+Part 1: \( P \supseteq I_i \) for some \( i \)
+\\
+\\
+\( P \) is a prime ideal and \( P \supseteq \bigcap_{i=1}^n I_i \).
+\\
+\\
+Assume \( P \not\supseteq I_i \) for all \( i \). This means for each \( i \), there exists an element \( a_i \in I_i \) such that \( a_i \notin P \).
+\\
+\\
+Consider the product \( a = a_1 a_2 \cdots a_n \). Each \( a_i \) is in \( I_i \), so \( a \in \bigcap_{i=1}^n I_i \) because each \( I_i \) is an ideal.
+\\
+\\
+Since \( P \supseteq \bigcap_{i=1}^n I_i \), it follows that \( a \in P \). But \( P \) is prime, by Definition 4.5-2 so at least one of the \( a_i \) must be in \( P \), which is a contradiction because we assumed \( a_i \notin P \) for all \( i \).
+Therefore, \( P \supseteq I_i \) for some \( i \).
+\\
+\\
+Part 2: \( P = I_i \) for some \( i \) if \( P = \bigcap_{i=1}^n I_i \)
+\\
+\\
+\( P = \bigcap_{i=1}^n I_i \).
+\\
+\\
+From Part 1, we know that \( P \supseteq I_i \) for some \( i \).
+\\
+\\
+By the definition of intersection, \( P \subseteq I_i \) for all \( i \).
+\\
+\\
+Since \( P \subseteq I_i \) for all \( i \) and \( P \supseteq I_i \) for some \( i \), it follows that \( P = I_i \) for that \( i \).
+\\
+\\
+\( P \subseteq I_i \) for all \( i \) because \( P \) is the intersection of all \( I_i \).
+\\
+\\
+\( P \supseteq I_i \) for some \( i \) by Part 1 of the proof.
+\\
+\\
+If \( P \subseteq I_i \) and \( P \supseteq I_i \), then \( P = I_i \). \(\blacksquare\)
+
+\end{document}

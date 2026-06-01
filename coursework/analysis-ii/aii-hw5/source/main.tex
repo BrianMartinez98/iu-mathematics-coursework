@@ -1,0 +1,88 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{HW5}
+\author{Brian Martínez}
+\date{Feb 2026}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Complete the proof of Proposition 2.5 by providing the induction argument.
+\\
+\\
+\textbf{Proposition 2.5}
+The union of a finite collection of measurable sets is measurable.
+\subsection*{Proof}
+We begin by showing the proposition for the union of two measurable sets.
+\\
+\\
+Suppose that \( E_1 \) and \( E_2 \) are measurable sets. Let \( A \subseteq \mathbb{R} \) be any set.
+\\
+\\
+Then,
+\[
+m^*(A) = m^*(A \cap E_1) + m^*(A \cap E_1^c).
+\]
+Since \( E_1 \) is measurable, we can write
+\[
+m^*(A) = m^*(A \cap E_1) + m^*((A \cap E_1^c) \cap E_2) + m^*((A \cap E_1^c) \cap E_2^c).
+\]
+Thus,
+\[
+m^*(A) = m^*(A \cap E_1) + m^*((A \cap E_1^c) \cap E_2) + m^*(A \cap (E_1 \cup E_2)^c).
+\]
+By subadditivity of outer measure,
+\[
+m^*(A \cap E_1) + m^*((A \cap E_1^c) \cap E_2) \geq m^*\left(A \cap (E_1 \cup E_2)\right).
+\]
+Therefore,
+\[
+m^*(A) \geq m^*\left(A \cap (E_1 \cup E_2)\right) + m^*\left(A \cap (E_1 \cup E_2)^c\right).
+\]
+By Observation 2, \( E_1 \cup E_2 \) is measurable.
+\\
+\\
+\textbf{Inductive Step}, Assume that the union of \( m \) measurable sets is measurable. We need to show that the union of \( m+1 \) measurable sets is measurable.
+\\
+\\
+Let \( E_1, E_2, \ldots, E_{m+1} \) be measurable sets. We can write
+\[
+\bigcup_{k=1}^{m+1} E_k = \left( \bigcup_{k=1}^m E_k \right) \cup E_{m+1}.
+\]
+By the inductive hypothesis, \( \bigcup_{k=1}^m E_k \) is measurable. Since \( E_{m+1} \) is also measurable, the union of these two measurable sets is measurable by the base case for \( n = 2 \).
+\\
+\\
+By the principle of mathematical induction, the union of any finite collection of measurable sets is measurable. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2}
+Let \( \mathcal{M} \) be the collection of all measurable subsets of the real numbers. Show (without stating Theorem 2.9) that \( \mathcal{M} \) contains every \( F_\sigma \)-set and every \( G_\delta \)-set.
+\subsection*{Proof}
+An \( F_\sigma \)-set is a countable union of closed sets. Let \( E \) be an \( F_\sigma \)-set, so there exist closed sets \( \{F_n\}_{n=1}^\infty \) such that:
+\[ E = \bigcup_{n=1}^\infty F_n. \]
+
+Since each \( F_n \) is closed, \( F_n \in \mathcal{M} \), because it is the complement of open sets. By properties of \( \sigma \)-algebras, the countable union of measurable sets is measurable. Therefore
+\[ E = \bigcup_{n=1}^\infty F_n \in \mathcal{M}. \]
+A \( G_\delta \)-set is a countable intersection of open sets. Let \( E \) be a \( G_\delta \)-set, so there exist open sets \( \{U_n\}_{n=1}^\infty \) such that:
+\[ E = \bigcap_{n=1}^\infty U_n. \]
+Since each \( U_n \) is open, \( U_n \in \mathcal{M} \). To show that \( E \in \mathcal{M} \), we use the fact that \( \mathcal{M} \) is closed under complements and countable unions. The intersection can be written as the complement of the union of the complements:
+\[ E = \left( \bigcup_{n=1}^\infty U_n^c \right)^c. \]
+Since each \( U_n^c \) is closed and hence measurable, and \( \mathcal{M} \) is closed under countable unions, we have:
+\[ \bigcup_{n=1}^\infty U_n^c \in \mathcal{M}. \]
+Finally, since \( \mathcal{M} \) is closed under complements, we have:
+\[ E = \left( \bigcup_{n=1}^\infty U_n^c \right)^c \in \mathcal{M}. \]
+\\
+\\
+We have shown that \( \mathcal{M} \) contains every \( F_\sigma \)-set and every \( G_\delta \)-set by using the properties of \( \sigma \)-algebras and the fact that \( \mathcal{M} \) contains all open and closed sets. \(\blacksquare\)
+
+\end{document}

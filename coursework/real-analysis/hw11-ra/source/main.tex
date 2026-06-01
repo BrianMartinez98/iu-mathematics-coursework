@@ -1,0 +1,193 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{mathrsfs}
+
+\title{HW11}
+\author{Brian Martínez}
+
+\begin{document}
+
+\maketitle
+
+\section{Section 6.3}
+
+\subsection*{Problem 6.3.4 (c)}
+Evaluate the following limits.
+\\
+\\
+\[\lim_{x \to \infty} \frac{x^2}{e^x}\]
+\subsection*{Solution}
+We are asked to evaluate the limit
+\[
+\lim_{x \to \infty} \frac{x^2}{e^x}
+\]
+As \(x \to \infty\), both the numerator \(x^2 \to \infty\) and the denominator \(e^x \to \infty\), so the expression is of the indeterminate form \(\frac{\infty}{\infty}\). Therefore, we can apply L'Hôpital's Rule.
+\\
+\\
+Differentiate the numerator and denominator
+\[
+\lim_{x \to \infty} \frac{x^2}{e^x} = \lim_{x \to \infty} \frac{2x}{e^x}
+\]
+This is still an indeterminate form \(\frac{\infty}{\infty}\), so we apply L'Hôpital's Rule again
+\[
+= \lim_{x \to \infty} \frac{2}{e^x}
+\]
+As \( x \to \infty \), \( e^x \to \infty \), so
+\[
+\frac{2}{e^x} \to 0
+\]
+Therefore,
+\[
+\lim_{x \to \infty} \frac{x^2}{e^x} = 0
+\]
+
+\newpage
+\subsection*{Problem 6.3.9 (a)}
+Let $f$ and $g$ be real-valued functions defined on $(a, \infty)$. Suppose that \(\lim_{x \to \infty} f(x) = L\) and \(\lim_{x \to \infty} g(x) = M\), where $L, M \in \mathbb{R}$ . Prove the following.
+\\
+\\
+\[\lim_{x \to \infty} (f + g)(x) = L + M\]
+\subsection*{Solution}
+Let $f$ and $g$ be real-valued functions defined on $(a, \infty)$. Suppose that 
+\[
+\lim_{x \to \infty} f(x) = L \quad \text{and} \quad \lim_{x \to \infty} g(x) = M,
+\]
+where $L, M \in \mathbb{R}$. We aim to prove that
+\[
+\lim_{x \to \infty} (f + g)(x) = L + M.
+\]
+\subsection*{Proof}
+Let $\varepsilon > 0$ be given. Since 
+\[
+\lim_{x \to \infty} f(x) = L,
+\]
+there exists a number $N_1 > a$ such that for all $x > N_1$,
+\[
+|f(x) - L| < \frac{\varepsilon}{2}.
+\]
+Similarly, since 
+\[
+\lim_{x \to \infty} g(x) = M,
+\]
+there exists a number $N_2 > a$ such that for all $x > N_2$,
+\[
+|g(x) - M| < \frac{\varepsilon}{2}.
+\]
+Let \(N = \max\{N_1, N_2\}\). Then for all \(x > N\), we have both
+\[
+|f(x) - L| < \frac{\varepsilon}{2} \quad \text{and} \quad |g(x) - M| < \frac{\varepsilon}{2}.
+\]
+Now consider
+\[
+|(f(x) + g(x)) - (L + M)| = |(f(x) - L) + (g(x) - M)|.
+\]
+Using the triangle inequality
+\[
+|(f(x) - L) + (g(x) - M)| \leq |f(x) - L| + |g(x) - M| < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+\]
+Therefore, for all \( x > N \),
+\[
+|(f + g)(x) - (L + M)| < \varepsilon.
+\]
+This shows that
+\[
+\lim_{x \to \infty} (f + g)(x) = L + M.
+\]
+
+\newpage
+\subsection*{Problem 6.3.9 (b)}
+Let $f$ and $g$ be real-valued functions defined on $(a, \infty)$. Suppose that \(\lim_{x \to \infty} f(x) = L\) and \(\lim_{x \to \infty} g(x) = M\), where $L, M \in \mathbb{R}$ . Prove the following.
+\\
+\\
+\[\lim_{x \to \infty} (fg)(x) = LM\]
+\subsection*{Solution}
+Let $f$ and $g$ be real-valued functions defined on $(a, \infty)$. Suppose that 
+\[
+\lim_{x \to \infty} f(x) = L \quad \text{and} \quad \lim_{x \to \infty} g(x) = M,
+\]
+where $L, M \in \mathbb{R}$. We aim to prove that
+\[
+\lim_{x \to \infty} (fg)(x) = LM.
+\]
+
+\subsection*{Proof}
+Let $\varepsilon > 0$ be given. We want to find a number $N > a$ such that for all $x > N$,
+\[
+|f(x)g(x) - LM| < \varepsilon.
+\]
+We start by rewriting the difference
+\[
+|f(x)g(x) - LM| = |f(x)g(x) - f(x)M + f(x)M - LM|.
+\]
+Group the terms
+\[
+= |f(x)(g(x) - M) + M(f(x) - L)|.
+\]
+Apply the triangle inequality
+\[
+\leq |f(x)||g(x) - M| + |M||f(x) - L|.
+\]
+Since \(\lim_{x \to \infty} f(x) = L\), there exists a number \(N_1 > a\) such that for all \(x > N_1\),
+\[
+|f(x) - L| < 1.
+\]
+This implies
+\[
+|f(x)| \leq |f(x) - L| + |L| < 1 + |L| \quad \text{for } x > N_1.
+\]
+Let \(B = 1 + |L|\), a bound for \(|f(x)|\) for large \(x\). Now, choose \(N_2 > a\) such that for all \(x > N_2\),
+\[
+|g(x) - M| < \frac{\varepsilon}{2B}.
+\]
+Also choose \(N_3 > a\) such that for all \(x > N_3\),
+\[
+|f(x) - L| < \frac{\varepsilon}{2|M| + 1} \quad \text{(if } M = 0 \text{, use } 1 \text{ instead of } |M|).
+\]
+Let \(N = \max\{N_1, N_2, N_3\}\). Then for all \(x > N\), we have
+\[
+|f(x)g(x) - LM| \leq |f(x)||g(x) - M| + |M||f(x) - L| < B \cdot \frac{\varepsilon}{2B} + |M| \cdot \frac{\varepsilon}{2|M| + 1} < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+\]
+Thus, for all \(x > N\), \(|f(x)g(x) - LM| < \varepsilon\), and so
+\[
+\lim_{x \to \infty} (fg)(x) = LM.
+\]
+
+\newpage
+\subsection*{Problem 6.3.10}
+Let $f : (a, \infty)$ and let $k \in \mathbb{R}$. Prove that $lim_{x \to \infty} k/f(x) = 0$ whenever $lim_{x \to \infty} f (x) = \infty$.
+\subsection*{Solution}
+We consider two cases:
+
+\textbf{Case 1:} \( k = 0 \)
+
+In this case, for all \( x \in (a, \infty) \), we have \( \frac{k}{f(x)} = 0 \). Therefore, the limit is trivially
+\[
+\lim_{x \to \infty} \frac{0}{f(x)} = 0.
+\]
+
+\textbf{Case 2:} \( k \neq 0 \)
+
+Let \( \varepsilon > 0 \) be given. Since \( \lim_{x \to \infty} f(x) = \infty \), by the definition of the limit at infinity, there exists a number \( N > a \) such that for all \( x > N \),
+\[
+f(x) > \frac{|k|}{\varepsilon}.
+\]
+Then for all \( x > N \), we have
+\[
+\left| \frac{k}{f(x)} \right| = \frac{|k|}{f(x)} < \frac{|k|}{\frac{|k|}{\varepsilon}} = \varepsilon.
+\]
+This shows that for all \( x > N \),
+\[
+\left| \frac{k}{f(x)} - 0 \right| < \varepsilon.
+\]
+Hence, by the definition of the limit,
+\[
+\lim_{x \to \infty} \frac{k}{f(x)} = 0.
+\]
+
+
+\end{document}

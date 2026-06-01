@@ -1,0 +1,95 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{HW13&14}
+\author{Brian Martínez}
+\date{Dec 2025}
+
+\maketitle
+
+\begin{document}
+
+\subsection*{Problem 1}
+Prove that if \( I \) is a primary ideal, then \( \sqrt{I} \) is prime and is the smallest prime ideal containing \( I \).
+\subsection*{Proof}
+Let \( I \) be a primary ideal in \( k[x_1, \ldots, x_n] \).
+\\
+\\
+By \textbf{Definition 4.8-1} (of a primary ideal), if \( fg \in I \), then either \( f \in I \) or there exists \( m \in \mathbb{N} \) such that \( g^m \in I \).
+\\
+\\
+Suppose \( fg \in \sqrt{I} \). By the definition of the radical, there exists \( k \in \mathbb{N} \) such that \( (fg)^k \in I \).
+\\
+\\
+Since \( I \) is primary, if \( f \notin \sqrt{I} \), then \( f \notin I \). But \( (fg)^k \in I \), so by the property of a primary ideal, there exists \( m \in \mathbb{N} \) such that \( g^m \in I \).
+\\
+\\
+This implies \( g \in \sqrt{I} \). Therefore, \( \sqrt{I} \) is prime.
+\\
+\\
+Now, let \( P \) be a prime ideal such that \( I \subseteq P \). We want to show that \( \sqrt{I} \subseteq P \).
+\\
+\\
+If \( f \in \sqrt{I} \), then \( f^m \in I \subseteq P \) for some \( m \in \mathbb{N} \).
+\\
+\\
+Since \( P \) is prime, \( f \in P \). Thus, \( \sqrt{I} \subseteq P \).
+\\
+\\
+Therefore, \( \sqrt{I} \) is prime and is the smallest prime ideal containing \( I \). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2}
+Prove that if \( I \) and \( J \) are primary ideals and \( \sqrt{I} = \sqrt{J} \), then \( I \cap J \) is primary.
+\subsection*{Proof}
+Let $I$ and $J$ be primary ideals in a commutative ring $R$ such that
+\[
+\sqrt{I} = \sqrt{J} = P.
+\]
+We aim to show that $I \cap J$ is primary.
+\\
+\\
+Let $f,g \in R$ with $fg \in I \cap J$. If $f \in I \cap J$, there is nothing
+to prove, so assume that $f \notin I \cap J$. Then either $f \notin I$ or
+$f \notin J$.
+
+\medskip
+\noindent\textbf{Case 1: $f \notin I$.}
+\\
+\\
+Since $fg \in I$ and $I$ is primary, there exists $m \ge 1$ such that
+\[
+g^{m} \in I.
+\]
+This implies $g \in \sqrt{I} = P$. Because $\sqrt{J} = P$ and $J$ is primary,
+there exists $n \ge 1$ such that
+\[
+g^{n} \in J.
+\]
+Thus,
+\[
+g^{\max(m,n)} \in I \cap J.
+\]
+
+\medskip
+\noindent\textbf{Case 2: $f \notin J$.}
+\\
+\\
+The argument is symmetric. Since $fg \in J$ and $J$ is primary, there exists
+$n \ge 1$ such that $g^{n} \in J$, hence $g \in \sqrt{J} = P$. As $I$ is
+primary, there exists $m \ge 1$ such that $g^{m} \in I$. Therefore,
+\[
+g^{\max(m,n)} \in I \cap J.
+\]
+
+\medskip
+
+In both cases, whenever $fg \in I \cap J$ and $f \notin I \cap J$, some power of $g$ belongs to $I \cap J$. Hence $I \cap J$ is a primary ideal. \(\blacksquare\)
+
+\end{document}

@@ -1,0 +1,3208 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{Final Project}
+\author{Brian Martínez}
+\date{May 2026}
+
+\begin{document}
+
+\maketitle
+
+\documentclass{article}
+
+\usepackage{amsmath, amssymb}
+\usepackage{enumitem}
+
+\title{Vector Calculus Practice Problems}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Exercise 1: Sketching a Vector Field}
+
+\subsection*{Statement}
+
+Sketch the vector field
+\[
+\mathbf F=\langle 6x, y-6x\rangle.
+\]
+
+Choose the correct graph.
+
+\subsection*{Solution}
+
+The vector field is
+\[
+\mathbf F(x,y)=\langle 6x, y-6x\rangle.
+\]
+
+The horizontal component is
+\[
+6x.
+\]
+
+Therefore:
+
+\begin{itemize}
+    \item If \(x>0\), then \(6x>0\), so the vectors point to the right.
+    \item If \(x<0\), then \(6x<0\), so the vectors point to the left.
+    \item If \(x=0\), then the horizontal component is \(0\).
+\end{itemize}
+
+The vertical component is
+\[
+y-6x.
+\]
+
+On the \(y\)-axis, where \(x=0\), we get
+\[
+\mathbf F(0,y)=\langle 0,y\rangle.
+\]
+
+So:
+
+\begin{itemize}
+    \item If \(y>0\), the vectors point upward on the positive \(y\)-axis.
+    \item If \(y<0\), the vectors point downward on the negative \(y\)-axis.
+\end{itemize}
+
+Also, in the fourth quadrant, where \(x>0\) and \(y<0\), we have
+\[
+6x>0
+\]
+and
+\[
+y-6x<0.
+\]
+
+So the vectors point down and to the right.
+
+The graph that matches this behavior is
+
+\[
+\boxed{\text{C}}
+\]
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{imageeeeeeee.png}
+    \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
+
+\newpage
+
+\section*{Exercise 2: Gradient Field of a Potential Function}
+
+\subsection*{Statement}
+
+Find the gradient field
+\[
+\mathbf F=\nabla \varphi
+\]
+of the potential function
+\[
+\varphi(x,y,z)=\left(x^2+2y^2+2z^2\right)^{-1/2}.
+\]
+
+\subsection*{Solution}
+
+We need to compute
+\[
+\nabla \varphi
+=
+\left\langle
+\frac{\partial \varphi}{\partial x},
+\frac{\partial \varphi}{\partial y},
+\frac{\partial \varphi}{\partial z}
+\right\rangle.
+\]
+
+Let
+\[
+u=x^2+2y^2+2z^2.
+\]
+
+Then
+\[
+\varphi=u^{-1/2}.
+\]
+
+Using the chain rule,
+\[
+\frac{\partial \varphi}{\partial x}
+=
+-\frac12 u^{-3/2}\frac{\partial u}{\partial x}.
+\]
+
+Since
+\[
+\frac{\partial u}{\partial x}=2x,
+\]
+we get
+\[
+\frac{\partial \varphi}{\partial x}
+=
+-\frac12 u^{-3/2}(2x)
+=
+-xu^{-3/2}.
+\]
+
+Therefore,
+\[
+\frac{\partial \varphi}{\partial x}
+=
+-\frac{x}{\left(x^2+2y^2+2z^2\right)^{3/2}}.
+\]
+
+Now for \(y\):
+\[
+\frac{\partial u}{\partial y}=4y.
+\]
+
+Thus,
+\[
+\frac{\partial \varphi}{\partial y}
+=
+-\frac12 u^{-3/2}(4y)
+=
+-2yu^{-3/2}.
+\]
+
+So
+\[
+\frac{\partial \varphi}{\partial y}
+=
+-\frac{2y}{\left(x^2+2y^2+2z^2\right)^{3/2}}.
+\]
+
+Now for \(z\):
+\[
+\frac{\partial u}{\partial z}=4z.
+\]
+
+Thus,
+\[
+\frac{\partial \varphi}{\partial z}
+=
+-\frac12 u^{-3/2}(4z)
+=
+-2zu^{-3/2}.
+\]
+
+So
+\[
+\frac{\partial \varphi}{\partial z}
+=
+-\frac{2z}{\left(x^2+2y^2+2z^2\right)^{3/2}}.
+\]
+
+Therefore,
+
+\[
+\boxed{
+\nabla \varphi
+=
+\left\langle
+-\frac{x}{\left(x^2+2y^2+2z^2\right)^{3/2}},
+-\frac{2y}{\left(x^2+2y^2+2z^2\right)^{3/2}},
+-\frac{2z}{\left(x^2+2y^2+2z^2\right)^{3/2}}
+\right\rangle
+}
+\]
+
+\newpage
+
+\section*{Exercise 3: Line Integral with Respect to Arc Length}
+
+\subsection*{Statement}
+
+Evaluate the following line integral:
+\[
+\int_C xy \, ds,
+\]
+where \(C\) is the portion of the unit circle parametrized by
+\[
+\mathbf r(s)=\langle \cos s, \sin s\rangle,
+\qquad
+0\leq s\leq \frac{3\pi}{4}.
+\]
+
+\subsection*{Solution}
+
+The curve is given by
+\[
+\mathbf r(s)=\langle \cos s, \sin s\rangle.
+\]
+
+Therefore,
+\[
+x=\cos s
+\]
+and
+\[
+y=\sin s.
+\]
+
+So
+\[
+xy=\cos s \sin s.
+\]
+
+Now compute \(ds\). We have
+\[
+\mathbf r'(s)=\langle -\sin s, \cos s\rangle.
+\]
+
+Then
+\[
+\left|\mathbf r'(s)\right|
+=
+\sqrt{(-\sin s)^2+(\cos s)^2}.
+\]
+
+So
+\[
+\left|\mathbf r'(s)\right|
+=
+\sqrt{\sin^2 s+\cos^2 s}
+=
+1.
+\]
+
+Thus,
+\[
+ds=\left|\mathbf r'(s)\right|ds=1\,ds.
+\]
+
+Therefore,
+\[
+\int_C xy\,ds
+=
+\int_0^{3\pi/4}\cos s\sin s\,ds.
+\]
+
+Using
+\[
+\int \sin s\cos s\,ds
+=
+\frac12 \sin^2 s,
+\]
+we get
+\[
+\int_0^{3\pi/4}\cos s\sin s\,ds
+=
+\frac12 \sin^2 s \bigg|_0^{3\pi/4}.
+\]
+
+Now,
+\[
+\sin\left(\frac{3\pi}{4}\right)=\frac{\sqrt{2}}{2}
+\]
+and
+\[
+\sin(0)=0.
+\]
+
+Therefore,
+\[
+\frac12 \sin^2 s \bigg|_0^{3\pi/4}
+=
+\frac12
+\left[
+\left(\frac{\sqrt{2}}{2}\right)^2-0^2
+\right].
+\]
+
+So
+\[
+\frac12
+\left(\frac{2}{4}\right)
+=
+\frac12\cdot\frac12
+=
+\frac14.
+\]
+
+Hence,
+
+\[
+\boxed{\int_C xy\,ds=\frac14}
+\]
+
+\newpage
+
+\section*{Exercise 4: Average Value of a Function on a Curve}
+
+\subsection*{Statement}
+
+Find the average value of the function
+\[
+f(x,y)=x+4y
+\]
+on the line segment from
+\[
+(1,1)
+\]
+to
+\[
+(2,13).
+\]
+
+\subsection*{Solution}
+
+The average value of a function \(f\) on a curve \(C\) is
+
+\[
+f_{\text{avg}}
+=
+\frac{1}{L}\int_C f(x,y)\,ds,
+\]
+
+where \(L\) is the length of the curve.
+
+Parametrize the line segment from \((1,1)\) to \((2,13)\) by
+
+\[
+\mathbf r(t)
+=
+\langle 1,1\rangle
++
+t\langle 1,12\rangle,
+\qquad
+0\leq t\leq 1.
+\]
+
+So
+
+\[
+\mathbf r(t)=\langle 1+t,1+12t\rangle.
+\]
+
+Therefore,
+
+\[
+x=1+t
+\]
+and
+\[
+y=1+12t.
+\]
+
+Now substitute into \(f(x,y)\):
+
+\[
+f(x,y)=x+4y.
+\]
+
+Thus,
+
+\[
+f(\mathbf r(t))
+=
+(1+t)+4(1+12t).
+\]
+
+Simplify:
+
+\[
+f(\mathbf r(t))
+=
+1+t+4+48t
+=
+5+49t.
+\]
+
+Now compute \(ds\). We have
+
+\[
+\mathbf r'(t)=\langle 1,12\rangle.
+\]
+
+Therefore,
+
+\[
+\left|\mathbf r'(t)\right|
+=
+\sqrt{1^2+12^2}
+=
+\sqrt{145}.
+\]
+
+So
+
+\[
+ds=\sqrt{145}\,dt.
+\]
+
+The length of the curve is
+
+\[
+L=\int_0^1 \sqrt{145}\,dt
+=
+\sqrt{145}.
+\]
+
+Now compute the average value:
+
+\[
+f_{\text{avg}}
+=
+\frac{1}{\sqrt{145}}
+\int_0^1 (5+49t)\sqrt{145}\,dt.
+\]
+
+The factors \(\sqrt{145}\) cancel:
+
+\[
+f_{\text{avg}}
+=
+\int_0^1 (5+49t)\,dt.
+\]
+
+Now integrate:
+
+\[
+\int_0^1 (5+49t)\,dt
+=
+\left[5t+\frac{49}{2}t^2\right]_0^1.
+\]
+
+So
+
+\[
+f_{\text{avg}}
+=
+5+\frac{49}{2}
+=
+\frac{10}{2}+\frac{49}{2}
+=
+\frac{59}{2}.
+\]
+
+Therefore,
+
+\[
+\boxed{f_{\text{avg}}=\frac{59}{2}}
+\]
+
+\newpage
+
+\section*{Exercise 5: Conservative Vector Field and Potential Function}
+
+\subsection*{Statement}
+
+Determine whether the following vector field is conservative on \(\mathbb R^3\). If so, determine the potential function.
+
+\[
+\mathbf F
+=
+\langle 4y+5z,4x+3z,5x+3y\rangle.
+\]
+
+\subsection*{Solution}
+
+Let
+
+\[
+\mathbf F=\langle P,Q,R\rangle,
+\]
+
+where
+
+\[
+P=4y+5z,
+\]
+\[
+Q=4x+3z,
+\]
+and
+\[
+R=5x+3y.
+\]
+
+A vector field on \(\mathbb R^3\) is conservative if its mixed partial derivatives match. Equivalently, we check whether
+
+\[
+P_y=Q_x,
+\]
+\[
+P_z=R_x,
+\]
+and
+\[
+Q_z=R_y.
+\]
+
+First,
+
+\[
+P_y=\frac{\partial}{\partial y}(4y+5z)=4.
+\]
+
+Also,
+
+\[
+Q_x=\frac{\partial}{\partial x}(4x+3z)=4.
+\]
+
+So
+
+\[
+P_y=Q_x.
+\]
+
+Next,
+
+\[
+P_z=\frac{\partial}{\partial z}(4y+5z)=5.
+\]
+
+Also,
+
+\[
+R_x=\frac{\partial}{\partial x}(5x+3y)=5.
+\]
+
+So
+
+\[
+P_z=R_x.
+\]
+
+Finally,
+
+\[
+Q_z=\frac{\partial}{\partial z}(4x+3z)=3.
+\]
+
+Also,
+
+\[
+R_y=\frac{\partial}{\partial y}(5x+3y)=3.
+\]
+
+So
+
+\[
+Q_z=R_y.
+\]
+
+Since all the required mixed partial derivatives match, the vector field is conservative on \(\mathbb R^3\).
+
+Therefore, the correct choice is
+
+\[
+\boxed{\text{A. } \mathbf F \text{ is conservative on } \mathbb R^3.}
+\]
+
+Now we find a potential function \(\varphi\) such that
+
+\[
+\nabla \varphi=\mathbf F.
+\]
+
+That means
+
+\[
+\varphi_x=4y+5z,
+\]
+\[
+\varphi_y=4x+3z,
+\]
+and
+\[
+\varphi_z=5x+3y.
+\]
+
+Start with
+
+\[
+\varphi_x=4y+5z.
+\]
+
+Integrate with respect to \(x\):
+
+\[
+\varphi
+=
+\int (4y+5z)\,dx.
+\]
+
+Since we are integrating with respect to \(x\), both \(y\) and \(z\) are treated as constants. Therefore,
+
+\[
+\int 4y\,dx=4xy
+\]
+and
+\[
+\int 5z\,dx=5xz.
+\]
+
+So
+
+\[
+\varphi(x,y,z)=4xy+5xz+g(y,z).
+\]
+
+The term \(g(y,z)\) appears because any function depending only on \(y\) and \(z\) has derivative \(0\) with respect to \(x\).
+
+Now use the second equation:
+
+\[
+\varphi_y=4x+3z.
+\]
+
+Differentiate
+
+\[
+\varphi(x,y,z)=4xy+5xz+g(y,z)
+\]
+
+with respect to \(y\):
+
+\[
+\varphi_y=4x+g_y(y,z).
+\]
+
+Since we need
+
+\[
+\varphi_y=4x+3z,
+\]
+
+we get
+
+\[
+4x+g_y(y,z)=4x+3z.
+\]
+
+Therefore,
+
+\[
+g_y(y,z)=3z.
+\]
+
+Integrate with respect to \(y\):
+
+\[
+g(y,z)=3yz+h(z).
+\]
+
+So now
+
+\[
+\varphi(x,y,z)=4xy+5xz+3yz+h(z).
+\]
+
+Finally, use the third equation:
+
+\[
+\varphi_z=5x+3y.
+\]
+
+Differentiate \(\varphi\) with respect to \(z\):
+
+\[
+\varphi_z
+=
+5x+3y+h'(z).
+\]
+
+Since we need
+
+\[
+\varphi_z=5x+3y,
+\]
+
+we get
+
+\[
+h'(z)=0.
+\]
+
+Therefore, \(h(z)\) is a constant. Assuming the arbitrary constant is \(0\),
+
+\[
+h(z)=0.
+\]
+
+Hence, a potential function is
+
+\[
+\boxed{\varphi(x,y,z)=4xy+5xz+3yz}
+\]
+
+\newpage
+\section*{Exercise 6: Line Integral of a Gradient Field}
+
+\subsection*{Statement}
+
+Evaluate the line integral
+\[
+\int_C \nabla \varphi \cdot d\mathbf r
+\]
+for the function
+\[
+\varphi(x,y,z)=\frac{x^2+y^2+z^2}{2}
+\]
+and the oriented curve
+\[
+C:\mathbf r(t)=\left\langle \cos t,\sin t,\frac{t}{\pi}\right\rangle,
+\qquad
+\frac{\pi}{6}\leq t\leq \frac{11\pi}{6}.
+\]
+
+Evaluate it:
+
+\begin{enumerate}
+    \item directly using the parametrization of \(C\);
+    \item using the Fundamental Theorem for Line Integrals.
+\end{enumerate}
+
+\subsection*{Solution}
+
+First compute the gradient of \(\varphi\):
+
+\[
+\varphi(x,y,z)=\frac{x^2+y^2+z^2}{2}.
+\]
+
+Therefore,
+
+\[
+\nabla \varphi
+=
+\left\langle x,y,z\right\rangle.
+\]
+
+The curve is
+
+\[
+\mathbf r(t)=\left\langle \cos t,\sin t,\frac{t}{\pi}\right\rangle.
+\]
+
+So
+
+\[
+\mathbf r'(t)=\left\langle -\sin t,\cos t,\frac{1}{\pi}\right\rangle.
+\]
+
+Now substitute the parametrization into the gradient:
+
+\[
+\nabla \varphi(\mathbf r(t))
+=
+\left\langle \cos t,\sin t,\frac{t}{\pi}\right\rangle.
+\]
+
+Thus,
+
+\[
+\nabla \varphi(\mathbf r(t))\cdot \mathbf r'(t)
+=
+\left\langle \cos t,\sin t,\frac{t}{\pi}\right\rangle
+\cdot
+\left\langle -\sin t,\cos t,\frac{1}{\pi}\right\rangle.
+\]
+
+Compute the dot product:
+
+\[
+\nabla \varphi(\mathbf r(t))\cdot \mathbf r'(t)
+=
+-\cos t\sin t+\sin t\cos t+\frac{t}{\pi^2}.
+\]
+
+The first two terms cancel:
+
+\[
+\nabla \varphi(\mathbf r(t))\cdot \mathbf r'(t)
+=
+\frac{t}{\pi^2}.
+\]
+
+Therefore,
+
+\[
+\int_C \nabla \varphi\cdot d\mathbf r
+=
+\int_{\pi/6}^{11\pi/6}\frac{t}{\pi^2}\,dt.
+\]
+
+So
+
+\[
+\int_{\pi/6}^{11\pi/6}\frac{t}{\pi^2}\,dt
+=
+\frac{1}{\pi^2}
+\left[
+\frac{t^2}{2}
+\right]_{\pi/6}^{11\pi/6}.
+\]
+
+Thus,
+
+\[
+\int_C \nabla \varphi\cdot d\mathbf r
+=
+\frac{1}{2\pi^2}
+\left[
+\left(\frac{11\pi}{6}\right)^2
+-
+\left(\frac{\pi}{6}\right)^2
+\right].
+\]
+
+Simplifying,
+
+\[
+=
+\frac{1}{2\pi^2}
+\left[
+\frac{121\pi^2}{36}
+-
+\frac{\pi^2}{36}
+\right]
+=
+\frac{1}{2\pi^2}
+\cdot
+\frac{120\pi^2}{36}.
+\]
+
+Therefore,
+
+\[
+\int_C \nabla \varphi\cdot d\mathbf r
+=
+\frac{120}{72}
+=
+\frac{5}{3}.
+\]
+
+Hence,
+
+\[
+\boxed{
+\int_C \nabla \varphi\cdot d\mathbf r
+=
+\frac{5}{3}
+}
+\]
+
+Now using the Fundamental Theorem for Line Integrals,
+
+\[
+\int_C \nabla \varphi\cdot d\mathbf r
+=
+\varphi(\mathbf r(b))-\varphi(\mathbf r(a)),
+\]
+
+where
+
+\[
+a=\frac{\pi}{6},
+\qquad
+b=\frac{11\pi}{6}.
+\]
+
+Now,
+
+\[
+\mathbf r\left(\frac{\pi}{6}\right)
+=
+\left\langle
+\cos\left(\frac{\pi}{6}\right),
+\sin\left(\frac{\pi}{6}\right),
+\frac{1}{6}
+\right\rangle
+=
+\left\langle
+\frac{\sqrt 3}{2},
+\frac12,
+\frac16
+\right\rangle.
+\]
+
+Also,
+
+\[
+\mathbf r\left(\frac{11\pi}{6}\right)
+=
+\left\langle
+\cos\left(\frac{11\pi}{6}\right),
+\sin\left(\frac{11\pi}{6}\right),
+\frac{11}{6}
+\right\rangle
+=
+\left\langle
+\frac{\sqrt 3}{2},
+-\frac12,
+\frac{11}{6}
+\right\rangle.
+\]
+
+Then
+
+\[
+\varphi\left(\mathbf r\left(\frac{\pi}{6}\right)\right)
+=
+\frac{1}{2}
+\left[
+\left(\frac{\sqrt 3}{2}\right)^2
++
+\left(\frac12\right)^2
++
+\left(\frac16\right)^2
+\right].
+\]
+
+So
+
+\[
+\varphi\left(\mathbf r\left(\frac{\pi}{6}\right)\right)
+=
+\frac12
+\left[
+\frac34+\frac14+\frac{1}{36}
+\right]
+=
+\frac12
+\left[
+1+\frac{1}{36}
+\right]
+=
+\frac{37}{72}.
+\]
+
+Similarly,
+
+\[
+\varphi\left(\mathbf r\left(\frac{11\pi}{6}\right)\right)
+=
+\frac12
+\left[
+\left(\frac{\sqrt 3}{2}\right)^2
++
+\left(-\frac12\right)^2
++
+\left(\frac{11}{6}\right)^2
+\right].
+\]
+
+Thus,
+
+\[
+\varphi\left(\mathbf r\left(\frac{11\pi}{6}\right)\right)
+=
+\frac12
+\left[
+\frac34+\frac14+\frac{121}{36}
+\right]
+=
+\frac12
+\left[
+1+\frac{121}{36}
+\right]
+=
+\frac12\cdot \frac{157}{36}
+=
+\frac{157}{72}.
+\]
+
+Therefore,
+
+\[
+\varphi(\mathbf r(b))-\varphi(\mathbf r(a))
+=
+\frac{157}{72}-\frac{37}{72}
+=
+\frac{120}{72}
+=
+\frac{5}{3}.
+\]
+
+Hence,
+
+\[
+\boxed{
+\int_C \nabla \varphi\cdot d\mathbf r
+=
+\frac{5}{3}
+}
+\]
+
+\newpage
+
+\section*{Exercise 7: Curl, Divergence, Irrotational, and Source Free}
+
+\subsection*{Statement}
+
+Assume \(C\) is a circle centered at the origin, oriented counterclockwise, that encloses a disk \(R\) in the plane. Complete the following steps for the vector field
+
+\[
+\mathbf F=\left\langle 3x^4,2xy^5+4x^5\right\rangle.
+\]
+
+\begin{enumerate}
+    \item Calculate the two-dimensional curl of \(\mathbf F\).
+    \item Calculate the two-dimensional divergence of \(\mathbf F\).
+    \item Is \(\mathbf F\) irrotational on \(R\)?
+    \item Is \(\mathbf F\) source free on \(R\)?
+\end{enumerate}
+
+\subsection*{Solution}
+
+Let
+
+\[
+\mathbf F=\langle P,Q\rangle,
+\]
+
+where
+
+\[
+P=3x^4
+\]
+and
+
+\[
+Q=2xy^5+4x^5.
+\]
+
+The two-dimensional curl is
+
+\[
+\operatorname{curl}\mathbf F=Q_x-P_y.
+\]
+
+Compute each derivative:
+
+\[
+Q_x
+=
+\frac{\partial}{\partial x}
+\left(2xy^5+4x^5\right)
+=
+2y^5+20x^4.
+\]
+
+Also,
+
+\[
+P_y
+=
+\frac{\partial}{\partial y}
+\left(3x^4\right)
+=
+0.
+\]
+
+Therefore,
+
+\[
+\operatorname{curl}\mathbf F
+=
+2y^5+20x^4-0.
+\]
+
+So
+
+\[
+\boxed{
+\operatorname{curl}\mathbf F
+=
+2y^5+20x^4
+}
+\]
+
+Now compute the two-dimensional divergence:
+
+\[
+\operatorname{div}\mathbf F=P_x+Q_y.
+\]
+
+First,
+
+\[
+P_x
+=
+\frac{\partial}{\partial x}
+\left(3x^4\right)
+=
+12x^3.
+\]
+
+Also,
+
+\[
+Q_y
+=
+\frac{\partial}{\partial y}
+\left(2xy^5+4x^5\right)
+=
+10xy^4.
+\]
+
+Therefore,
+
+\[
+\operatorname{div}\mathbf F
+=
+12x^3+10xy^4.
+\]
+
+So
+
+\[
+\boxed{
+\operatorname{div}\mathbf F
+=
+12x^3+10xy^4
+}
+\]
+
+A vector field is irrotational when its curl is zero throughout the region. Here,
+
+\[
+\operatorname{curl}\mathbf F
+=
+2y^5+20x^4.
+\]
+
+This is not equal to zero throughout \(R\). Therefore,
+
+\[
+\boxed{
+\mathbf F \text{ is not irrotational on } R
+}
+\]
+
+because its curl is not equal to zero throughout \(R\).
+
+A vector field is source free when its divergence is zero throughout the region. Here,
+
+\[
+\operatorname{div}\mathbf F
+=
+12x^3+10xy^4.
+\]
+
+This is not equal to zero throughout \(R\). Therefore,
+
+\[
+\boxed{
+\mathbf F \text{ is not source free on } R
+}
+\]
+
+because its divergence is not equal to zero throughout \(R\).
+
+\newpage
+
+\section*{Exercise 8: Divergence Form of Green's Theorem}
+
+\subsection*{Statement}
+
+Consider the vector field
+
+\[
+\mathbf F=\langle 4y,-x\rangle
+\]
+
+and the region \(R\), where \(R\) is the triangle with vertices
+
+\[
+(0,0),\qquad (8,0),\qquad (0,4).
+\]
+
+\begin{enumerate}
+    \item Compute the two-dimensional divergence of the vector field.
+    \item Evaluate both integrals in Green's Theorem and check for consistency.
+\end{enumerate}
+
+\subsection*{Solution}
+
+Let
+
+\[
+\mathbf F=\langle P,Q\rangle,
+\]
+
+where
+
+\[
+P=4y
+\]
+and
+
+\[
+Q=-x.
+\]
+
+The two-dimensional divergence is
+
+\[
+\operatorname{div}\mathbf F=P_x+Q_y.
+\]
+
+Compute:
+
+\[
+P_x
+=
+\frac{\partial}{\partial x}(4y)
+=
+0.
+\]
+
+Also,
+
+\[
+Q_y
+=
+\frac{\partial}{\partial y}(-x)
+=
+0.
+\]
+
+Therefore,
+
+\[
+\operatorname{div}\mathbf F=0+0=0.
+\]
+
+So
+
+\[
+\boxed{
+\operatorname{div}\mathbf F=0
+}
+\]
+
+By the divergence form of Green's Theorem,
+
+\[
+\oint_C \mathbf F\cdot \mathbf n\,ds
+=
+\iint_R \operatorname{div}\mathbf F\,dA.
+\]
+
+Equivalently, for \(\mathbf F=\langle P,Q\rangle\),
+
+\[
+\oint_C P\,dy-Q\,dx
+=
+\iint_R (P_x+Q_y)\,dA.
+\]
+
+Since
+
+\[
+P_x+Q_y=0,
+\]
+
+the double integral is
+
+\[
+\iint_R 0\,dA=0.
+\]
+
+So
+
+\[
+\boxed{
+\iint_R \operatorname{div}\mathbf F\,dA=0
+}
+\]
+
+Now check the boundary integral directly. The positively oriented boundary of the triangle can be split into three pieces.
+
+\subsubsection*{Side \(C_1\): from \((0,0)\) to \((8,0)\)}
+
+Parametrize:
+
+\[
+\mathbf r_1(t)=\langle t,0\rangle,
+\qquad
+0\leq t\leq 8.
+\]
+
+Then
+
+\[
+x=t,
+\qquad
+y=0,
+\]
+
+so
+
+\[
+P=4y=0,
+\qquad
+Q=-x=-t.
+\]
+
+Also,
+
+\[
+dx=dt,
+\qquad
+dy=0.
+\]
+
+Thus,
+
+\[
+\int_{C_1} P\,dy-Q\,dx
+=
+\int_0^8 \left(0\cdot 0-(-t)\,dt\right)
+=
+\int_0^8 t\,dt.
+\]
+
+Therefore,
+
+\[
+\int_{C_1} P\,dy-Q\,dx
+=
+\left[\frac{t^2}{2}\right]_0^8
+=
+32.
+\]
+
+\subsubsection*{Side \(C_2\): from \((8,0)\) to \((0,4)\)}
+
+Parametrize:
+
+\[
+\mathbf r_2(t)=\langle 8-8t,4t\rangle,
+\qquad
+0\leq t\leq 1.
+\]
+
+Then
+
+\[
+x=8-8t,
+\qquad
+y=4t.
+\]
+
+So
+
+\[
+P=4y=16t,
+\]
+
+and
+
+\[
+Q=-x=-(8-8t)=-8+8t.
+\]
+
+Also,
+
+\[
+dx=-8\,dt,
+\qquad
+dy=4\,dt.
+\]
+
+Therefore,
+
+\[
+\int_{C_2} P\,dy-Q\,dx
+=
+\int_0^1
+\left[
+(16t)(4)-(-8+8t)(-8)
+\right]dt.
+\]
+
+Simplify:
+
+\[
+=
+\int_0^1
+\left[
+64t-(64-64t)
+\right]dt.
+\]
+
+So
+
+\[
+=
+\int_0^1 (128t-64)\,dt.
+\]
+
+Therefore,
+
+\[
+\int_{C_2} P\,dy-Q\,dx
+=
+\left[64t^2-64t\right]_0^1
+=
+64-64
+=
+0.
+\]
+
+\subsubsection*{Side \(C_3\): from \((0,4)\) to \((0,0)\)}
+
+Parametrize:
+
+\[
+\mathbf r_3(t)=\langle 0,4-4t\rangle,
+\qquad
+0\leq t\leq 1.
+\]
+
+Then
+
+\[
+x=0,
+\qquad
+y=4-4t.
+\]
+
+So
+
+\[
+P=4y=16-16t,
+\qquad
+Q=-x=0.
+\]
+
+Also,
+
+\[
+dx=0,
+\qquad
+dy=-4\,dt.
+\]
+
+Therefore,
+
+\[
+\int_{C_3} P\,dy-Q\,dx
+=
+\int_0^1
+\left[
+(16-16t)(-4)-0
+\right]dt.
+\]
+
+So
+
+\[
+=
+\int_0^1 (-64+64t)\,dt.
+\]
+
+Therefore,
+
+\[
+\int_{C_3} P\,dy-Q\,dx
+=
+\left[-64t+32t^2\right]_0^1
+=
+-64+32
+=
+-32.
+\]
+
+Now add the three boundary integrals:
+
+\[
+\oint_C P\,dy-Q\,dx
+=
+32+0-32
+=
+0.
+\]
+
+Thus,
+
+\[
+\boxed{
+\oint_C P\,dy-Q\,dx=0
+}
+\]
+
+Both integrals agree:
+
+\[
+\boxed{
+\oint_C \mathbf F\cdot \mathbf n\,ds
+=
+\iint_R \operatorname{div}\mathbf F\,dA
+=
+0
+}
+\]
+
+Therefore, the correct choice is that the integrals are consistent because they all evaluate to
+
+\[
+\boxed{0}.
+\]
+
+\newpage
+
+\section*{Exercise 9: Green's Theorem}
+
+\subsection*{Statement}
+
+Use Green's Theorem to evaluate the line integral. Assume the curve is oriented counterclockwise.
+
+\[
+\oint_C
+\left(6x+\arctan(y^2)\right)\,dy
+-
+\left(9y^2+\cos\left(\frac{1}{x}\right)\right)\,dx,
+\]
+
+where \(C\) is the boundary of the square with vertices
+
+\[
+(3,0),\qquad (5,0),\qquad (5,2),\qquad (3,2).
+\]
+
+\subsection*{Solution}
+
+Green's Theorem says
+
+\[
+\oint_C P\,dx+Q\,dy
+=
+\iint_R (Q_x-P_y)\,dA.
+\]
+
+The integral is
+
+\[
+\oint_C
+\left(6x+\arctan(y^2)\right)\,dy
+-
+\left(9y^2+\cos\left(\frac{1}{x}\right)\right)\,dx.
+\]
+
+Rewrite it as
+
+\[
+\oint_C P\,dx+Q\,dy,
+\]
+
+where
+
+\[
+P=-\left(9y^2+\cos\left(\frac{1}{x}\right)\right)
+\]
+
+and
+
+\[
+Q=6x+\arctan(y^2).
+\]
+
+Now compute
+
+\[
+Q_x
+=
+\frac{\partial}{\partial x}
+\left(6x+\arctan(y^2)\right)
+=
+6.
+\]
+
+Also,
+
+\[
+P_y
+=
+\frac{\partial}{\partial y}
+\left[
+-\left(9y^2+\cos\left(\frac{1}{x}\right)\right)
+\right].
+\]
+
+Since \(\cos(1/x)\) does not depend on \(y\),
+
+\[
+P_y=-18y.
+\]
+
+Therefore,
+
+\[
+Q_x-P_y
+=
+6-(-18y)
+=
+6+18y.
+\]
+
+The square is given by
+
+\[
+3\leq x\leq 5,
+\qquad
+0\leq y\leq 2.
+\]
+
+Thus,
+
+\[
+\oint_C
+\left(6x+\arctan(y^2)\right)\,dy
+-
+\left(9y^2+\cos\left(\frac{1}{x}\right)\right)\,dx
+=
+\int_3^5\int_0^2 (6+18y)\,dy\,dx.
+\]
+
+Compute the inner integral:
+
+\[
+\int_0^2 (6+18y)\,dy
+=
+\left[6y+9y^2\right]_0^2.
+\]
+
+So
+
+\[
+\left[6y+9y^2\right]_0^2
+=
+12+36
+=
+48.
+\]
+
+Therefore,
+
+\[
+\int_3^5\int_0^2 (6+18y)\,dy\,dx
+=
+\int_3^5 48\,dx.
+\]
+
+Thus,
+
+\[
+\int_3^5 48\,dx
+=
+48(5-3)
+=
+96.
+\]
+
+Hence,
+
+\[
+\boxed{
+\oint_C
+\left(6x+\arctan(y^2)\right)\,dy
+-
+\left(9y^2+\cos\left(\frac{1}{x}\right)\right)\,dx
+=
+96
+}
+\]
+
+\newpage
+
+\section*{Exercise 10: Conceptual Questions about Green's Theorem}
+
+\subsection*{Statement}
+
+Determine whether the following statements are true and give an explanation or counterexample.
+
+\begin{enumerate}
+    \item The work required to move an object around a closed curve \(C\) in the presence of a vector force field is the circulation of the vector field on the curve.
+    \item If a vector field has zero divergence throughout a region on which the conditions of Green's Theorem are met, then the circulation on the boundary of that region is zero.
+    \item If the two-dimensional curl of a vector field is positive throughout a region on which the conditions of Green's Theorem are met, then the circulation on the boundary of that region is positive, assuming counterclockwise orientation.
+\end{enumerate}
+
+\subsection*{Solution}
+
+\subsubsection*{Part a}
+
+The statement is true.
+
+The work done by a vector field \(\mathbf F\) along a curve \(C\) is
+
+\[
+\oint_C \mathbf F\cdot d\mathbf r.
+\]
+
+For a closed curve, this line integral is the circulation of the vector field around the curve.
+
+Therefore, the correct choice is
+
+\[
+\boxed{
+\text{C. This statement is true based on the circulation form of Green's Theorem.}
+}
+\]
+
+\subsubsection*{Part b}
+
+The statement is false.
+
+The circulation form of Green's Theorem says
+
+\[
+\oint_C \mathbf F\cdot d\mathbf r
+=
+\iint_R \operatorname{curl}\mathbf F\,dA.
+\]
+
+So circulation is related to curl, not divergence.
+
+The divergence form of Green's Theorem says
+
+\[
+\oint_C \mathbf F\cdot \mathbf n\,ds
+=
+\iint_R \operatorname{div}\mathbf F\,dA.
+\]
+
+So divergence is related to flux, not circulation.
+
+Therefore, even if
+
+\[
+\operatorname{div}\mathbf F=0
+\]
+
+throughout a region, it does not necessarily follow that the circulation is zero.
+
+Therefore, the correct choice is
+
+\[
+\boxed{
+\text{C. This statement is false because the circulation is related to the curl of the vector field throughout the region.}
+}
+\]
+
+\subsubsection*{Part c}
+
+The statement is true.
+
+The circulation form of Green's Theorem says
+
+\[
+\oint_C \mathbf F\cdot d\mathbf r
+=
+\iint_R \operatorname{curl}\mathbf F\,dA.
+\]
+
+If
+
+\[
+\operatorname{curl}\mathbf F>0
+\]
+
+throughout the region \(R\), then
+
+\[
+\iint_R \operatorname{curl}\mathbf F\,dA>0.
+\]
+
+Assuming the curve is oriented counterclockwise, the circulation on the boundary is therefore positive.
+
+Thus, the correct choice is
+
+\[
+\boxed{
+\text{D. This statement is true based on the circulation form of Green's Theorem.}
+}
+\]
+
+\newpage
+\section*{Exercise 11: Divergence of a Radial Field}
+
+\subsection*{Statement}
+
+Calculate the divergence of the radial field
+
+\[
+\mathbf F=\langle x,y,z\rangle (x^2+y^2+z^2)=\mathbf r |\mathbf r|^2.
+\]
+
+Express the result in terms of the position vector \(\mathbf r\) and its length \(|\mathbf r|\).
+
+\subsection*{Solution}
+
+We have
+
+\[
+\mathbf r=\langle x,y,z\rangle
+\]
+
+and
+
+\[
+|\mathbf r|^2=x^2+y^2+z^2.
+\]
+
+Therefore,
+
+\[
+\mathbf F=\mathbf r|\mathbf r|^2
+=
+\langle x,y,z\rangle (x^2+y^2+z^2).
+\]
+
+So the components of \(\mathbf F\) are
+
+\[
+\mathbf F
+=
+\langle x(x^2+y^2+z^2),\; y(x^2+y^2+z^2),\; z(x^2+y^2+z^2)\rangle.
+\]
+
+The divergence is
+
+\[
+\nabla \cdot \mathbf F
+=
+\frac{\partial}{\partial x}\left[x(x^2+y^2+z^2)\right]
++
+\frac{\partial}{\partial y}\left[y(x^2+y^2+z^2)\right]
++
+\frac{\partial}{\partial z}\left[z(x^2+y^2+z^2)\right].
+\]
+
+Compute each term:
+
+\[
+\frac{\partial}{\partial x}\left[x(x^2+y^2+z^2)\right]
+=
+\frac{\partial}{\partial x}(x^3+xy^2+xz^2)
+=
+3x^2+y^2+z^2.
+\]
+
+\[
+\frac{\partial}{\partial y}\left[y(x^2+y^2+z^2)\right]
+=
+\frac{\partial}{\partial y}(x^2y+y^3+yz^2)
+=
+x^2+3y^2+z^2.
+\]
+
+\[
+\frac{\partial}{\partial z}\left[z(x^2+y^2+z^2)\right]
+=
+\frac{\partial}{\partial z}(x^2z+y^2z+z^3)
+=
+x^2+y^2+3z^2.
+\]
+
+Adding,
+
+\[
+\nabla\cdot \mathbf F
+=
+(3x^2+y^2+z^2)
++
+(x^2+3y^2+z^2)
++
+(x^2+y^2+3z^2).
+\]
+
+Thus,
+
+\[
+\nabla\cdot \mathbf F
+=
+5x^2+5y^2+5z^2.
+\]
+
+So
+
+\[
+\nabla\cdot \mathbf F
+=
+5(x^2+y^2+z^2).
+\]
+
+Since
+
+\[
+x^2+y^2+z^2=|\mathbf r|^2,
+\]
+
+we get
+
+\[
+\boxed{\nabla\cdot \mathbf F=5|\mathbf r|^2}
+\]
+
+Therefore, the correct choice is
+
+\[
+\boxed{\text{B}}
+\]
+
+\newpage
+
+\section*{Exercise 12: Curl of a Radial Vector Field}
+
+\subsection*{Statement}
+
+Compute the curl of the vector field
+
+\[
+\mathbf F
+=
+\frac{\langle 4x,4y,4z\rangle}{(4x^2+4y^2+4z^2)^{5/2}}
+=
+\frac{4\mathbf r}{|2\mathbf r|^5}.
+\]
+
+Write the answer in the form
+
+\[
+(\ )\mathbf i+(\ )\mathbf j+(\ )\mathbf k.
+\]
+
+\subsection*{Solution}
+
+First observe that
+
+\[
+4x^2+4y^2+4z^2
+=
+4(x^2+y^2+z^2).
+\]
+
+Therefore,
+
+\[
+(4x^2+4y^2+4z^2)^{5/2}
+=
+\left(4|\mathbf r|^2\right)^{5/2}.
+\]
+
+Since
+
+\[
+\left(4|\mathbf r|^2\right)^{5/2}
+=
+4^{5/2}|\mathbf r|^5
+=
+32|\mathbf r|^5,
+\]
+
+we get
+
+\[
+\mathbf F
+=
+\frac{\langle 4x,4y,4z\rangle}{32|\mathbf r|^5}
+=
+\frac{1}{8}\frac{\langle x,y,z\rangle}{|\mathbf r|^5}.
+\]
+
+So
+
+\[
+\mathbf F
+=
+\frac{1}{8}\frac{\mathbf r}{|\mathbf r|^5}.
+\]
+
+This is a radial vector field of the form
+
+\[
+\mathbf F=f(|\mathbf r|)\mathbf r.
+\]
+
+Radial vector fields of this form have curl zero wherever they are defined. This field is not defined at the origin, but on its domain,
+
+\[
+\nabla\times \mathbf F=\mathbf 0.
+\]
+
+Therefore,
+
+\[
+\boxed{
+\nabla\times \mathbf F
+=
+0\mathbf i+0\mathbf j+0\mathbf k
+}
+\]
+
+So the entries are
+
+\[
+\boxed{0,\ 0,\ 0}
+\]
+
+\newpage
+
+\section*{Exercise 13: Describing a Parametric Surface}
+
+\subsection*{Statement}
+
+Describe the surface with the parametric representation
+
+\[
+\mathbf r(u,v)=\langle u,v,4u+3v-2\rangle,
+\qquad
+3\leq u\leq 5,
+\qquad
+4\leq v\leq 6.
+\]
+
+Answer the following:
+
+\begin{enumerate}
+    \item What is the general shape of the surface?
+    \item Does the surface lie above or below the \(xy\)-plane?
+    \item What is the domain of \(x\) and \(y\)?
+\end{enumerate}
+
+\subsection*{Solution}
+
+From the parametrization,
+
+\[
+\mathbf r(u,v)=\langle u,v,4u+3v-2\rangle,
+\]
+
+we identify
+
+\[
+x=u,
+\qquad
+y=v,
+\qquad
+z=4u+3v-2.
+\]
+
+Since
+
+\[
+x=u
+\]
+
+and
+
+\[
+y=v,
+\]
+
+we can rewrite the surface as
+
+\[
+z=4x+3y-2.
+\]
+
+This is the equation of a plane. Therefore, the surface is part of a
+
+\[
+\boxed{\text{plane}}.
+\]
+
+Now determine whether the surface lies above or below the \(xy\)-plane. Since
+
+\[
+3\leq x\leq 5
+\]
+
+and
+
+\[
+4\leq y\leq 6,
+\]
+
+the smallest value of \(z\) occurs at
+
+\[
+x=3,
+\qquad
+y=4.
+\]
+
+Then
+
+\[
+z=4(3)+3(4)-2.
+\]
+
+So
+
+\[
+z=12+12-2=22.
+\]
+
+Since
+
+\[
+22>0,
+\]
+
+the entire surface lies above the \(xy\)-plane.
+
+Thus, the surface
+
+\[
+\boxed{\text{lies above}}
+\]
+
+the \(xy\)-plane.
+
+Finally, because
+
+\[
+x=u
+\]
+
+and
+
+\[
+y=v,
+\]
+
+and the parameter bounds are
+
+\[
+3\leq u\leq 5,
+\qquad
+4\leq v\leq 6,
+\]
+
+the domain in the \(xy\)-plane is
+
+\[
+\boxed{3\leq x\leq 5}
+\]
+
+and
+
+\[
+\boxed{4\leq y\leq 6}.
+\]
+
+Therefore, the correct choice is
+
+\[
+\boxed{\text{B}}
+\]
+
+with
+
+\[
+\boxed{3\leq x\leq 5,\qquad 4\leq y\leq 6}.
+\]
+
+\newpage
+
+\section*{Exercise 14: Surface Area of a Paraboloid}
+
+\subsection*{Statement}
+
+Find the area of the surface
+
+\[
+z=2(x^2+y^2),
+\qquad
+0\leq z\leq 18.
+\]
+
+Set up the surface integral as a double integral over a region \(R\) in the \(xy\)-plane, and then evaluate it.
+
+\subsection*{Solution}
+
+For a surface given explicitly by
+
+\[
+z=f(x,y),
+\]
+
+the surface area is
+
+\[
+\iint_S dS
+=
+\iint_R \sqrt{1+f_x^2+f_y^2}\,dA.
+\]
+
+Here,
+
+\[
+f(x,y)=2(x^2+y^2).
+\]
+
+Compute the partial derivatives:
+
+\[
+f_x=4x,
+\]
+
+and
+
+\[
+f_y=4y.
+\]
+
+Therefore,
+
+\[
+\sqrt{1+f_x^2+f_y^2}
+=
+\sqrt{1+(4x)^2+(4y)^2}.
+\]
+
+So
+
+\[
+\sqrt{1+f_x^2+f_y^2}
+=
+\sqrt{1+16x^2+16y^2}.
+\]
+
+Thus, the surface integral is
+
+\[
+\iint_S dS
+=
+\iint_R \sqrt{1+16x^2+16y^2}\,dA.
+\]
+
+So the integrand in the answer box is
+
+\[
+\boxed{\sqrt{1+16x^2+16y^2}}.
+\]
+
+Now determine the region \(R\). Since
+
+\[
+0\leq z\leq 18
+\]
+
+and
+
+\[
+z=2(x^2+y^2),
+\]
+
+we have
+
+\[
+0\leq 2(x^2+y^2)\leq 18.
+\]
+
+Therefore,
+
+\[
+x^2+y^2\leq 9.
+\]
+
+So \(R\) is the disk
+
+\[
+x^2+y^2\leq 9.
+\]
+
+Using polar coordinates,
+
+\[
+x^2+y^2=r^2,
+\qquad
+dA=r\,dr\,d\theta.
+\]
+
+The bounds are
+
+\[
+0\leq r\leq 3,
+\qquad
+0\leq \theta\leq 2\pi.
+\]
+
+Thus,
+
+\[
+\iint_S dS
+=
+\int_0^{2\pi}\int_0^3 \sqrt{1+16r^2}\,r\,dr\,d\theta.
+\]
+
+Evaluate the inner integral:
+
+\[
+\int_0^3 r\sqrt{1+16r^2}\,dr.
+\]
+
+Let
+
+\[
+u=1+16r^2.
+\]
+
+Then
+
+\[
+du=32r\,dr.
+\]
+
+So
+
+\[
+r\,dr=\frac{1}{32}du.
+\]
+
+When
+
+\[
+r=0,
+\]
+
+we have
+
+\[
+u=1.
+\]
+
+When
+
+\[
+r=3,
+\]
+
+we have
+
+\[
+u=1+16(9)=145.
+\]
+
+Therefore,
+
+\[
+\int_0^3 r\sqrt{1+16r^2}\,dr
+=
+\frac{1}{32}\int_1^{145}u^{1/2}\,du.
+\]
+
+Now,
+
+\[
+\frac{1}{32}\int_1^{145}u^{1/2}\,du
+=
+\frac{1}{32}
+\left[
+\frac{2}{3}u^{3/2}
+\right]_1^{145}.
+\]
+
+So
+
+\[
+=
+\frac{1}{48}
+\left[
+u^{3/2}
+\right]_1^{145}.
+\]
+
+Thus,
+
+\[
+=
+\frac{1}{48}
+\left(145^{3/2}-1\right).
+\]
+
+Now multiply by the outer integral in \(\theta\):
+
+\[
+\int_0^{2\pi}
+\frac{1}{48}
+\left(145^{3/2}-1\right)
+\,d\theta.
+\]
+
+This gives
+
+\[
+\frac{1}{48}
+\left(145^{3/2}-1\right)(2\pi).
+\]
+
+Therefore,
+
+\[
+\iint_S dS
+=
+\frac{\pi}{24}
+\left(145^{3/2}-1\right).
+\]
+
+Since
+
+\[
+145^{3/2}=145\sqrt{145},
+\]
+
+the surface area is
+
+\[
+\boxed{
+\frac{\pi}{24}\left(145\sqrt{145}-1\right)
+}
+\]
+
+\newpage
+
+\section*{Exercise 15: Flux Across a Slanted Face of a Tetrahedron}
+
+\subsection*{Statement}
+
+Find the flux of the vector field
+
+\[
+\mathbf F=\langle 0,0,3\rangle
+\]
+
+across the slanted face of the tetrahedron
+
+\[
+z=6-x-y
+\]
+
+in the first octant. The normal vectors point upward.
+
+\subsection*{Solution}
+
+The surface is given explicitly by
+
+\[
+z=f(x,y)=6-x-y.
+\]
+
+For an upward orientation, the vector surface element is
+
+\[
+\langle -f_x,-f_y,1\rangle\,dA.
+\]
+
+Compute the partial derivatives:
+
+\[
+f_x=-1,
+\]
+
+and
+
+\[
+f_y=-1.
+\]
+
+Therefore,
+
+\[
+\langle -f_x,-f_y,1\rangle
+=
+\langle 1,1,1\rangle.
+\]
+
+The flux is
+
+\[
+\iint_S \mathbf F\cdot d\mathbf S
+=
+\iint_R \mathbf F\cdot \langle -f_x,-f_y,1\rangle\,dA.
+\]
+
+Substitute
+
+\[
+\mathbf F=\langle 0,0,3\rangle.
+\]
+
+Then
+
+\[
+\mathbf F\cdot \langle 1,1,1\rangle
+=
+\langle 0,0,3\rangle\cdot \langle 1,1,1\rangle.
+\]
+
+So
+
+\[
+\mathbf F\cdot \langle 1,1,1\rangle
+=
+0+0+3=3.
+\]
+
+Now determine the projection region \(R\) in the \(xy\)-plane. Since the face is in the first octant,
+
+\[
+x\geq 0,
+\qquad
+y\geq 0,
+\qquad
+z\geq 0.
+\]
+
+Because
+
+\[
+z=6-x-y,
+\]
+
+the condition \(z\geq 0\) gives
+
+\[
+6-x-y\geq 0.
+\]
+
+Thus,
+
+\[
+x+y\leq 6.
+\]
+
+So \(R\) is the triangle
+
+\[
+x\geq 0,
+\qquad
+y\geq 0,
+\qquad
+x+y\leq 6.
+\]
+
+This triangle has base \(6\) and height \(6\), so its area is
+
+\[
+\text{Area}(R)=\frac12(6)(6)=18.
+\]
+
+Therefore,
+
+\[
+\iint_S \mathbf F\cdot d\mathbf S
+=
+\iint_R 3\,dA.
+\]
+
+So
+
+\[
+\iint_R 3\,dA
+=
+3\cdot \text{Area}(R).
+\]
+
+Thus,
+
+\[
+\iint_S \mathbf F\cdot d\mathbf S
+=
+3(18)=54.
+\]
+
+Hence, the flux is
+
+\[
+\boxed{54}
+\]
+
+\newpage
+\section*{Exercise 16: Conservative Vector Fields and Closed Curves}
+
+\subsection*{Statement}
+
+Why does a conservative vector field produce zero circulation around a closed curve?
+
+\subsection*{Solution}
+
+A conservative vector field \(\mathbf F\) has a potential function \(\varphi\) such that
+
+\[
+\mathbf F=\nabla \varphi.
+\]
+
+The curl of a gradient is always zero:
+
+\[
+\nabla \times \nabla \varphi=\mathbf 0.
+\]
+
+Therefore,
+
+\[
+\nabla \times \mathbf F
+=
+\nabla \times (\nabla \varphi)
+=
+\mathbf 0.
+\]
+
+By Stokes' Theorem,
+
+\[
+\oint_C \mathbf F\cdot d\mathbf r
+=
+\iint_S (\nabla \times \mathbf F)\cdot \mathbf n\,dS.
+\]
+
+Since
+
+\[
+\nabla \times \mathbf F=\mathbf 0,
+\]
+
+we get
+
+\[
+\oint_C \mathbf F\cdot d\mathbf r=0.
+\]
+
+Therefore, a conservative vector field has zero circulation around any closed curve.
+
+The correct choice is
+
+\[
+\boxed{\text{B}}
+\]
+
+\newpage
+
+\section*{Exercise 17: Stokes' Theorem on an Ellipsoid}
+
+\subsection*{Statement}
+
+Evaluate the line integral in Stokes' Theorem to find the value of the surface integral
+
+\[
+\iint_S (\nabla \times \mathbf F)\cdot \mathbf n\,dS.
+\]
+
+Assume that \(\mathbf n\) points in an upward direction.
+
+\[
+\mathbf F=\langle x,y,z\rangle,
+\]
+
+where \(S\) is the upper half of the ellipsoid
+
+\[
+\frac{x^2}{16}+\frac{y^2}{25}+z^2=1.
+\]
+
+\subsection*{Solution}
+
+By Stokes' Theorem,
+
+\[
+\iint_S (\nabla \times \mathbf F)\cdot \mathbf n\,dS
+=
+\oint_C \mathbf F\cdot d\mathbf r,
+\]
+
+where \(C\) is the boundary curve of \(S\).
+
+The upper half of the ellipsoid has boundary when
+
+\[
+z=0.
+\]
+
+So the boundary curve satisfies
+
+\[
+\frac{x^2}{16}+\frac{y^2}{25}=1.
+\]
+
+This is an ellipse in the \(xy\)-plane. Since the normal vector points upward, the positive orientation of \(C\) is counterclockwise when viewed from above.
+
+Parametrize \(C\) by
+
+\[
+\mathbf r(t)=\langle 4\cos t,5\sin t,0\rangle,
+\qquad
+0\leq t\leq 2\pi.
+\]
+
+Then
+
+\[
+\mathbf r'(t)=\langle -4\sin t,5\cos t,0\rangle.
+\]
+
+Substitute into the vector field:
+
+\[
+\mathbf F(\mathbf r(t))
+=
+\langle 4\cos t,5\sin t,0\rangle.
+\]
+
+Now compute the dot product:
+
+\[
+\mathbf F(\mathbf r(t))\cdot \mathbf r'(t)
+=
+\langle 4\cos t,5\sin t,0\rangle
+\cdot
+\langle -4\sin t,5\cos t,0\rangle.
+\]
+
+Thus,
+
+\[
+\mathbf F(\mathbf r(t))\cdot \mathbf r'(t)
+=
+-16\sin t\cos t+25\sin t\cos t.
+\]
+
+So
+
+\[
+\mathbf F(\mathbf r(t))\cdot \mathbf r'(t)
+=
+9\sin t\cos t.
+\]
+
+Therefore,
+
+\[
+\oint_C \mathbf F\cdot d\mathbf r
+=
+\int_0^{2\pi}9\sin t\cos t\,dt.
+\]
+
+Since
+
+\[
+\int_0^{2\pi}\sin t\cos t\,dt=0,
+\]
+
+we get
+
+\[
+\oint_C \mathbf F\cdot d\mathbf r=0.
+\]
+
+Therefore,
+
+\[
+\boxed{
+\iint_S (\nabla \times \mathbf F)\cdot \mathbf n\,dS=0
+}
+\]
+
+\newpage
+
+\section*{Exercise 18: Circulation Around Any Closed Curve}
+
+\subsection*{Statement}
+
+Use Stokes' Theorem to find the circulation of the vector field
+
+\[
+\mathbf F=
+\langle 2y^2z^3,4xyz^3,6xy^2z^2\rangle
+\]
+
+around any simple closed smooth curve \(C\).
+
+\subsection*{Solution}
+
+Let
+
+\[
+\mathbf F=\langle P,Q,R\rangle,
+\]
+
+where
+
+\[
+P=2y^2z^3,
+\qquad
+Q=4xyz^3,
+\qquad
+R=6xy^2z^2.
+\]
+
+The curl is
+
+\[
+\nabla \times \mathbf F
+=
+\left\langle
+R_y-Q_z,\,
+P_z-R_x,\,
+Q_x-P_y
+\right\rangle.
+\]
+
+Now compute each derivative.
+
+First,
+
+\[
+R_y
+=
+\frac{\partial}{\partial y}(6xy^2z^2)
+=
+12xyz^2,
+\]
+
+and
+
+\[
+Q_z
+=
+\frac{\partial}{\partial z}(4xyz^3)
+=
+12xyz^2.
+\]
+
+Thus,
+
+\[
+R_y-Q_z=0.
+\]
+
+Next,
+
+\[
+P_z
+=
+\frac{\partial}{\partial z}(2y^2z^3)
+=
+6y^2z^2,
+\]
+
+and
+
+\[
+R_x
+=
+\frac{\partial}{\partial x}(6xy^2z^2)
+=
+6y^2z^2.
+\]
+
+Thus,
+
+\[
+P_z-R_x=0.
+\]
+
+Finally,
+
+\[
+Q_x
+=
+\frac{\partial}{\partial x}(4xyz^3)
+=
+4yz^3,
+\]
+
+and
+
+\[
+P_y
+=
+\frac{\partial}{\partial y}(2y^2z^3)
+=
+4yz^3.
+\]
+
+Thus,
+
+\[
+Q_x-P_y=0.
+\]
+
+Therefore,
+
+\[
+\nabla \times \mathbf F=\langle 0,0,0\rangle.
+\]
+
+By Stokes' Theorem,
+
+\[
+\oint_C \mathbf F\cdot d\mathbf r
+=
+\iint_S(\nabla \times \mathbf F)\cdot \mathbf n\,dS.
+\]
+
+Since
+
+\[
+\nabla \times \mathbf F=\mathbf 0,
+\]
+
+we get
+
+\[
+\oint_C \mathbf F\cdot d\mathbf r=0.
+\]
+
+Therefore, the circulation is
+
+\[
+\boxed{0}
+\]
+
+\newpage
+
+\section*{Exercise 19: Sign of Divergence and Net Flux}
+
+\subsection*{Statement}
+
+If
+
+\[
+\operatorname{div}\mathbf F>0
+\]
+
+in a region enclosed by a small cube, is the net flux of the field into or out of the cube?
+
+\subsection*{Solution}
+
+If
+
+\[
+\operatorname{div}\mathbf F>0,
+\]
+
+then the region behaves like a source.
+
+By the Divergence Theorem,
+
+\[
+\iint_S \mathbf F\cdot \mathbf n\,dS
+=
+\iiint_E \operatorname{div}\mathbf F\,dV.
+\]
+
+If
+
+\[
+\operatorname{div}\mathbf F>0
+\]
+
+throughout the cube, then
+
+\[
+\iiint_E \operatorname{div}\mathbf F\,dV>0.
+\]
+
+Therefore, the outward flux is positive.
+
+This means more field is leaving the cube than entering it. Hence, the net flux is
+
+\[
+\boxed{\text{out of the cube}}
+\]
+
+\newpage
+
+\section*{Exercise 20: Divergence Theorem on a Spherical Shell}
+
+\subsection*{Statement}
+
+Use the Divergence Theorem to compute the net outward flux of the vector field
+
+\[
+\mathbf F=\mathbf r|\mathbf r|
+=
+\langle x,y,z\rangle \sqrt{x^2+y^2+z^2}
+\]
+
+across the boundary of the region \(D\), where \(D\) is the region between the spheres of radius \(1\) and \(\sqrt 3\) centered at the origin.
+
+\subsection*{Solution}
+
+By the Divergence Theorem,
+
+\[
+\iint_{\partial D}\mathbf F\cdot \mathbf n\,dS
+=
+\iiint_D \nabla\cdot \mathbf F\,dV.
+\]
+
+Let
+
+\[
+\rho=|\mathbf r|=\sqrt{x^2+y^2+z^2}.
+\]
+
+The vector field is
+
+\[
+\mathbf F=\rho \mathbf r.
+\]
+
+For a radial field of the form
+
+\[
+\mathbf F=f(\rho)\mathbf r,
+\]
+
+we have
+
+\[
+\nabla\cdot \mathbf F
+=
+3f(\rho)+\rho f'(\rho).
+\]
+
+Here,
+
+\[
+f(\rho)=\rho,
+\]
+
+so
+
+\[
+f'(\rho)=1.
+\]
+
+Therefore,
+
+\[
+\nabla\cdot \mathbf F
+=
+3\rho+\rho
+=
+4\rho.
+\]
+
+The region \(D\) is the spherical shell
+
+\[
+1\leq \rho\leq \sqrt 3.
+\]
+
+Using spherical coordinates,
+
+\[
+dV=\rho^2\sin\phi\,d\rho\,d\phi\,d\theta.
+\]
+
+Thus,
+
+\[
+\iiint_D \nabla\cdot \mathbf F\,dV
+=
+\int_0^{2\pi}
+\int_0^\pi
+\int_1^{\sqrt 3}
+4\rho \cdot \rho^2\sin\phi
+\,d\rho\,d\phi\,d\theta.
+\]
+
+So
+
+\[
+=
+\int_0^{2\pi}
+\int_0^\pi
+\int_1^{\sqrt 3}
+4\rho^3\sin\phi
+\,d\rho\,d\phi\,d\theta.
+\]
+
+Separate the integrals:
+
+\[
+=
+4
+\left(\int_1^{\sqrt 3}\rho^3\,d\rho\right)
+\left(\int_0^\pi \sin\phi\,d\phi\right)
+\left(\int_0^{2\pi}d\theta\right).
+\]
+
+Now,
+
+\[
+\int_1^{\sqrt 3}\rho^3\,d\rho
+=
+\left[\frac{\rho^4}{4}\right]_1^{\sqrt 3}
+=
+\frac{(\sqrt 3)^4-1^4}{4}.
+\]
+
+Since
+
+\[
+(\sqrt 3)^4=9,
+\]
+
+we get
+
+\[
+\int_1^{\sqrt 3}\rho^3\,d\rho
+=
+\frac{9-1}{4}
+=
+2.
+\]
+
+Also,
+
+\[
+\int_0^\pi \sin\phi\,d\phi=2,
+\]
+
+and
+
+\[
+\int_0^{2\pi}d\theta=2\pi.
+\]
+
+Therefore,
+
+\[
+\iiint_D \nabla\cdot \mathbf F\,dV
+=
+4(2)(2)(2\pi).
+\]
+
+Thus,
+
+\[
+\iiint_D \nabla\cdot \mathbf F\,dV
+=
+32\pi.
+\]
+
+Hence, the net outward flux is
+
+\[
+\boxed{32\pi}
+\]
+
+\end{document}

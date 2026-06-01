@@ -1,0 +1,147 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{HW9}
+\author{Brian Martínez}
+\date{April 2026}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Let $E$ be a set of measure $0$, and let $f$ be a bounded function on $E$. Show that
+\[
+\int_E f = 0.
+\]
+\subsection*{Proof}
+Since $f$ is bounded on $E$, there exists a constant $M > 0$ such that
+\[
+|f(x)| \leq M \quad \text{for all } x \in E.
+\]
+Then, using the basic properties of the Lebesgue integral,
+\[
+\left| \int_E f \right| \leq \int_E |f|.
+\]
+Moreover, since $|f(x)| \leq M$, we have
+\[
+\int_E |f| \leq \int_E M = M \cdot m(E),
+\]
+where $m(E)$ denotes the measure of $E$.
+
+Because $m(E) = 0$, it follows that
+\[
+\int_E |f| = 0.
+\]
+Therefore,
+\[
+\left| \int_E f \right| \leq 0,
+\]
+which implies
+\[
+\int_E f = 0.
+\]
+\hfill $\square$
+
+\newpage
+\subsection*{Problem 2}
+Let $f$ be a bounded measurable function on a set $E$ of finite measure. For a measurable subset $A \subset E$, show that
+\[
+\int_A f = \int_E f \cdot \chi_A.
+\]
+\subsection*{Proof}
+Recall that the characteristic function $\chi_A$ is defined by
+\[
+\chi_A(x) =
+\begin{cases}
+1, & x \in A, \\
+0, & x \notin A.
+\end{cases}
+\]
+Thus, for every $x \in E$,
+\[
+(f \cdot \chi_A)(x) =
+\begin{cases}
+f(x), & x \in A, \\
+0, & x \in E \setminus A.
+\end{cases}
+\]
+We now use the additivity of the integral over disjoint measurable sets. Since $E = A \cup (E \setminus A)$ and these sets are disjoint, we have
+\[
+\int_E f \cdot \chi_A = \int_A f \cdot \chi_A + \int_{E \setminus A} f \cdot \chi_A.
+\]
+On $A$, we have $\chi_A = 1$, so $f \cdot \chi_A = f$, and hence
+\[
+\int_A f \cdot \chi_A = \int_A f.
+\]
+On $E \setminus A$, we have $\chi_A = 0$, so $f \cdot \chi_A = 0$, and therefore
+\[
+\int_{E \setminus A} f \cdot \chi_A = 0.
+\]
+Combining these, we obtain
+\[
+\int_E f \cdot \chi_A = \int_A f + 0 = \int_A f.
+\]
+\hfill $\square$
+
+\newpage
+\subsection*{Problem 3}
+Let $f$ be a non-negative bounded measurable function on a set $E$ of finite measure. Assume
+\[
+\int_E f = 0.
+\]
+Show that $f = 0$ almost everywhere on $E$.
+\subsection*{Proof}
+Since $f \geq 0$, we will show that the set where $f$ is strictly positive has measure zero.
+\\
+\\
+For each $n \in \mathbb{N}$, define the measurable set
+\[
+E_n = \left\{ x \in E : f(x) \geq \frac{1}{n} \right\}.
+\]
+Observe that on $E_n$, we have $f(x) \geq \frac{1}{n}$. Therefore,
+\[
+\int_{E_n} f \geq \int_{E_n} \frac{1}{n} = \frac{1}{n} \, m(E_n).
+\]
+Since $f \geq 0$, we also have
+\[
+\int_E f \geq \int_{E_n} f.
+\]
+Combining these inequalities,
+\[
+\int_E f \geq \frac{1}{n} \, m(E_n).
+\]
+By hypothesis, $\int_E f = 0$, so
+\[
+0 \geq \frac{1}{n} \, m(E_n),
+\]
+which implies
+\[
+m(E_n) = 0 \quad \text{for all } n \in \mathbb{N}.
+\]
+Now consider the set where $f$ is strictly positive:
+\[
+\{ x \in E : f(x) > 0 \} = \bigcup_{n=1}^{\infty} E_n.
+\]
+Indeed, if $f(x) > 0$, then there exists $n$ large enough such that $f(x) \geq \frac{1}{n}$.
+\\
+\\
+Using countable subadditivity of the measure,
+\[
+m\left( \{ x \in E : f(x) > 0 \} \right)
+\leq \sum_{n=1}^{\infty} m(E_n) = 0.
+\]
+Thus, the set where $f(x) > 0$ has measure zero, which means
+\[
+f(x) = 0 \quad \text{for almost every } x \in E.
+\]
+\hfill $\square$
+
+\end{document}

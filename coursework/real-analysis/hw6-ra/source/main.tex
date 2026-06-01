@@ -1,0 +1,278 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{mathrsfs}
+
+\title{HW6}
+\author{Brian Martínez}
+\date{Feb 2025}
+
+\begin{document}
+
+\maketitle
+
+\section{Section 4.3}
+\subsection*{Problem 4.3.3 (d)}
+Prove that each sequence is monotone and bounded. Then find the limit.
+\\
+\\
+\( s_1 = 1 \) and \(s_{n+1} = \sqrt{2s_n + 2}\) for $n \geq 1$.
+\section*{Proof:}
+We prove by induction that $\{s_n\}$ is increasing, i.e., $s_{n+1} \geq s_n$ for all $n$.
+\\
+\textbf{Base Case:}
+For $n = 1$:
+\[
+s_2 = \sqrt{2s_1 + 2} = \sqrt{2(1) + 2} = \sqrt{4} = 2.
+\]
+Since $s_2 = 2 \geq 1 = s_1$, the base case holds.
+\\
+\textbf{Inductive Step:}
+Assume that $s_n \geq s_{n-1}$ for some $n$. We need to show that $s_{n+1} \geq s_n$,
+\[
+\sqrt{2s_n + 2} \geq s_n.
+\]
+Squaring both sides:
+\[
+2s_n + 2 \geq s_n^2.
+\]
+Rearrange:
+\[
+s_n^2 - 2s_n - 2 \leq 0.
+\]
+Solving $s_n^2 - 2s_n - 2 = 0$ using the quadratic formula:
+\[
+s_n = \frac{2 \pm \sqrt{4 + 8}}{2} = \frac{2 \pm \sqrt{12}}{2} = \frac{2 \pm 2\sqrt{3}}{2} = 1 \pm \sqrt{3}.
+\]
+Since $s_n \geq 1$, it follows that $s_n \leq 1 + \sqrt{3}$ satisfies the inequality. By induction, since $s_1 = 1$ satisfies this and the function $f(x) = \sqrt{2x + 2}$ is increasing, the sequence is increasing.
+\\
+\\
+We show by induction that $s_n \leq 2$ for all $n$.
+\\
+\textbf{Base Case:}
+$s_1 = 1 \leq 2$.
+\\
+\textbf{Inductive Step:}
+Assume $s_n \leq 2$. Then,
+\[
+s_{n+1} = \sqrt{2s_n + 2} \leq \sqrt{2(2) + 2} = \sqrt{6} \leq 2.
+\]
+Since $\sqrt{6} \leq 2$, the induction holds, and the sequence is bounded above by 2.
+\\
+\\
+Since $\{s_n\}$ is increasing and bounded above, it converges to some limit $L$. Taking limits on both sides of the recurrence relation:
+\[
+L = \sqrt{2L + 2}.
+\]
+Squaring:
+\[
+L^2 = 2L + 2.
+\]
+Rearrange:
+\[
+L^2 - 2L - 2 = 0.
+\]
+Solving using the quadratic formula:
+\[
+L = \frac{2 \pm \sqrt{4 + 8}}{2} = \frac{2 \pm \sqrt{12}}{2} = \frac{2 \pm 2\sqrt{3}}{2} = 1 \pm \sqrt{3}.
+\]
+Since $s_n \geq 1$ for all $n$, the negative root is not possible. Thus,
+\[
+L = 1 + \sqrt{3}.
+\]
+The sequence $\{s_n\}$ is increasing and bounded above, so it converges to the limit:
+\[
+\lim_{n \to \infty} s_n = 1 + \sqrt{3}. \blacksquare
+\]
+
+\newpage
+\subsection*{Problem 4.3.12}
+If $(s_n)$ is an unbounded decreasing sequence, then $\lim s_n = – \infty$
+\section*{Proof:}
+Let \( (s_n) \) be a decreasing sequence, and suppose that the set  
+\[
+S = \{ s_n : n \in \mathbb{N} \}
+\]  
+is unbounded below.  
+\\
+\\
+Since \( (s_n) \) is decreasing, it follows that for all \( n \geq m \), we have  
+\[
+s_n \leq s_m.
+\]  
+Because \( S \) is unbounded below, this means that for every real number \( M \), there exists some \( N \in \mathbb{N} \) such that  
+\[
+s_N \leq M.
+\]  
+But since the sequence is decreasing, for all \( n \geq N \), we also have  
+\[
+s_n \leq s_N \leq M.
+\]  
+Since this holds for every \( M \in \mathbb{R} \), we conclude that  
+\[
+\lim s_n = -\infty.
+\]
+Thus, any unbounded decreasing sequence must tend to \( -\infty \), as desired. \( \blacksquare \)  
+
+\newpage
+\subsection*{Problem 4.3.14 (b)}
+Every Cauchy sequence is bounded.
+\subsection*{Proof:}
+Let $\{s_n\}$ be a Cauchy sequence. By definition, for every $\epsilon > 0$, there exists an integer $N$ such that for all $m, n \geq N$, we have:
+\[
+|s_n - s_m| < \epsilon.
+\]
+\\
+Set $\epsilon = 1$. Then, there exists $N$ such that for all $n, m \geq N$,
+\[
+|s_n - s_m| < 1.
+\]
+Fix $m = N$, so for all $n \geq N$:
+\[
+|s_n - s_N| < 1.
+\]
+This implies:
+\[
+s_N - 1 < s_n < s_N + 1, \quad \text{for all } n \geq N.
+\]
+Thus, all terms $s_n$ for $n \geq N$ are contained in the interval $[s_N - 1, s_N + 1]$.
+\\
+Let:
+\[
+M_1 = \max \{|s_1|, |s_2|, \dots, |s_N|\}.
+\]
+Since this is a finite set of numbers, $M_1$ is well-defined.
+\\
+Define:
+\[
+M = \max \{ M_1, |s_N| + 1 \}.
+\]
+Then, for all $n$:
+\\
+If $n < N$, then $|s_n| \leq M_1 \leq M$.
+\\
+If $n \geq N$, then $|s_n| \leq |s_N| + 1 \leq M$.
+\\
+Thus, for all $n$,
+\[
+|s_n| \leq M.
+\]
+Since $M$ is a finite number, the sequence $\{s_n\}$ is bounded. Hence, every Cauchy sequence is bounded. \(\blacksquare\)
+
+
+\newpage
+\section{Section 4.4}
+\subsection*{Problem 4.4.3 (b)}
+For each sequence, find the set $S$ of subsequential limits, the limit superior, and the limit inferior.
+\\
+\\
+\( (t_n) = (0, \frac{1}{2}, \frac{2}{3}, \frac{1}{4}, \frac{4}{5}, \frac{1}{6}, \frac{6}{7}, \dots) \)
+\section*{Proof:}
+\textbf{For odd indices:} The terms at odd indices are given by \( t_{2k-1} = \frac{2k}{2k+1} \), where \( k \) is a positive integer. These terms form the subsequence \( \frac{1}{2}, \frac{3}{4}, \frac{5}{6}, \dots \). 
+\[
+\lim \frac{2k}{2k+1} = \lim \left( 1 - \frac{1}{2k+1} \right) = 1.
+\]
+Therefore, the subsequence formed by odd indices converges to 1.
+\\
+\\
+\textbf{For even indices:} The terms at even indices are given by \( t_{2k} = \frac{1}{2k} \), where \( k \) is a positive integer. These terms form the subsequence \( 0, \frac{1}{4}, \frac{1}{6}, \frac{1}{8}, \dots \). 
+\[
+\lim \frac{1}{2k} = 0.
+\]
+Therefore, the subsequence formed by even indices converges to 0.
+\\
+\\
+Thus, the set of subsequential limits is:
+\[
+S = \{ 0, 1 \}.
+\]
+\textbf{Limit superior.} The limit superior is the largest possible subsequential limit. From the previous step, we know that the largest subsequential limit is 1. Therefore:
+\[
+\limsup t_n = 1.
+\]    
+\textbf{Limit inferior.} The limit inferior is the smallest possible subsequential limit. From the previous step, we know that the smallest subsequential limit is 0. Therefore:
+\[
+\liminf t_n = 0.
+\]
+\(\blacksquare\)
+
+\newpage
+\subsection*{Problem 4.4.13 (a)}
+Let $(s_n)$ and $(t_n)$ be bounded sequences.
+\\
+\\
+(a) Prove that $\lim \sup (s_n + t_n) \leq \lim \sup s_n + \lim \sup t_n$.
+\section*{Proof:}
+The \(\limsup\) of a sequence \((a_n)\) is defined as
+\[
+\limsup a_n = \lim \sup a_k.
+\]
+This represents the largest value the sequence can approach in the long run. So, for the sequences \((s_n)\) and \((t_n)\), we have
+\[
+\limsup s_n = \lim \sup s_k \quad \text{and} \quad \limsup t_n = \lim \sup t_k.
+\]
+By the definition of \(\limsup\), we need to show that
+\[
+\lim \sup (s_k + t_k) \leq \limsup s_n + \limsup t_n.
+\]
+We can write
+\[
+\sup (s_k + t_k) \leq \sup s_k + \sup t_k,
+\]
+since for any fixed \(k\), we have \( s_k + t_k \leq \sup s_k + \sup t_k \), and the supremum of a sum is less than or equal to the sum of the suprema.
+\\
+\\
+Thus, for each \(n\),
+\[
+\sup (s_k + t_k) \leq \sup s_k + \sup t_k.
+\]
+Now, taking the limit on both sides
+\[
+\lim \sup (s_k + t_k) \leq \lim \left( \sup s_k + \sup t_k \right).
+\]
+Since \(\limsup s_n = \lim \sup s_k\) and \(\limsup t_n = \lim \sup t_k\), we have
+\[
+\limsup (s_n + t_n) \leq \limsup s_n + \limsup t_n.
+\]
+Thus, we have proven the desired inequality
+\[
+\limsup (s_n + t_n) \leq \limsup s_n + \limsup t_n.
+\]
+\(\blacksquare\)
+
+\newpage
+\subsection*{Problem 4.4.13 (b)}
+Let $(s_n)$ and $(t_n)$ be bounded sequences.
+\\
+\\
+(b) Find an example to show that equality may not hold in part (a).
+\section*{Proof:}
+To show that equality may not hold in the inequality
+\[
+\limsup (s_n + t_n) \leq \limsup s_n + \limsup t_n,
+\]
+consider the sequences
+\[
+s_n = (-1)^n, \quad t_n = (-1)^{n+1}.
+\]
+\( \limsup s_n = 1 \), \( \limsup t_n = 1 \). Thus,
+\[
+\limsup s_n + \limsup t_n = 1 + 1 = 2.
+\]
+
+\( s_n + t_n = 0 \) for all \(n\), so
+\[
+\limsup (s_n + t_n) = 0.
+\]
+We have:
+\[
+\limsup (s_n + t_n) = 0 \quad \text{and} \quad \limsup s_n + \limsup t_n = 2.
+\]
+Thus, the inequality holds, but equality does not. \(\blacksquare\)
+
+
+\end{document}

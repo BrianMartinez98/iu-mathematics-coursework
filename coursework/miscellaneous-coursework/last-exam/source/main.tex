@@ -1,0 +1,248 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+
+\title{Last Exam}
+\author{Brian Martínez}
+\date{December 2023}
+
+\begin{document}
+
+\maketitle
+
+\section*{\textit{Final Exam}}
+\subsection*{Problem 1}
+Let \(x\) be an integer. Prove that \(x\) is even if and only if \(x^2\) is divisible by 4.
+\subsection*{Proof:}
+Suppose \(x\) is even if and only if \(x = 2k\) for some \(k \in \mathbb{Z}\)
+\\
+\\
+if and only if \(x^2 = (2k)^2\)
+\\
+\\
+if and only if \(x^2 = 4k^2\).
+\\
+\\
+Therefore, \(x^2\) is divisible by \(4\) if and only if \(x\) is even. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2. a}
+For any sets \(A\), \(B\) and \(C\), prove that if \(A \subseteq B \cup C\) and \(A \cap C = \emptyset\), then \(A \subseteq B\).
+\subsection*{Proof:}
+Assume that \(A \subseteq B \cup C\) and \(A \cap C = \emptyset\).
+\\
+\\
+Let for all \(x \in A\).  
+\\
+\\
+Then, \(x \in B\cup C\). 
+\\
+\\
+Hence, or \(x \in B\) or \(x \in C\). Since \(A \cap C = \emptyset\), \(x \notin C\).
+\\
+\\
+Therefore, \(x \in B\).
+\\
+\\
+Since \(x\) was arbitrary, \(A \subseteq B\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2. b}
+Let \(\mathscr{A} = \{A_i : i \in \mathbb{N}\}\) be a family of sets with \(A_1 \subseteq A_2 \subseteq \dots \subseteq A_{10} \subseteq \dots\). Prove that \(\bigcap_{i = 1}^{\infty}A_i = A_1\).
+\subsection*{Proof:}
+We are going to prove first \(\bigcap_{i = 1}^{\infty}A_i \subseteq A_1\).
+\\
+\\
+Let \(x \in \bigcap_{i = 1}^{\infty}A_i\), then \(x\) is in every set \(A_i\) where \(i \in \mathbb{N}\). Therefore, \(x \in A_1\).
+\\
+\\
+Now, we have to prove \(A_1 \subseteq \bigcap_{i = 1}^{\infty}A_i\).
+\\
+\\
+Let \(x \in A_1\). Since \(A_1 \subseteq A_2 \subseteq \dots \subseteq A_{10} \subseteq \dots\), then \(x\) is in every set \(A_i\) where \(i \in \mathbb{N}\). Therefore, \(x \in \bigcap_{i = 1}^{\infty}A_i\).
+\\
+\\
+Therefore, since \(x\) was arbitrary, \(\bigcap_{i = 1}^{\infty}A_i = A_1\) and we are done. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3}
+Show that for all \(n \in \mathbb{N}\), \(\sqrt{g_n} = 2^{f_n/2}\)
+\subsection*{Proof:}
+We are going to proceed by PCI.
+\\
+\\
+Consider the case where \(n = 1\)
+\\
+\\
+\(\sqrt{g_1} = \sqrt{2} = \sqrt{2^1} = 2^{f_1/2}\) hence, \(\{1\}\subseteq S\).
+\\
+\\
+Consider the case where \(n = 2\)
+\\
+\\
+\(\sqrt{g_2} = \sqrt{2} = \sqrt{2^1} = 2^{f_2/2}\) hence, \(\{1, 2\}\subseteq S\).
+\\
+\\
+Now, assume \(\{1, 2, \ldots, n - 1\} \subseteq S\).
+\\
+\\
+Let \(n \geq 3\)
+\\
+\\
+\(\sqrt{g_n} = \sqrt{g_{n - 1}} \sqrt{g_{n - 2}} = 2^{f_{n - 1}/2} 2^{f_{n - 2}/2} = 2^{f_{n - 1}/2 + f_{n - 2}/2} = 2^{f_n/2}\)
+\\
+\\
+Therefore, \(\{1, 2, \ldots, n - 1, n\}\subseteq S\) and, by principle of complete induction, \(S = \mathbb{N}\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 4}
+Let \(R\) be a relation on a nonempty set \(A\) such that \(I_A \subseteq R\), \(R = R^{-1}\) and \(R \circ R = R\). Prove explicitly that \(R\) is an equivalence relation on \(A\).
+\subsection*{Proof:}
+First, we need to prove that \(R\) is reflexive.
+\\
+\\
+For an arbitrary \(x\), let \((x, x) \in I_A\), then \(x \in A\). Therefore, since \(I_A \subseteq R\), \((x, x) \in R\) for every \(x\).
+\\
+\\
+Second, we need to prove that \(R\) is symmetry.
+\\
+\\
+Let \(x\) and \(y \in A\) and \((x, y) \in R\), then \((y, x) \in R^{-1}\). Since \(R = R^{-1}\), then \((y, x) \in R\). 
+\\
+\\
+Finally, we need to prove that \(R\) is transitive.
+\\
+\\
+Let \((x, y)\) and \((y, z) \in R\). Therefore, \((x, z) \in R \circ R\). Since \(R \circ R = R\), hence \((x, z) \in R\).
+\\
+\\
+We have proved that \(R\) is reflexive, symmetry and transitive. Therefore, \(R\) is an equivalence relation on A. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 5}
+Consider a function \(f : A \rightarrow B\), \(S \subseteq A\) and the inclusion map \(i : S \rightarrow A\) defined by \(i(s) = s\) for all \(s \in S\). Show that the restriction map \(f|_s : S \rightarrow B\) satisfies  \(f|_s = f \circ i\). Moreover, show that if \(f\) is one-to-one, then \(f|_s\) is one-to-one.
+\subsection*{Proof:}
+Consider that Dom(\(f|_s\))\( = \)Dom(\(f \circ i\))\( = S\), since \(i : S \rightarrow A\) and \(f|_s : S \rightarrow B\).
+\\
+\\
+Now, let \(x\) be an arbitrary element of \(S\). 
+\\
+\\
+Thus, \(f|_s(x) = f(x) = y\) and \(f \circ i (x) = f(i(x)) = f(x) = y\)  where \(y \in B\). then \(f|_s(x) = f \circ i (x)\) for all \(x \in S\). 
+\\
+\\
+Now, by theorem 4.1.1,  \(f|_s = f \circ i\).
+\\
+\\
+Finally, suppose that \(f\) is one-to-one.
+\\
+\\
+Consider, \(s1, s2 \in S\) such that \(f|_s(s1) = f|_s(s2)\). With the restriction, \(f|_s(s1) = f(s1) = f|_s(s2) = f(s2)\) and since \(f\) is one-to-one, this implies \(s1 = s2\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 6}
+Let \(f : A \rightarrow B\) and \(g : B \rightarrow C\) be functions. If \(g \circ f : A \rightarrow C\) is one-to-one, then \(g\) is one-to-one.
+\subsection*{Proof:}
+We are going to proceed by contradiction.
+\\
+\\
+Suppose \(g \circ f\) is one-to-one and \(g\) is not one-to-one. 
+\\ 
+\\
+since \(g\) is not one-to-one we can find \(g(x) = g(y)\) and \(x \neq y\) with \(x, y \in B\). Now, let \(a, b \in A\) such that \(a \neq b\) and \(f(a) = x\) and \(f(b) = y\)
+\\ 
+\\
+Then \(g(f(a)) = g(f(b))\) with \(a \neq b\), but that contradicts that \(g \circ f\) is one-to-one.
+\\
+\\
+Therefore, our assumption was wrong and \(g\) has to be one-to-one. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 7. a}
+Suppose \(f : \mathbb{R} \rightarrow \mathbb{R}\) is a function defined by \(f(x) = x^3\).
+\\
+\\
+Find \(f([-1, 1])\).
+\\
+\\
+Consider \(f(-1) = -1^3 = -1\) and \(f(1) = 1^3 = 1\). Now, for every element in \((-1, 1)\), \(f((-1, 1))\) will be in \((-1, 1)\). Therefore, 
+\\
+\\
+\(f([-1, 1]) = [-1, 1]\).
+\\
+\\
+Find \(f^{-1}([0, 8])\).
+\\
+\\
+\(f^{-1}(8) = \sqrt[3]{8} = 2\) and \(f^{-1}(0) = \sqrt[3]{0} = 0\), therefore,
+\\
+\\
+\(f^{-1}([0, 8]) = [0, 2]\).
+
+\newpage
+\subsection*{Problem 7. b}
+Show that \(f\) maps \(\mathbb{R}\) one-to-one and onto \(\mathbb{R}\).
+\subsection*{Proof:}
+Let \(a, b \in \mathbb{R}\) such that \(f(a) = f(b)\).
+\\
+\\
+Therefore, if \(f(a) = f(b)\), then \(a^3 = b^3\).
+\\
+\\
+Taking cube root on both sides \(\sqrt[3]{a} = \sqrt[3]{b}\).
+\\
+\\
+Therefore, \(a = b\) and \(f\) is one-to-one.
+\\
+\\
+Let \(y \in \mathbb{R}\) and choose \(x = \sqrt[3]{y}\) , then \(f(x) = f(\sqrt[3]{y}) = (\sqrt[3]{y})^3 = y\). 
+\\
+\\
+Since \(y\) and \(x\) are arbitrary, \(f\) is onto. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 8. a}
+For two finite sets \(A\) and \(B\), prove that \(\overline{A \cup B} \leq \overline{A} + \overline{B}\). 
+\subsection*{Proof:}
+Suppose that \(A\) an \(B\) are finite sets and \(A\cap B = \emptyset\). If \(A = \emptyset\), then \(A\cup B = B\); if \(B = \emptyset\), then \(A\cup B = A\). In either case, \(A\cup B\) is finite, and because \(\emptyset = 0\), \(\overline{A \cup B} = \overline{A} + \overline{B}\).
+\\
+\\
+Now, suppose \(A \neq \emptyset\) and \(B \neq \emptyset\).
+\\
+\\
+Consider \(A\cup B = (A - B) \cup (A\cap B) \cup (B - A)\). 
+\\
+\\
+Now, \(A = (A - B) \cup (A\cap B)\) and \(B = (B - A) \cup (A\cap B)\), then \(\overline{A} = \overline{(A - B)} + \overline{(A\cap B)}\) amd \(\overline{B} = \overline{(B - A)} + \overline{(A\cap B)}\).
+\\
+\\
+Substituting in \(\overline{A\cup B} = \overline{(A - B)} + \overline{(A\cap B)} + \overline{(B - A)}\) we get, \(\overline{A\cup B} = \overline{A} - \overline{(A\cap B)} + \overline{(A\cap B)} + \overline{B} - \overline{(A\cap B)}\).
+\\
+\\
+Therefore, \(\overline{A\cup B} = \overline{A} + \overline{B} - \overline{A\cap B} \leq \overline{A} + \overline{B}\).
+\\
+\\
+Consider the case where \(A\) and \(B\) are disjoint.
+\\
+\\
+Let \(f : A \rightarrow N_m\) and \(g : B \rightarrow N_n\) are one-to-one correspondences. Let \(H = \{m + 1, m + 2, ..., m + n\}\) defined by \(h(x) = m + x\) where \(m\) is the biggest number in \(N_m\). Therefore, \(N_n \approx H\) and \(B \approx H\). Finally, \(A\cup B \approx N_m \cup H = N_{m + n}\). Therefore, \(A\cup B\) is finite and \(\overline{A\cup B} = m + n = \overline{A} + \overline{B}\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 8. b}
+\(\bigcup_{n \in \mathbb{N}} (\mathbb{Q} \cap (n, n + 1))\) is countable.
+\subsection*{Proof:}
+First, by theorem 5.3.7 \(\mathbb{Q}\) is denumerable, then \(\mathbb{Q}\) is countable.
+\\
+\\
+Now, note that there is a infinite rational numbers in the set \((n, n + 1)\). By theorem 5.3.2, since \((\mathbb{Q} \cap (n, n + 1))\) is a subset of \(\mathbb{Q}\), \((\mathbb{Q} \cap (n, n + 1))\) is countable..
+\\
+\\
+Finally, by theorem 5.3.9, the union of countable sets, is a countable set and a denumerable family of sets, is countable.
+\\
+\\
+Therefore, \(\bigcup_{n \in \mathbb{N}} (\mathbb{Q} \cap (n, n + 1))\) is countable. \(\blacksquare\)
+
+\end{document}

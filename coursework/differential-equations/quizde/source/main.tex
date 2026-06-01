@@ -1,0 +1,142 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+\title{}
+\author{Brian Martínez}
+\date{April 2025}
+
+\begin{document}
+
+\section*{Quiz 5 – Prob 2}
+\textbf{Instruction: There are two problems. Please show all your work for each problem.}
+\\
+\\
+Q1) (2.5 points) Consider the following differential equation
+\[
+y'' + 6y' + 9y = 3e^{-3t} - e^{3t} + 3te^{-3t} + t^2
+\]
+Determine a suitable form \(Y(t)\) if the method of undetermined coefficients is to be used.
+\\
+\\
+(Don’t solve the equation and don’t try to decide undetermined coefficients.)
+\subsection*{Solution}
+\[
+y'' + 6y' + 9y = 0
+\]
+The characteristic equation is:
+\[
+r^2 + 6r + 9 = 0 \Rightarrow (r + 3)^2 = 0 \Rightarrow r = -3 \text{ (repeated root)}
+\]
+
+So, the general solution to the homogeneous equation is:
+\[
+y_h(t) = (C_1 + C_2 t)e^{-3t}
+\]
+We use the method of undetermined coefficients. Each term on the right-hand side corresponds to a trial solution form:
+\begin{itemize}
+  \item For \( 3e^{-3t} \): Since \( e^{-3t} \) appears in the homogeneous solution with multiplicity 2, we multiply by \( t^2 \) to get linear independence:
+  \[
+  \Rightarrow A t^2 e^{-3t}
+  \]
+  
+  \item For \( -e^{3t} \): This is not part of the homogeneous solution, so the basic exponential form is used:
+  \[
+  \Rightarrow B e^{3t}
+  \]
+
+  \item For \( 3t e^{-3t} \): This already includes a \( t \), and since \( e^{-3t} \) appears in the homogeneous solution (with multiplicity 2), we multiply by \( t^2 \), giving us:
+  \[
+  \Rightarrow C t^3 e^{-3t}
+  \]
+
+  \item For \( t^2 \): This is a polynomial, so we use a general polynomial of degree 2:
+  \[
+  \Rightarrow D t^2 + E t + F
+  \]
+\end{itemize}
+The total form for the particular solution is:
+\[
+Y(t) = A t^2 e^{-3t} + B e^{3t} + C t^3 e^{-3t} + D t^2 + E t + F
+\]
+
+
+\newpage
+Q2) (2.5 points) Let \(y_1(t) = t^2\), \(y_2(t) = t^{-1}\) be a fundamental set of solution for the differential equation \(t^2y'' - 2y = 0\). Find the general solution of the following differential equation by the use of “Variation of Parameter”
+\[
+t^2y''- 2y = 3t^2 - 1
+\]
+\subsection*{Solution}
+Divide both sides by \( t^2 \) to get:
+\[
+y'' - \frac{2}{t^2} y = 3 - \frac{1}{t^2}.
+\]
+We are given two linearly independent solutions to the homogeneous equation:
+\[
+y_1 = t^2, \quad y_2 = t^{-1}.
+\]
+We seek a particular solution of the form:
+\[
+y_p(t) = u_1(t) y_1(t) + u_2(t) y_2(t),
+\]
+where \( u_1 \), \( u_2 \) satisfy:
+\[
+\begin{cases}
+u_1' y_1 + u_2' y_2 = 0 \\
+u_1' y_1' + u_2' y_2' = g(t)
+\end{cases}
+\quad \text{with} \quad g(t) = 3 - \frac{1}{t^2}.
+\]
+Compute derivatives:
+\[
+y_1' = 2t, \quad y_2' = -t^{-2}.
+\]
+Substitute into the system:
+\[
+\begin{cases}
+u_1' t^2 + u_2' t^{-1} = 0 \\
+u_1' (2t) + u_2' (-t^{-2}) = 3 - \frac{1}{t^2}
+\end{cases}
+\]
+From the first equation:
+\[
+u_2' = -u_1' t^3.
+\]
+Substitute into the second equation:
+\[
+2t u_1' + (-u_1' t^3)(-t^{-2}) = 3 - \frac{1}{t^2}
+\Rightarrow 2t u_1' + t u_1' = 3 - \frac{1}{t^2}
+\Rightarrow 3t u_1' = 3 - \frac{1}{t^2}.
+\]
+Solve for \( u_1' \):
+\[
+u_1' = \frac{3 - \frac{1}{t^2}}{3t} = \frac{1}{t} - \frac{1}{3t^3}.
+\]
+Integrate:
+\[
+u_1(t) = \int \left( \frac{1}{t} - \frac{1}{3t^3} \right) dt = \ln|t| + \frac{1}{6t^2}.
+\]
+Now use \( u_2' = -u_1' t^3 \):
+\[
+u_2' = -\left( \frac{1}{t} - \frac{1}{3t^3} \right)t^3 = -\left( t^2 - \frac{1}{3} \right)
+\Rightarrow u_2 = \int -\left( t^2 - \frac{1}{3} \right) dt = -\frac{t^3}{3} + \frac{t}{3}.
+\]
+\[
+y_p = u_1 y_1 + u_2 y_2 = \left( \ln|t| + \frac{1}{6t^2} \right)t^2 + \left( -\frac{t^3}{3} + \frac{t}{3} \right)t^{-1}
+\]
+Simplify:
+\[
+y_p = t^2 \ln|t| + \frac{1}{6} - \frac{t^2}{3} + \frac{1}{3}
+= t^2 \ln|t| - \frac{t^2}{3} + \frac{1}{2}.
+\]
+Add the homogeneous solution:
+\[
+y(t) = C_1 t^2 + C_2 t^{-1} + t^2 \ln|t| - \frac{t^2}{3} + \frac{1}{2}.
+\]
+
+
+\end{document}

@@ -1,0 +1,534 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{Final Project}
+\author{Brian Martínez}
+\date{May 2026}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Suppose that \(E\) is a measurable set of finite measure and that \((f_n)\) is a sequence of measurable functions which converges pointwise to a real-valued function \(f\) on \(E\). Show that there exist closed sets \(\{F_k:k\in\mathbb{N}\}\) such that \((f_n)\) converges uniformly on each set \(F_k\) and
+\[
+m\left(E\setminus \bigcup_{k=1}^{\infty}F_k\right)=0.
+\]
+\subsection*{Proof}
+Since \(E\) has finite measure and \((f_n)\) is a sequence of measurable functions converging pointwise to the real-valued function \(f\) on \(E\), we may apply Egoroff's Theorem.
+\\
+\\
+For each \(k\in\mathbb{N}\), apply Egoroff's Theorem with
+\[
+\varepsilon=\frac{1}{k}.
+\]
+Then there exists a closed set \(F_k\subseteq E\) such that \((f_n)\) converges uniformly to \(f\) on \(F_k\), and
+\[
+m(E\setminus F_k)<\frac{1}{k}.
+\]
+Thus, for every \(k\in\mathbb{N}\), we have a closed set \(F_k\) on which the convergence is uniform.
+\\
+\\
+It remains to prove that
+\[
+m\left(E\setminus \bigcup_{k=1}^{\infty}F_k\right)=0.
+\]
+Let
+\[
+A=E\setminus \bigcup_{k=1}^{\infty}F_k.
+\]
+If \(x\in A\), then
+\[
+x\notin \bigcup_{k=1}^{\infty}F_k.
+\]
+Therefore, \(x\notin F_k\) for every \(k\in\mathbb{N}\). Hence
+\[
+A\subseteq E\setminus F_k
+\]
+for every \(k\in\mathbb{N}\).
+\\
+\\
+By monotonicity of measure,
+\[
+m(A)\leq m(E\setminus F_k)<\frac{1}{k}
+\]
+for every \(k\in\mathbb{N}\). Since \(m(A)\geq 0\) and
+\[
+m(A)<\frac{1}{k}
+\]
+for all \(k\in\mathbb{N}\), it follows that
+\[
+m(A)=0.
+\]
+Thus
+\[
+m\left(E\setminus \bigcup_{k=1}^{\infty}F_k\right)=0.
+\]
+Therefore, there exist closed sets \(\{F_k:k\in\mathbb{N}\}\) such that \((f_n)\) converges uniformly on each \(F_k\), and
+\[
+m\left(E\setminus \bigcup_{k=1}^{\infty}F_k\right)=0. \quad \blacksquare
+\]
+                           
+\newpage
+\subsection*{Problem 2}
+The Bounded Convergence Theorem states the following:
+\\
+\\
+Let \(\{f_n\}\) be a sequence of measurable functions on a set of finite measure \(E\). Suppose \(\{f_n\}\) is uniformly pointwise bounded on \(E\), that is, there is a number \(M\geq 0\) for which
+\[
+|f_n|\leq M
+\]
+on \(E\) for all \(n\). If \(\{f_n\}\to f\) pointwise on \(E\), then
+\[
+\lim_{n\to\infty}\int_E f_n=\int_E f.
+\]
+Prove or disprove the following statement:
+\\
+\\
+Let \(\{f_n\}\) be a sequence of Riemann-integrable functions on an interval \([a,b]\). Suppose \(\{f_n\}\) is uniformly pointwise bounded on \([a,b]\), that is, there is a number \(M\geq 0\) for which
+\[
+|f_n|\leq M
+\]
+on \([a,b]\) for all \(n\). If \(\{f_n\}\to f\) pointwise on \([a,b]\), then \(f\) is Riemann-integrable over \([a,b]\) and
+\[
+\lim_{n\to\infty}\int_a^b f_n=\int_a^b f.
+\]
+\subsection*{Proof}
+The statement is \textbf{false}.
+\\
+\\
+We disprove it by giving a counterexample on the interval
+\[
+[a,b]=[0,1].
+\]
+Let
+\[
+\mathbb{Q}\cap [0,1]=\{q_1,q_2,q_3,\ldots\}
+\]
+be an enumeration of the rational numbers in \([0,1]\). For each \(n\in\mathbb{N}\), define
+\[
+f_n(x)=
+\begin{cases}
+1, & x\in \{q_1,q_2,\ldots,q_n\},\\
+0, & x\notin \{q_1,q_2,\ldots,q_n\}.
+\end{cases}
+\]
+Each function \(f_n\) is Riemann-integrable on \([0,1]\). Indeed, \(f_n\) is discontinuous only at the finitely many points
+\[
+q_1,q_2,\ldots,q_n.
+\]
+Since a finite set has measure zero, the set of discontinuities of \(f_n\) has measure zero. Therefore, by the Riemann integrability criterion, \(f_n\) is Riemann-integrable.
+\\
+\\
+Also,
+\[
+0\leq f_n(x)\leq 1
+\]
+for all \(x\in[0,1]\) and all \(n\). Hence the sequence \((f_n)\) is uniformly pointwise bounded by
+\[
+M=1.
+\]
+Now we compute the pointwise limit. If \(x\in\mathbb{Q}\cap[0,1]\), then \(x=q_m\) for some \(m\in\mathbb{N}\). Therefore, for all \(n\geq m\),
+\[
+f_n(x)=1.
+\]
+Thus
+\[
+\lim_{n\to\infty}f_n(x)=1
+\]
+for every rational \(x\in[0,1]\).
+\\
+\\
+If \(x\notin\mathbb{Q}\), then \(x\) is not equal to any \(q_m\). Therefore,
+\[
+f_n(x)=0
+\]
+for every \(n\), and so
+\[
+\lim_{n\to\infty}f_n(x)=0.
+\]
+Hence the pointwise limit is
+\[
+f(x)=
+\begin{cases}
+1, & x\in\mathbb{Q}\cap[0,1],\\
+0, & x\notin\mathbb{Q}.
+\end{cases}
+\]
+This is the Dirichlet function on \([0,1]\).
+\\
+\\
+The function \(f\) is discontinuous at every point of \([0,1]\). Indeed, every interval contains both rational and irrational numbers, so near every point the function takes both values \(0\) and \(1\). Therefore, the set of discontinuities of \(f\) is all of \([0,1]\), which has measure
+\[
+m([0,1])=1.
+\]
+Thus the set of discontinuities of \(f\) does not have measure zero. By the Riemann integrability criterion, \(f\) is not Riemann-integrable on \([0,1]\).
+\\
+\\
+Therefore, even though each \(f_n\) is Riemann-integrable, the sequence \((f_n)\) is uniformly pointwise bounded, and \(f_n\to f\) pointwise on \([0,1]\), the limit function \(f\) is not Riemann-integrable.
+\\
+\\
+Hence the statement is \textbf{false}. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3}
+Let \(f:\mathbb{R}\to\mathbb{R}\) be a non-negative measurable function.
+\subsection*{Part (a)}
+Suppose that \(f\) is integrable over \(\mathbb{R}\). Prove that
+\[
+\lim_{n\to\infty}\int_{-n}^{n}f=\int_{\mathbb{R}}f.
+\]
+\subsection*{Proof}
+For each \(n\in\mathbb{N}\), define
+\[
+g_n=f\chi_{[-n,n]}.
+\]
+That is,
+\[
+g_n(x)=
+\begin{cases}
+f(x), & x\in[-n,n],\\
+0, & x\notin[-n,n].
+\end{cases}
+\]
+Since \(f\) is measurable and \(\chi_{[-n,n]}\) is measurable, each \(g_n\) is measurable.
+\\
+\\
+Also, since \(f\geq 0\), we have
+\[
+0\leq g_n(x)\leq f(x)
+\]
+for all \(x\in\mathbb{R}\) and all \(n\in\mathbb{N}\). Hence
+\[
+|g_n(x)|\leq f(x)
+\]
+for all \(x\in\mathbb{R}\). By hypothesis, \(f\) is integrable over \(\mathbb{R}\), so \(f\) is an integrable dominating function.
+\\
+\\
+We now show that
+\[
+g_n\to f
+\]
+pointwise on \(\mathbb{R}\). Let \(x\in\mathbb{R}\). Choose \(N\in\mathbb{N}\) such that
+\[
+N\geq |x|.
+\]
+Then for every \(n\geq N\),
+\[
+x\in[-n,n].
+\]
+Therefore,
+\[
+g_n(x)=f(x)
+\]
+for every \(n\geq N\). Hence
+\[
+\lim_{n\to\infty}g_n(x)=f(x).
+\]
+Thus \(g_n\to f\) pointwise on \(\mathbb{R}\).
+\\
+\\
+By the Lebesgue Dominated Convergence Theorem,
+\[
+\lim_{n\to\infty}\int_{\mathbb{R}}g_n
+=
+\int_{\mathbb{R}}f.
+\]
+But
+\[
+\int_{\mathbb{R}}g_n
+=
+\int_{\mathbb{R}}f\chi_{[-n,n]}
+=
+\int_{-n}^{n}f.
+\]
+Therefore,
+\[
+\lim_{n\to\infty}\int_{-n}^{n}f
+=
+\int_{\mathbb{R}}f. \quad \blacksquare
+\]
+
+\newpage
+\subsection*{Part (b)}
+Suppose that
+\[
+\int_{\mathbb{R}} f=+\infty.
+\]
+Prove that
+\[
+\lim_{n\to\infty}\int_{-n}^{n}f=+\infty.
+\]
+\subsection*{Proof}
+For each \(n\in\mathbb{N}\), define
+\[
+g_n=f\chi_{[-n,n]}.
+\]
+Then each \(g_n\) is non-negative and measurable. Also,
+\[
+g_n(x)=
+\begin{cases}
+f(x), & x\in[-n,n],\\
+0, & x\notin[-n,n].
+\end{cases}
+\]
+As in part (a), for each fixed \(x\in\mathbb{R}\), there exists \(N\in\mathbb{N}\) such that for all \(n\geq N\),
+\[
+x\in[-n,n].
+\]
+Thus
+\[
+g_n(x)=f(x)
+\]
+for all sufficiently large \(n\), and therefore
+\[
+g_n\to f
+\]
+pointwise on \(\mathbb{R}\).
+\\
+\\
+Since each \(g_n\) is non-negative and measurable, we may apply Fatou's Lemma. Hence
+\[
+\int_{\mathbb{R}} f
+\leq
+\liminf_{n\to\infty}\int_{\mathbb{R}} g_n.
+\]
+By hypothesis,
+\[
+\int_{\mathbb{R}} f=+\infty.
+\]
+Therefore,
+\[
++\infty
+\leq
+\liminf_{n\to\infty}\int_{\mathbb{R}} g_n.
+\]
+Hence
+\[
+\liminf_{n\to\infty}\int_{\mathbb{R}} g_n=+\infty.
+\]
+But
+\[
+\int_{\mathbb{R}}g_n
+=
+\int_{\mathbb{R}}f\chi_{[-n,n]}
+=
+\int_{-n}^{n}f.
+\]
+Therefore,
+\[
+\liminf_{n\to\infty}\int_{-n}^{n}f=+\infty.
+\]
+It follows that
+\[
+\lim_{n\to\infty}\int_{-n}^{n}f=+\infty. \quad \blacksquare
+\]
+
+\newpage
+\subsection*{Problem 4}
+Let \(f\) be integrable over \(E\). If \(\{E_n\}_{n=1}^{\infty}\) is an ascending countable collection of measurable subsets of \(E\), prove that
+\[
+\int_{\bigcup_{n=1}^{\infty}E_n} f
+=
+\lim_{n\to\infty}\int_{E_n} f.
+\]
+\subsection*{Proof}
+Since \(\{E_n\}_{n=1}^{\infty}\) is ascending, we have
+\[
+E_1 \subseteq E_2 \subseteq E_3 \subseteq \cdots.
+\]
+Define \(E_0=\varnothing\), and for each \(n\in \mathbb{N}\), let
+\[
+G_n = E_n \setminus E_{n-1}.
+\]
+Then each \(G_n\) is measurable, and the sets \(\{G_n\}_{n=1}^{\infty}\) are pairwise disjoint.
+\\
+\\
+We first check that
+\[
+\bigcup_{n=1}^{\infty} E_n = \bigcup_{n=1}^{\infty} G_n.
+\]
+To prove
+\[
+\bigcup_{n=1}^{\infty} G_n \subseteq \bigcup_{n=1}^{\infty} E_n,
+\]
+let \(x \in \bigcup_{n=1}^{\infty} G_n\). Then \(x \in G_n\) for some \(n\), so
+\[
+x \in G_n = E_n \setminus E_{n-1}.
+\]
+In particular, \(x \in E_n\), hence \(x \in \bigcup_{n=1}^{\infty} E_n\).
+\\
+\\
+Conversely, to prove
+\[
+\bigcup_{n=1}^{\infty} E_n \subseteq \bigcup_{n=1}^{\infty} G_n,
+\]
+let \(x \in \bigcup_{n=1}^{\infty} E_n\). Then \(x \in E_n\) for some \(n\). Since the family \(\{E_n\}\) is ascending, there exists a smallest index \(k\) such that \(x \in E_k\). By minimality of \(k\), we have \(x \notin E_{k-1}\). Therefore,
+\[
+x \in E_k \setminus E_{k-1} = G_k,
+\]
+so \(x \in \bigcup_{n=1}^{\infty} G_n\).
+\\
+\\
+Hence,
+\[
+\bigcup_{n=1}^{\infty} E_n = \bigcup_{n=1}^{\infty} G_n.
+\]
+Now, by the countable additivity of integration over pairwise disjoint measurable sets,
+\[
+\int_{\bigcup_{n=1}^{\infty} E_n} f
+=
+\int_{\bigcup_{n=1}^{\infty} G_n} f
+=
+\sum_{n=1}^{\infty} \int_{G_n} f.
+\]
+Also, for each \(N\in\mathbb{N}\),
+\[
+E_N = \bigcup_{n=1}^{N} G_n,
+\]
+so again by additivity,
+\[
+\int_{E_N} f
+=
+\sum_{n=1}^{N} \int_{G_n} f.
+\]
+Taking the limit as \(N\to\infty\), we obtain
+\[
+\lim_{N\to\infty} \int_{E_N} f
+=
+\lim_{N\to\infty} \sum_{n=1}^{N} \int_{G_n} f
+=
+\sum_{n=1}^{\infty} \int_{G_n} f.
+\]
+Combining the two equalities gives
+\[
+\int_{\bigcup_{n=1}^{\infty} E_n} f
+=
+\lim_{n\to\infty}\int_{E_n} f. \quad \blacksquare
+\]
+
+\newpage
+\subsection*{Problem 5}
+Let \(f\) and \(g\) be absolutely continuous on \([a,b]\), and let
+\(\alpha,\beta\) be real numbers. Prove that
+\[
+\alpha f+\beta g
+\]
+is absolutely continuous on \([a,b]\).
+\subsection*{Proof}
+Let
+\[
+h=\alpha f+\beta g.
+\]
+We want to show that \(h\) is absolutely continuous on \([a,b]\).
+\\
+\\
+Let \(\varepsilon>0\). If \(\alpha=\beta=0\), then \(h=0\), so \(h\) is constant and therefore absolutely continuous.
+\\
+\\
+Now assume that
+\[
+|\alpha|+|\beta|>0.
+\]
+Since \(f\) is absolutely continuous on \([a,b]\), there exists \(\delta_f>0\) such that for every finite pairwise disjoint collection of open intervals
+\[
+\{(a_k,b_k)\}_{k=1}^{n}
+\]
+in \((a,b)\), if
+\[
+\sum_{k=1}^{n}(b_k-a_k)<\delta_f,
+\]
+then
+\[
+\sum_{k=1}^{n}|f(b_k)-f(a_k)|
+<
+\frac{\varepsilon}{2(|\alpha|+|\beta|)}.
+\]
+Similarly, since \(g\) is absolutely continuous on \([a,b]\), there exists \(\delta_g>0\) such that if
+\[
+\sum_{k=1}^{n}(b_k-a_k)<\delta_g,
+\]
+then
+\[
+\sum_{k=1}^{n}|g(b_k)-g(a_k)|
+<
+\frac{\varepsilon}{2(|\alpha|+|\beta|)}.
+\]
+Let
+\[
+\delta=\min\{\delta_f,\delta_g\}.
+\]
+Now let \(\{(a_k,b_k)\}_{k=1}^{n}\) be any finite pairwise disjoint collection of open intervals in \((a,b)\) such that
+\[
+\sum_{k=1}^{n}(b_k-a_k)<\delta.
+\]
+Then
+\[
+\sum_{k=1}^{n}|h(b_k)-h(a_k)|
+=
+\sum_{k=1}^{n}
+|(\alpha f+\beta g)(b_k)-(\alpha f+\beta g)(a_k)|.
+\]
+Using the definition of \(h\), we get
+\[
+\sum_{k=1}^{n}|h(b_k)-h(a_k)|
+=
+\sum_{k=1}^{n}
+|\alpha f(b_k)+\beta g(b_k)-\alpha f(a_k)-\beta g(a_k)|.
+\]
+Thus
+\[
+\sum_{k=1}^{n}|h(b_k)-h(a_k)|
+=
+\sum_{k=1}^{n}
+|\alpha(f(b_k)-f(a_k))+\beta(g(b_k)-g(a_k))|.
+\]
+By the triangle inequality,
+\[
+\sum_{k=1}^{n}|h(b_k)-h(a_k)|
+\leq
+\sum_{k=1}^{n}
+\left(
+|\alpha|\,|f(b_k)-f(a_k)|
++
+|\beta|\,|g(b_k)-g(a_k)|
+\right).
+\]
+Therefore,
+\[
+\sum_{k=1}^{n}|h(b_k)-h(a_k)|
+\leq
+|\alpha|
+\sum_{k=1}^{n}|f(b_k)-f(a_k)|
++
+|\beta|
+\sum_{k=1}^{n}|g(b_k)-g(a_k)|.
+\]
+Using the choices of \(\delta_f\) and \(\delta_g\), we obtain
+\[
+\sum_{k=1}^{n}|h(b_k)-h(a_k)|
+<
+|\alpha|\frac{\varepsilon}{2(|\alpha|+|\beta|)}
++
+|\beta|\frac{\varepsilon}{2(|\alpha|+|\beta|)}.
+\]
+Hence
+\[
+\sum_{k=1}^{n}|h(b_k)-h(a_k)|
+<
+\frac{|\alpha|+|\beta|}{2(|\alpha|+|\beta|)}\varepsilon
+=
+\frac{\varepsilon}{2}
+<
+\varepsilon.
+\]
+Therefore, \(h=\alpha f+\beta g\) is absolutely continuous on \([a,b]\). \(\blacksquare\)
+
+\end{document}

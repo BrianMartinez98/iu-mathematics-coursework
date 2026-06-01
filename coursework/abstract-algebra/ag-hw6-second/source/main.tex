@@ -1,0 +1,140 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{xcolor}
+
+\title{HW6}
+\author{Brian Martínez}
+\date{Sep 2025}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+We need to find the remainder when dividing
+\[ f = x^7 y^2 + x^3 y^2 - y + 1 \]
+by the set of polynomials
+\[ F = (x - y^3, xy^2 - x) \]
+using the lexicographic order with \( x > y \).
+\subsection*{Solution}
+
+\textcolor{red}{I know you told me that the remainder should be y\^{}23 + y\^{}\{-\}11 - y + 1 but I tried several times and I don’t know where I’m going wrong. This was my best attempt.}
+
+\textbf{Step 1: Initial division by \( x - y^3 \)}
+Looking at the leading term \( x^7 y^2 \) in \( f \):
+\[ x^7 y^2 \div x = x^6 y^2 \]
+So we subtract \( x^6 y^2 \cdot (x - y^3) \) from \( f \):
+\[ f - x^6 y^2 (x - y^3) = x^7 y^2 + x^3 y^2 - y + 1 - (x^7 y^2 - x^6 y^5) = x^6 y^5 + x^3 y^2 - y + 1 \]
+
+\textbf{Step 2: Continue with \( x^6 y^5 \) term}
+\[ x^6 y^5 \div x = x^5 y^5 \]
+Subtracting \( x^5 y^5 \cdot (x - y^3) \):
+\[ x^6 y^5 + x^3 y^2 - y + 1 - (x^6 y^5 - x^5 y^8) = x^5 y^8 + x^3 y^2 - y + 1 \]
+
+\textbf{Step 3: Continue with \( x^5 y^8 \) term}
+\[ x^5 y^8 \div x = x^4 y^8 \]
+Subtracting \( x^4 y^8 \cdot (x - y^3) \):
+\[ x^5 y^8 + x^3 y^2 - y + 1 - (x^5 y^8 - x^4 y^{11}) = x^4 y^{11} + x^3 y^2 - y + 1 \]
+
+\textbf{Step 4: Continue with \( x^4 y^{11} \) term}
+\[ x^4 y^{11} \div x = x^3 y^{11} \]
+Subtracting \( x^3 y^{11} \cdot (x - y^3) \):
+\[ x^4 y^{11} + x^3 y^2 - y + 1 - (x^4 y^{11} - x^3 y^{14}) = x^3 y^{14} + x^3 y^2 - y + 1 \]
+
+\textbf{Step 5: Deal with the \( x^3 y^{14} \) term}
+\[ x^3 y^{14} \div x = x^2 y^{14} \]
+Subtracting \( x^2 y^{14} \cdot (x - y^3) \):
+\[ x^3 y^{14} + x^3 y^2 - y + 1 - (x^3 y^{14} - x^2 y^{17}) = x^2 y^{17} + x^3 y^2 - y + 1 \]
+
+\textbf{Step 6: Continue with \( x^3 y^2 \) term}
+\[ x^3 y^2 \div xy^2 = x^2 \]
+Subtracting \( x^2 \cdot (xy^2 - x) \):
+\[ x^2 y^{17} + x^3 y^2 - y + 1 - (x^3 y^2 - x^3) = x^2 y^{17} + x^3 - y + 1 \]
+
+\textbf{Step 7: Deal with \( x^3 \) term}
+\[ x^3 \div x = x^2 \]
+Subtracting \( x^2 \cdot (x - y^3) \):
+\[ x^2 y^{17} + x^3 - y + 1 - (x^3 - x^2 y^3) = x^2 y^{17} + x^2 y^3 - y + 1 \]
+
+\textbf{Step 8: Deal with \( x^2 y^{17} \) using \( xy^2 - x \)}
+Looking at \( x^2 y^{17} \), we can use the second divisor:
+\[ x^2 y^{17} \div xy^2 = xy^{15} \]
+Subtracting \( xy^{15} \cdot (xy^2 - x) \):
+\[ x^2 y^{17} + x^2 y^3 - y + 1 - (x^2 y^{17} - x^2 y^{15}) = x^2 y^{15} + x^2 y^3 - y + 1 \]
+
+\textbf{Step 9: Deal with remaining terms using \( xy^2 - x \)}
+For \( x^2 y^{15} \):
+\[ x^2 y^{15} \div xy^2 = xy^{13} \]
+Subtracting \( xy^{13} \cdot (xy^2 - x) \):
+\[ x^2 y^{15} + x^2 y^3 - y + 1 - (x^2 y^{15} - x^2 y^{13}) = x^2 y^{13} + x^2 y^3 - y + 1 \]
+
+For \( x^2 y^{13} \):
+\[ x^2 y^{13} \div xy^2 = xy^{11} \]
+Subtracting \( xy^{11} \cdot (xy^2 - x) \):
+\[ x^2 y^{13} + x^2 y^3 - y + 1 - (x^2 y^{13} - x^2 y^{11}) = x^2 y^{11} + x^2 y^3 - y + 1 \]
+
+For \( x^2 y^3 \):
+\[ x^2 y^3 \div xy^2 = xy \]
+Subtracting \( xy \cdot (xy^2 - x) \):
+\[ x^2 y^{11} + x^2 y^3 - y + 1 - (x^2 y^3 - x^2 y) = x^2 y^{11} + x^2 y - y + 1 \]
+
+For \( x^2 y \):
+\[ x^2 y \div xy^2 \] is not possible.
+\\
+\\
+For \( xy \):
+\[ xy \div xy^2 \] is not possible.
+\\
+\\
+None of the remaining terms \( xy, -y, \) and \( 1 \) are divisible by the leading terms \( x \) or \( xy^2 \) of our divisors.
+\\
+\\
+Therefore, the remainder is:
+\[ r = xy - y + 1 \]
+\\
+\\
+This is our answer: The remainder when \( f \) is divided by \( F \) with respect to the lex order is \( xy - y + 1 \).
+
+\newpage
+\subsection*{Problem 2}
+Let \( I = \langle x^{\alpha(1)}, \ldots, x^{\alpha(s)} \rangle \) be a monomial ideal, prove that a polynomial \( f \) is in \( I \) if and only if the remainder of \( f \) on division by \( x^{\alpha(1)}, \ldots, x^{\alpha(s)} \) is zero.
+\subsection*{Proof}
+
+Fix a monomial order and consider the multivariate division algorithm with respect to the list
+\( x^{\alpha(1)}, \ldots, x^{\alpha(s)} \).
+
+\subsubsection*{(\(\Leftarrow\))}
+Assume that the remainder of \( f \) upon division by \( x^{\alpha(1)}, \ldots, x^{\alpha(s)} \) is zero.
+Then, by the definition of the division algorithm, there exist polynomials \( q_1, \ldots, q_s \in k[x_1, \ldots, x_n] \)
+such that
+\[
+    f = \sum_{i=1}^s q_i(x)\, x^{\alpha(i)}.
+\]
+Hence \( f \in I \).
+
+\subsubsection*{(\(\Rightarrow\))}
+Conversely, assume \( f \in I \). Then there exist polynomials \( p_1, \ldots, p_s \in k[x_1, \ldots, x_n] \) such that
+\[
+    f = \sum_{i=1}^s p_i(x)\, x^{\alpha(i)}.
+\]
+Write each \( p_i(x) \) as a sum of monomials,
+\[
+    p_i(x) = \sum_j c_{j} x^{\beta_{j}},
+\]
+so that
+\[
+    f = \sum_{j} c_{j}\, x^{\beta_{j}}.
+\]
+By Lemma 2.4-2, each monomial \( x^{\beta_{j}} \) appearing in this sum is divisible by some generator \( x^{\alpha(i)} \).
+Therefore, during the multivariate division of \( f \) by \( x^{\alpha(1)}, \ldots, x^{\alpha(s)} \),
+every term of \( f \) is completely reduced, and the remainder must be zero.
+\\
+\\
+Hence, a polynomial \( f \) lies in \( I \) if and only if its remainder upon division by
+\( x^{\alpha(1)}, \ldots, x^{\alpha(s)} \) is zero.
+\end{document}

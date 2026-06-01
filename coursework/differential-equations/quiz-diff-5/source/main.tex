@@ -1,0 +1,155 @@
+\documentclass{article}
+\usepackage{amsmath, array, booktabs}
+
+\begin{document}
+
+\section*{M313                                  Q4 for Module 5 Quiz}
+\linewidth
+\textbf{Instruction: There are three problems in this file. You MUST show your
+work to get your answer. Note that ”NO WORK, NO SCORE”. If you complete
+your solution in the file, please upload your file through Canvas.}
+\\
+\\
+Q1. (4 pts) Solve the following initial value problem using the method of Laplace Transformation
+
+\[y'' + 6y' + 5y = 12e^t, y(0) = -1, y'(0) = 7\]
+\subsection*{Solution}
+Given the differential equation:
+\[
+y'' + 6y' + 5y = 12e^t,
+\]
+with initial conditions:
+\[
+y(0) = -1, \quad y'(0) = 7.
+\]
+Take the Laplace transform of each term:
+\[
+\mathcal{L}\{y''\} + 6\mathcal{L}\{y'\} + 5\mathcal{L}\{y\} = \mathcal{L}\{12e^t\}.
+\]
+Using the properties of the Laplace transform:
+\[
+\mathcal{L}\{y''\} = s^2 Y(s) - s y(0) - y'(0) = s^2 Y(s) + s - 7,
+\]
+\[
+\mathcal{L}\{y'\} = s Y(s) - y(0) = s Y(s) + 1,
+\]
+\[
+\mathcal{L}\{y\} = Y(s),
+\]
+\[
+\mathcal{L}\{12e^t\} = \frac{12}{s-1}.
+\]
+Substitute these into the equation:
+\[
+s^2 Y(s) + s - 7 + 6(s Y(s) + 1) + 5 Y(s) = \frac{12}{s-1}.
+\]
+Combine like terms:
+\[
+s^2 Y(s) + 6s Y(s) + 5 Y(s) + s - 7 + 6 = \frac{12}{s-1},
+\]
+\[
+(s^2 + 6s + 5) Y(s) + s - 1 = \frac{12}{s-1}.
+\]
+Solve for \( Y(s) \):
+\[
+(s^2 + 6s + 5) Y(s) = \frac{12}{s-1} - s + 1.
+\]
+Factor the quadratic:
+\[
+(s + 1)(s + 5) Y(s) = \frac{12 - (s - 1)(s - 1)}{s - 1}.
+\]
+Simplify the right-hand side:
+\[
+12 - (s - 1)^2 = 12 - (s^2 - 2s + 1) = -s^2 + 2s + 11.
+\]
+Thus:
+\[
+(s + 1)(s + 5) Y(s) = \frac{-s^2 + 2s + 11}{s - 1}.
+\]
+Solve for \( Y(s) \)
+\\
+\\
+Divide both sides by \( (s + 1)(s + 5) \):
+\[
+Y(s) = \frac{-s^2 + 2s + 11}{(s - 1)(s + 1)(s + 5)}.
+\]
+Decompose \( Y(s) \) into partial fractions:
+\[
+\frac{-s^2 + 2s + 11}{(s - 1)(s + 1)(s + 5)} = \frac{A}{s - 1} + \frac{B}{s + 1} + \frac{C}{s + 5}.
+\]
+Multiply through by the denominator:
+\[
+-s^2 + 2s + 11 = A(s + 1)(s + 5) + B(s - 1)(s + 5) + C(s - 1)(s + 1).
+\]
+Expand and collect like terms:
+\[
+A(s^2 + 6s + 5) + B(s^2 + 4s - 5) + C(s^2 - 1) = -s^2 + 2s + 11.
+\]
+\[
+(A + B + C)s^2 + (6A + 4B)s + (5A - 5B - C) = -s^2 + 2s + 11.
+\]
+Set up a system of equations:
+1. \( A + B + C = -1 \),
+2. \( 6A + 4B = 2 \),
+3. \( 5A - 5B - C = 11 \).
+\\
+\\
+Solve the system:
+- From equation 2: \( 6A + 4B = 2 \) → \( 3A + 2B = 1 \).
+- From equation 1: \( C = -1 - A - B \).
+- Substitute \( C \) into equation 3:
+  \[
+  5A - 5B - (-1 - A - B) = 11 \implies 6A - 4B + 1 = 11 \implies 6A - 4B = 10 \implies 3A - 2B = 5.
+  \]
+- Now solve:
+  \[
+  3A + 2B = 1,
+  \]
+  \[
+  3A - 2B = 5.
+  \]
+  Add the two equations:
+  \[
+  6A = 6 \implies A = 1.
+  \]
+  Substitute \( A = 1 \) into \( 3A + 2B = 1 \):
+  \[
+  3 + 2B = 1 \implies 2B = -2 \implies B = -1.
+  \]
+  Then \( C = -1 - 1 - (-1) = -1 \).
+\\
+\\
+Thus:
+\[
+Y(s) = \frac{1}{s - 1} - \frac{1}{s + 1} - \frac{1}{s + 5}.
+\]
+Take the inverse Laplace transform of each term:
+\[
+y(t) = \mathcal{L}^{-1}\left\{\frac{1}{s - 1}\right\} - \mathcal{L}^{-1}\left\{\frac{1}{s + 1}\right\} - \mathcal{L}^{-1}\left\{\frac{1}{s + 5}\right\}.
+\]
+\[
+y(t) = e^t - e^{-t} - e^{-5t}.
+\]
+Verify Initial Conditions
+\\
+\\
+Check \( y(0) = -1 \):
+\[
+y(0) = e^0 - e^0 - e^0 = 1 - 1 - 1 = -1.
+\]
+Check \( y'(0) = 7 \):
+\[
+y'(t) = e^t + e^{-t} + 5e^{-5t},
+\]
+\[
+y'(0) = 1 + 1 + 5 = 7.
+\]
+Both initial conditions are satisfied.
+\\
+\\
+The solution to the initial value problem is:
+\[
+\boxed{y(t) = e^t - e^{-t} - e^{-5t}}.
+\]
+
+\end{document}

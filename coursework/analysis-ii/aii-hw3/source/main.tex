@@ -1,0 +1,230 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{HW3}
+\author{Brian Martínez}
+\date{Feb 2026}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Let $f_n(x) = \frac{nx}{1 + nx}$ for $x \in [0, 1]$. Show that $(f_n)$ does not converge uniformly on $[0, 1]$ using Theorem 9.2.1.
+\subsection*{Solution}
+For $x = 0$:
+\[
+f_n(0) = \frac{n \cdot 0}{1 + n \cdot 0} = 0.
+\]
+For $x \in (0,1]$, we have
+\[
+\lim_{n \to \infty} f_n(x) = \lim_{n \to \infty} \frac{nx}{1 + nx}.
+\]
+Dividing numerator and denominator by $n$, we get
+\[
+\frac{nx}{1 + nx} = \frac{x}{\frac{1}{n} + x} \longrightarrow \frac{x}{x} = 1.
+\]
+Thus, the pointwise limit function is
+\[
+f(x) = \lim_{n \to \infty} f_n(x) =
+\begin{cases}
+0, & x = 0, \\
+1, & x \in (0,1].
+\end{cases}
+\]
+Observe that at $x_0 = 0$
+\[
+f(0) = 0, \quad \text{but} \quad \lim_{x \to 0^+} f(x) = 1 \neq f(0).
+\]
+Therefore, $f$ is \textbf{not continuous at $x=0$}.
+\\
+\\
+Theorem 9.2.1 states that if $(f_n)$ converges uniformly to $f$ on $[0,1]$ and each $f_n$ is continuous, then $f$ must also be continuous.  
+\\
+\\
+Here, each $f_n$ is continuous on $[0,1]$, but the pointwise limit $f$ is \textbf{not continuous} at $x = 0$. Therefore, by Theorem 9.2.1, the convergence \((f_n)\to f\) \textbf{cannot be uniform} on $[0,1]$.
+\\
+\\
+The sequence $(f_n)$ does not converge uniformly on $[0,1]$.
+
+\newpage
+\subsection*{Problem 2}
+Prove Corollary 9.2.10, which states:
+\\
+\\
+Let $\sum_{n=0}^{\infty} f_n$ be a series of functions that converges to a function $f$ on an interval $[a, b]$. Suppose that, for each $n$, $f_n'$ exists and is continuous on $[a, b]$ and that the series of derivatives $\sum_{n=0}^{\infty} f_n'$ is uniformly convergent on $[a, b]$. Then
+$$
+f'(x) = \sum_{n=0}^{\infty} f_n'(x) \quad \text{for all } x \in [a, b].
+$$
+\subsection*{Proof}
+Let
+\[
+S_n(x) = \sum_{k=0}^{n} f_k(x)
+\]
+denote the sequence of partial sums of the series $\sum_{k=0}^{\infty} f_k(x)$.
+By hypothesis, $S_n(x) \to f(x)$ for all $x \in [a,b]$.
+\\
+\\
+Since each $f_k$ is differentiable on $[a,b]$, and $S_n$ is a finite sum of differentiable functions, by Theorem 6.1.7 (a), $S_n$ is differentiable on $[a,b]$. By linearity of the derivative,
+\[
+(S_n)'(x) = \sum_{k=0}^{n} f_k'(x).
+\]
+Each derivative $f_k'$ is continuous on $[a,b]$ by hypothesis. Since $(S_n)'$ is a finite sum of continuous functions, by Theorem 5.2.10 (a), it follows that $(S_n)'$ is continuous on $[a,b]$.
+\\
+\\
+By hypothesis, the series of derivatives $\sum_{k=0}^{\infty} f_k'$ converges uniformly on $[a,b]$. Therefore, its sequence of partial sums
+\[
+\sum_{k=0}^{n} f_k'(x) = (S_n)'(x)
+\]
+converges uniformly on $[a,b]$.
+\\
+\\
+Since $S_n \to f$ on $[a,b]$, each $(S_n)'$ exists and is continuous on $[a,b]$, and $(S_n)'$ converges uniformly on $[a,b]$, all the hypotheses of Theorem 9.2.7 are satisfied. Hence,
+\[
+\lim_{n \to \infty} (S_n)'(x) = f'(x)
+\quad \text{for all } x \in [a,b].
+\]
+Finally, since $(S_n)'(x) = \sum_{k=0}^{n} f_k'(x)$, we conclude that
+\[
+f'(x) = \sum_{k=0}^{\infty} f_k'(x)
+\quad \text{for all } x \in [a,b].
+\]
+
+\newpage
+\subsection*{Problem 3}
+Find the Taylor series for each function at $x_0 = 0$:
+\begin{itemize}
+    \item Part (a): $e^{3x}$
+    \item Part (b): $e^{x^2}$
+    \item Part (c): $e^{-x^2}$
+    \item Part (d): $\int_0^x e^{-t^2} \, dt$
+\end{itemize}
+\subsection*{Solution}
+We compute the Taylor series of each function centered at $x_0 = 0$.
+\\
+\\
+\textbf{Part (a):} $e^{3x}$
+\\
+\\
+The Taylor series of $e^x$ at $x_0 = 0$ is
+\[
+e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!}.
+\]
+Replacing $x$ by $3x$, we obtain
+\[
+e^{3x} = \sum_{n=0}^{\infty} \frac{(3x)^n}{n!} = 1 + 3x + \frac{9x^2}{2!} + \frac{27x^3}{3!} + \frac{81x^4}{4!} + \cdots.
+\]
+\textbf{Part (b):} $e^{x^2}$
+\\
+\\
+Using the Taylor series of $e^x$ at $x_0 = 0$ and substituting $x^2$ for $x$, we get
+\[
+e^{x^2} = \sum_{n=0}^{\infty} \frac{(x^2)^n}{n!}
+= \sum_{n=0}^{\infty} \frac{x^{2n}}{n!} = 1 + x^2 + \frac{x^4}{2!} + \frac{x^6}{3!} + \frac{x^8}{4!} + \cdots.
+\]
+\textbf{Part (c):} $e^{-x^2}$
+\\
+\\
+Replacing $x$ by $-x^2$ in the Taylor series of $e^x$ at $x_0 = 0$, we obtain
+\[
+e^{-x^2} = \sum_{n=0}^{\infty} \frac{(-x^2)^n}{n!}
+= \sum_{n=0}^{\infty} (-1)^n \frac{x^{2n}}{n!} = 1 - x^2 + \frac{x^4}{2!} - \frac{x^6}{3!} + \frac{x^8}{4!} - \cdots.
+\]
+\textbf{Part (d):} $\displaystyle \int_0^x e^{-t^2} \, dt$
+\\
+\\
+From part (c), we have
+\[
+e^{-t^2} = \sum_{n=0}^{\infty} (-1)^n \frac{t^{2n}}{n!}.
+\]
+Integrating term by term from $0$ to $x$, we obtain
+\[
+\int_0^x e^{-t^2} \, dt
+= \sum_{n=0}^{\infty} (-1)^n \frac{1}{n!} \int_0^x t^{2n} \, dt
+= \sum_{n=0}^{\infty} (-1)^n \frac{x^{2n+1}}{(2n+1)n!} = x - \frac{x^3}{3} + \frac{x^5}{10} - \frac{x^7}{42} + \frac{x^9}{216} - \cdots.
+\]
+
+\newpage
+\subsection*{Problem 4}
+Let $f(x) = e^{-1/x^2}$ for $x \neq 0$ and $f(0) = 0$. Show that $f$ has derivatives of all orders at $0$ and that $f^{(n)}(0) = 0$ for all natural numbers $n$.
+\subsection*{Proof}
+Let
+\[
+f(x)=
+\begin{cases}
+e^{-1/x^2}, & x\neq 0,\\[4pt]
+0, & x=0.
+\end{cases}
+\]
+We show that $f$ has derivatives of all orders at $0$ and that
+\[
+f^{(n)}(0)=0 \quad \text{for all } n\in\mathbb{N}.
+\]
+We first show that for every integer $m\ge 0$,
+\[
+\lim_{x\to 0} \frac{e^{-1/x^2}}{x^m} = 0.
+\]
+As $x\to 0$, both numerator and denominator tend to $0$, so we may apply L’Hôpital’s rule.
+Differentiating the numerator and denominator repeatedly, we obtain expressions of the form
+\[
+\frac{P(1/x)}{x^k} e^{-1/x^2},
+\]
+where $P$ is a polynomial.
+\\
+\\
+Each application of L’Hôpital’s rule introduces additional powers of $1/x$, but the exponential
+term $e^{-1/x^2}$ remains. After finitely many applications, the denominator becomes a constant,
+while the numerator still contains the factor $e^{-1/x^2}$, which tends to $0$ as $x\to 0$.
+Hence,
+\[
+\lim_{x\to 0} \frac{e^{-1/x^2}}{x^m} = 0.
+\]
+For $x\neq 0$, we compute
+\[
+f'(x)=\frac{2}{x^3}e^{-1/x^2}.
+\]
+Using the definition of the derivative at $0$,
+\[
+f'(0)=\lim_{x\to 0}\frac{f(x)-f(0)}{x}
+=\lim_{x\to 0}\frac{e^{-1/x^2}}{x}.
+\]
+By the limit proved above with $m=1$, this limit is $0$, so
+\[
+f'(0)=0.
+\]
+For $x\neq 0$, repeated differentiation shows that each derivative $f^{(n)}(x)$ is of the form
+\[
+f^{(n)}(x)=\frac{P_n(1/x)}{x^{k_n}}\,e^{-1/x^2},
+\]
+where $P_n$ is a polynomial and $k_n$ is a positive integer.
+\\
+\\
+To compute $f^{(n)}(0)$, we use the definition of the derivative:
+\[
+f^{(n)}(0)
+= \lim_{x\to 0}\frac{f^{(n-1)}(x)-f^{(n-1)}(0)}{x}.
+\]
+Since $f^{(n-1)}(0)=0$, this limit reduces to
+\[
+\lim_{x\to 0}\frac{f^{(n-1)}(x)}{x},
+\]
+which is a finite sum of terms of the form
+\[
+\frac{e^{-1/x^2}}{x^m}.
+\]
+By the limit established above, each such term tends to $0$, and therefore
+\[
+f^{(n)}(0)=0.
+\]
+The function $f$ has derivatives of all orders at $x=0$, and
+\[
+\boxed{f^{(n)}(0)=0 \quad \text{for all } n\in\mathbb{N}.}
+\]
+\end{document}

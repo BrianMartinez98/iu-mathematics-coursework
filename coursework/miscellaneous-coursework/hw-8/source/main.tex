@@ -1,0 +1,189 @@
+\documentclass{article}
+\usepackage{tikz}
+\usepackage{amssymb}
+\usepackage{graphicx} % Required for inserting images
+
+
+\title{HW 8}
+\author{Brian Martínez}
+\date{October 2023}
+
+\begin{document}
+
+\maketitle
+
+\section{\textit{Section 3.1}}
+\subsection*{Problem 2}
+Let \(T\) be the relation \(T = \{(3, 1), (2, 3), (3, 5), (2, 2), (1, 6), (2, 6), (1, 2)\}\), find \((T^{-1})^{-1}\)
+\\
+\\
+By theorem 3.1.2 
+\\
+\\
+\((T^{-1})^{-1} = T\)
+\\
+\\
+\((T^{-1})^{-1} = \{(3, 1), (2, 3), (3, 5), (2, 2), (1, 6), (2, 6), (1, 2)\}\) \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 9. d}
+Give the digraphs for these relations on the set \(\{1, 2, 3\}\), where \(S = \{(1, 3), (2, 1)\}\). Find \(S^{-1}\).
+\\
+\\
+The digraph for \(S\) is
+\\
+\\
+\begin{tikzpicture}
+  % Define nodes
+  \node[circle, draw] (1) at (0, 0) {1};
+  \node[circle, draw] (2) at (2, 0) {2};
+  \node[circle, draw] (3) at (2, -2) {3};
+
+  % Define edges
+  \draw[->] (1) -- (3);
+  \draw[->] (2) -- (1);
+\end{tikzpicture}
+\\
+\\
+Since we are looking for the inverse we just have to change the direction.
+\\
+\\
+\begin{tikzpicture}
+  % Define nodes
+  \node[circle, draw] (1) at (0, 0) {1};
+  \node[circle, draw] (2) at (2, 0) {2};
+  \node[circle, draw] (3) at (2, -2) {3};
+
+  % Define edges
+  \draw[->] (3) -- (1);
+  \draw[->] (1) -- (2);
+\end{tikzpicture}
+\\
+\\
+\(\blacksquare\)
+
+\newpage
+\subsection*{Problem 9. f}
+Give the digraphs for these relations on the set \(\{1, 2, 3\}\), where \(S = \{(1, 3), (2, 1)\}\). Find \(S \circ S\).
+\\
+\\
+Since a \(S \circ R = \) \(\{(a, b):\)There exist\(a, b\in B\), such that \(aRb\) and \(bSc\}\)
+\\
+\\
+Hence, \(S \circ S\) are the elements in \(S\) that are related to \(S\) itself.
+\\
+\\
+Therefore, \(S \circ S = \{(2, 3)\}\)
+\\
+\\
+Finally, the digraph is
+\\
+\\
+\begin{tikzpicture}
+  % Define nodes
+  \node[circle, draw] (1) at (0, 0) {1};
+  \node[circle, draw] (2) at (2, 0) {2};
+  \node[circle, draw] (3) at (2, -2) {3};
+
+  % Define the edge
+  \draw[->] (2) -- (3);
+\end{tikzpicture} \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 11. b}
+Let \(R\) be a relation from \(A\) to \(B\) and \(S\) be a relation from \(B\) to \(C\). Prove
+\\
+\\
+Dom (\( S\circ R) \subseteq\) Dom (\(R\))
+\subsection*{Proof}
+Let \(a \in A, b \in B\) and \(c \in C\)
+\\
+\\
+Suppose \(a \in\) Dom(\(S\circ R\)). That means, \((a, c) \in\) \(S\circ R\)
+\\
+\\
+Therefore, there is some \(b \in B\) such that \(bSc\) and \(aRb\). Then, \((a, b) \in R\), Hence, \(a \in\) dom(\(R\)).
+\\
+\\
+Therefore, we have proved that if \(a \in\) Dom(\(R\circ S\)), then \(a \in\) dom(\(R\)). That is the same as Dom (\(R\circ S) \subseteq\) Dom (\(R\)). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 12. b}
+\(R \circ I_A = R\)
+\subsection*{Proof}
+We are going to prove it by parts. First, I am going to prove \(R \circ I_A \subseteq R\).
+\\
+\\
+Suppose \((a, c) \in R \circ I_A\), implies that there is a \(b\) such that \((a, b) \in I_A\) and \((b, c) \in R\).
+\\
+\\
+By definition of \(I_A\), \(b\) have to be equal to \(a\). Therefore, we have that \((a, a) \in I_A\), then \((a, c) \in R\). So \(R \circ I_A \subseteq R\).
+\\
+\\
+Now, I am going to prove the other implication \(R \subseteq R \circ I_A\).
+\\
+\\
+First, suppose \((a, c) \in R\)
+\\
+\\
+Then \((a, c) \in R\) and \((a, a) \in I_a\)
+\\
+\\
+Thus \((a, c) \in R \circ I_A\)
+\\
+\\
+Therefore, \(R \subseteq R \circ I_A\).
+\\
+\\
+Combining the two inclusions, we have \(R \circ I_A = R\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 12. c}
+\((S \circ R)^{-1} = S^{-1} \circ R^{-1}\)
+\subsection*{Proof}
+Let \(a \in A, b \in B\) and \(c \in C\)
+\\
+\\
+Suppose \((c, a) \in (S \circ R)^{-1}\) 
+\\
+\\
+if and only if \((a, c) \in (S \circ R)\) 
+\\
+\\
+if and only if there is a \(b \in B\) such that \(aRb\) and \(bSc\)
+\\
+\\
+if and only if \(cS^{-1}b\) and \(bR^{-1}a\)
+\\
+\\ if and only if \(c (S^{-1}\circ R^{-1}) a\)
+\\
+\\
+if and only if \((c, a)\in (S^{-1}\circ R^{-1})\).
+\\
+\\
+Therefore, \((S \circ R)^{-1} = S^{-1} \circ R^{-1}\). \(\blacksquare\)
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+
+
+\end{document}

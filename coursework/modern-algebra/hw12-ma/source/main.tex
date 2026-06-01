@@ -1,0 +1,134 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+
+\title{HW12 MA}
+\author{Brian Martínez}
+\date{April 2024}
+
+\begin{document}
+
+\maketitle
+\section{Section 26}
+\subsection*{Problem 2}
+Describe the field \(F\) of quotients of the integral subdomain \(D = \{n + m\sqrt{3} | n, m \in \mathbb{Z}\}\) of \(\mathbb{R}\)
+\subsection*{Sol:}
+If \(n^2 - 3m^2 = 0\) then \(n = m\sqrt{3}\) where \(n, m \in \mathbb{Z}\).
+\\
+\\
+Let \(L\) be a field containing \(D\).
+\\
+\\
+Since \(\mathbb{Z} \subset D\), \(L\) contains \(\mathbb{Z}\).
+\\
+\\
+Since \(\sqrt{3}\mathbb{Z} \subset D\), \(L\) contains \(\sqrt{3}\mathbb{Z}\).
+\\
+\\
+Hence, L contains \(\mathbb{Z} + \sqrt{3}\mathbb{Z} = \{n + m\sqrt{3} | n, m \in \mathbb{Z}\} = F\)
+\\
+\\
+Therefore, \(F\) is a field of quotients of \(D\) and the smallest containing \(D\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 4.a}
+\(\mathbb{Q}\) is a field of quotients of \(\mathbb{Z}\).
+\subsection*{Sol:}
+True. It satisfies all properties for a field. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 4.b}
+\(\mathbb{R}\) is a field of quotients of \(\mathbb{Z}\).
+\subsection*{Sol:}
+False.
+\\
+\\
+Consider the following counterexample.
+\\
+\\
+The irrational number \(\pi\) cannot be express as a fraction. Therefore, there are not numbers \(a, b \in \mathbb{Z}\) such \(\frac{a}{b} = \pi\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 4.c}
+\(\mathbb{R}\) is a field of quotients of \(\mathbb{R}\).
+\subsection*{Sol:}
+True. It satisfies all properties for a field. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 4.d}
+\(\mathbb{C}\) is a field of quotients of \(\mathbb{R}\).
+\subsection*{Sol:}
+False.
+\\
+\\
+The reason that this is false is because \(\sqrt{-1}\) is not define in \(\mathbb{R}\). For example, it is impossible to represent \(n + mi \in \mathbb{Q}\) as a quotients of real numbers. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 7}
+Prove that \([(0, 1)]\) is an identity element for addition in \(F\).
+\subsection*{Proof:}
+Consider that \([(0, 1)], [(a, b)] \in F\).
+\\
+\\
+Hence, by lemma 26.4 \([(0, 1)] + [(a, b)] = [(0 + a, b)] = [(a, b)]\) and \([(a, b)] + [(0, 1)] = [(a + 0, b)] = [(a, b)]\).
+\\
+\\
+Therefore, \([(0, 1)]\) is the identity element. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 8}
+Prove that \([(-a, b)]\) is an additive inverse for \([(a, b)]\). in \(F\).
+\subsection*{Proof:}
+Consider that \([(-a, b)], [(a, b)] \in F\).
+\\
+\\
+Hence, by lemma 26.4 \([(-a, b)] + [(a, b)] = [(-a + a, b)] = [(0, b)]\) and \([(a, b)] + [(-a, 1)] = [(a + (-a), b)] = [(0, b)]\) and \([(0, b)]\) is the same congruence class as \([(0, 1)]\).
+\\
+\\
+Therefore, \([(-a, b)] + [(a, b)] = [(a, b)] + [(-a, 1)] = [(0, b)] = [(0, 1)]\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 9}
+Prove in \(F\) is associative.
+\subsection*{Proof:}
+Consider that \([(a, b)], [(c, d)], [(e, f)]\in F\).
+\\
+\\
+Hence, by lemma 26.4 \([(a, b)]([(c, d)][(e, f)]) = [(a, b)][(ce, df)] = [(ace, bdf)]\).
+\\
+\\
+On the other hand, \(([(a, b)][(c, d)])[(e, f)] = [(ac, bd)][(e, f)] = [(ace, bdf)]\).
+\\
+\\
+Therefore, the associative law holds. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 10}
+Prove multiplication in \(F\) is commutative.
+\subsection*{Proof:}
+Consider that \([(a, b)], [(c, d)]\in F\).
+\\
+\\
+Hence, by lemma 26.4 and the properties of the integers under multiplication \([(a, b)][(c, d)] = [(ac, bd)] = [(ca, db)] = [(c, d)][(a, b)]\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 11}
+Prove the distributive law hold in \(F\).
+\subsection*{Proof:}
+Consider that \([(a, b)], [(c, d)], [(e, f)]\in F\).
+\\
+\\
+Hence, by lemma 26.4 \([(a, b)]([(c, d)] + [(e, f)]) = [(a, b)][(c + e, df)] = [(a(c + e), bdf)]\).
+\\
+\\
+On the other hand, \([(a, b)]([(c, d)] + [(e, f)]) = [(ac, bd)] + [(ae, bf)] = [(ac + ae, bdf)] = [(a(c + e), bdf)]\).
+\\
+\\
+Therefore, the distributive law holds. \(\blacksquare\)
+
+\end{document}

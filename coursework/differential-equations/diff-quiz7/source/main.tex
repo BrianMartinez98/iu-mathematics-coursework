@@ -1,0 +1,166 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{mathrsfs}
+
+\begin{document}
+\section*{Quiz 7 - prob 2}
+\subsection*{Q1}
+Given the differential equation with initial conditions:
+\[
+y'' + y = 
+\begin{cases} 
+\frac{t}{2} & \text{if } 0 \leq t < 6, \\ 
+3 & \text{if } t \geq 6, 
+\end{cases}
+\]
+with \( y(0) = 0 \) and \( y'(0) = 0 \), we solve it as follows:
+\\
+\\
+The input function can be written using the unit step function \( u(t - a) \)
+\[
+f(t) = \frac{t}{2} \left[ u(t) - u(t - 6) \right] + 3u(t - 6).
+\]
+Simplifying
+\[
+f(t) = \frac{t}{2}u(t) - \frac{t}{2}u(t - 6) + 3u(t - 6).
+\]
+Taking Laplace transform of both sides
+\[
+\mathscr{L}\{y'' + y\} = \mathscr{L}\{f(t)\}.
+\]
+Using Laplace properties
+\[
+s^2 Y(s) - s y(0) - y'(0) + Y(s) = \frac{1}{2s^2} - e^{-6s}\mathscr{L}\left\{\frac{t + 6}{2}\right\} + \frac{3e^{-6s}}{s}.
+\]
+Substituting initial conditions \( y(0) = y'(0) = 0 \)
+\[
+(s^2 + 1)Y(s) = \frac{1}{2s^2} - e^{-6s}\left(\frac{1}{2s^2} + \frac{3}{s}\right) + \frac{3e^{-6s}}{s}.
+\]
+Simplifying
+\[
+(s^2 + 1)Y(s) = \frac{1}{2s^2} - \frac{e^{-6s}}{2s^2} - \frac{3e^{-6s}}{s} + \frac{3e^{-6s}}{s}.
+\]
+The terms with \( \frac{3e^{-6s}}{s} \) cancel
+\[
+(s^2 + 1)Y(s) = \frac{1}{2s^2} - \frac{e^{-6s}}{2s^2}.
+\]
+Thus
+\[
+Y(s) = \frac{1}{2s^2(s^2 + 1)} - \frac{e^{-6s}}{2s^2(s^2 + 1)}.
+\]
+For the first term
+\[
+\frac{1}{2s^2(s^2 + 1)} = \frac{1}{2}\left(\frac{1}{s^2} - \frac{1}{s^2 + 1}\right).
+\]
+Its inverse Laplace transform is
+\[
+\frac{1}{2}(t - \sin t).
+\]
+For the second term (using time shift theorem)
+\[
+\frac{e^{-6s}}{2s^2(s^2 + 1)} \Rightarrow \frac{1}{2}\left[(t - 6) - \sin(t - 6)\right]u(t - 6).
+\]
+Combining results
+\[
+y(t) = \frac{1}{2}(t - \sin t) - \frac{1}{2}\left[(t - 6) - \sin(t - 6)\right]u(t - 6).
+\]
+Piecewise form
+\[
+y(t) = 
+\begin{cases} 
+\frac{t}{2} - \frac{\sin t}{2} & \text{if } 0 \leq t < 6, \\ 
+3 - \frac{\sin t}{2} + \frac{\sin(t - 6)}{2} & \text{if } t \geq 6. 
+\end{cases}
+\]
+Therefore,
+\[
+\boxed{y(t) = \frac{t}{2} - \frac{\sin t}{2} - \frac{(t - 6)}{2}u(t - 6) + \frac{\sin(t - 6)}{2}u(t - 6)}
+\]
+
+\newpage
+\subsection*{Q2}
+Solve the following initial value problem.
+\[
+y'' + 4y' + 4y = \delta(t - 2), \quad y(0) = 1, \quad y'(0) = -2.
+\]
+\subsection*{Solution}
+First, consider the homogeneous equation:
+\[
+y'' + 4y' + 4y = 0.
+\]
+The characteristic equation is
+\[
+r^2 + 4r + 4 = 0 \implies (r + 2)^2 = 0 \implies r = -2 \text{ (double root)}.
+\]
+Thus, the homogeneous solution is
+\[
+y_h(t) = (C_1 + C_2 t) e^{-2t}.
+\]
+Take the Laplace transform of both sides
+\[
+\mathscr{L}\{y'' + 4y' + 4y\} = \mathscr{L}\{\delta(t - 2)\}.
+\]
+Using the properties of Laplace transforms
+\[
+s^2 Y(s) - s y(0) - y'(0) + 4[s Y(s) - y(0)] + 4Y(s) = e^{-2s}.
+\]
+Substitute the initial conditions $y(0) = 1$ and $y'(0) = -2$
+\[
+s^2 Y(s) - s(1) - (-2) + 4[s Y(s) - 1] + 4Y(s) = e^{-2s}.
+\]
+Simplify
+\[
+s^2 Y(s) - s + 2 + 4s Y(s) - 4 + 4Y(s) = e^{-2s}.
+\]
+Combine like terms
+\[
+(s^2 + 4s + 4)Y(s) - s - 2 = e^{-2s}.
+\]
+Solve for $Y(s)$
+\[
+Y(s) = \frac{e^{-2s} + s + 2}{(s + 2)^2}.
+\]
+Break $Y(s)$ into simpler fractions
+\[
+Y(s) = \frac{e^{-2s}}{(s + 2)^2} + \frac{s + 2}{(s + 2)^2} = e^{-2s} \cdot \frac{1}{(s + 2)^2} + \frac{1}{s + 2}.
+\]
+Now, take the inverse Laplace transform term by term
+\begin{enumerate}
+    \item For the second term:
+    \[
+    \mathscr{L}^{-1}\left\{\frac{1}{s + 2}\right\} = e^{-2t}.
+    \]
+    \item For the first term, use the time-shift property and the known transform:
+    \[
+    \mathscr{L}^{-1}\left\{e^{-2s} \cdot \frac{1}{(s + 2)^2}\right\} = (t - 2) e^{-2(t - 2)} u(t - 2).
+    \]
+\end{enumerate}
+Thus, the solution is
+\[
+y(t) = e^{-2t} + (t - 2) e^{-2(t - 2)} u(t - 2).
+\]
+The solution can also be written piecewise to highlight the effect of the impulse at $t = 2$
+\[
+y(t) = 
+\begin{cases} 
+e^{-2t} & \text{if } t < 2, \\ 
+e^{-2t} + (t - 2) e^{-2(t - 2)} & \text{if } t \geq 2. 
+\end{cases}
+\]
+\subsection*{Verification of Initial Conditions}
+\begin{enumerate}
+    \item At $t = 0$:
+    \[
+    y(0) = e^{0} = 1 \quad \text{(matches)}.
+    \]
+    \item The derivative $y'(t)$ for $t < 2$ is:
+    \[
+    y'(t) = -2e^{-2t} \implies y'(0) = -2 \quad \text{(matches)}.
+    \]
+\end{enumerate}
+Therefore,
+\[
+\boxed{y(t) = e^{-2t} + (t - 2) e^{-2(t - 2)} u(t - 2)}
+\]
+
+\end{document}

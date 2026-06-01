@@ -1,0 +1,144 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,amsfonts,graphicx,booktabs}
+
+\title{Lumber Volume Estimation Model}
+\author{Brian Martinez}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Problem Statement}
+Lumber cutters wish to estimate the number of board feet in a tree using readily available measurements. Given the diameter of a tree at waist height (in inches), develop a model that predicts the board feet (divided by 10) as a function of diameter.
+\\
+\\
+The data is given below:
+\begin{center}
+\begin{tabular}{|c|cccccccccc|}
+\hline
+$x$ (in) & 17 & 19 & 20 & 23 & 25 & 28 & 32 & 38 & 39 & 41 \\
+$y$ (bf/10) & 19 & 25 & 32 & 57 & 71 & 113 & 123 & 252 & 259 & 294 \\
+\hline
+\end{tabular}
+\end{center}
+Let $x$ be the diameter of the ponderosa pine in inches, and $y$ be the number of board feet divided by 10.
+\section*{Q1: Modeling Based on Assumptions}
+To predict the board feet of lumber, we will use two assumptions about the shape and size of the trees.
+\subsection*{Assumption i: Constant Height Cylindrical Trees}
+Assume that the trees are right-circular cylinders and that all trees have the same height \(h\). The volume \(V\) of a cylinder is given by:
+\[
+V = \pi r^2 h
+\]
+where \(r\) is the radius of the cylinder, and \(h\) is its height. Since we measure the diameter \(d = 2r\), we can substitute this into the equation for volume:
+\[
+V = \pi \left(\frac{d}{2}\right)^2 h = \frac{\pi}{4} d^2 h
+\]
+Now, we assume that the volume is proportional to the diameter squared \( d^2 \) when the height \(h\) is constant. This gives:
+\[
+V \propto d^2
+\]
+Since \(y\) represents the number of board feet divided by 10, we can write:
+\[
+y \propto x^2 \quad \text{(where $x$ is the diameter of the tree in inches)}
+\]
+Thus, the model for the volume of the tree is:
+\[
+\boxed{y = a x^2}
+\]
+where \(a\) is a constant that we will determine from the data.
+\subsection*{Assumption ii: Height Proportional to Diameter}
+In this assumption, we assume that the height of the tree is proportional to the diameter of the tree. That is:
+\[
+h \propto d \quad \text{or} \quad h = k \cdot d
+\]
+where \(k\) is a constant of proportionality. Now, we substitute this into the volume formula of the cylinder. The volume \(V\) is:
+\[
+V = \pi r^2 h = \frac{\pi}{4} d^2 \cdot h
+\]
+Substituting \(h = k \cdot d\):
+\[
+V = \frac{\pi}{4} d^2 \cdot k d = \frac{\pi k}{4} d^3
+\]
+Thus, the volume of the tree is proportional to the cube of the diameter \(d^3\):
+\[
+V \propto d^3
+\]
+As before, \(y\) is the number of board feet divided by 10, so we have:
+\[
+y \propto x^3
+\]
+Therefore, the model for the volume of the tree in this case is:
+\[
+\boxed{y = a x^3}
+\]
+where \(a\) is again a constant that we will determine from the data.
+\section*{Q2: Least Squares Fit for Model $y = a x^3$}
+Now that we have two potential models, we will focus on the model \(y = a x^3\) and use the least squares method to determine the best value for \(a\).
+\\
+\\
+The least squares criterion minimizes the sum of the squared differences between the observed values \(y_i\) and the predicted values \(\hat{y}_i\). The formula for the least squares fitting of the model \(y = a x^3\) is:
+\[
+a = \frac{\sum x_i^3 y_i}{\sum x_i^6}
+\]
+To compute this, we need to calculate the necessary powers of \(x\) and products \(x^3 y\). Below is a table showing the necessary calculations:
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$x$ & $y$ & $x^3$ & $x^3 \cdot y$ & $x^6$ \\
+\midrule
+17 & 19 & 4913 & 93{,}347 & 24{,}137{,}569 \\
+19 & 25 & 6859 & 171{,}475 & 47{,}045{,}881 \\
+20 & 32 & 8000 & 256{,}000 & 64{,}000{,}000 \\
+23 & 57 & 12167 & 693{,}519 & 148{,}035{,}889 \\
+25 & 71 & 15625 & 1{,}109{,}375 & 244{,}140{,}625 \\
+28 & 113 & 21952 & 2{,}480{,}576 & 481{,}890{,}304 \\
+32 & 123 & 32768 & 4{,}032{,}464 & 1{,}073{,}741{,}824 \\
+38 & 252 & 54872 & 13{,}831{,}344 & 4{,}538{,}905{,}728 \\
+39 & 259 & 59319 & 15{,}370{,}821 & 5{,}231{,}570{,}559 \\
+41 & 294 & 68921 & 20{,}257{,}574 & 8{,}218{,}018{,}561 \\
+\midrule
+\textbf{Sum} & & 288{,}296 & 57{,}606{,}495 & 19{,}071{,}486{,}940 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Now, compute the constant \(a\):
+\[
+a = \frac{57{,}606{,}495}{19{,}071{,}486{,}940} \approx 0.00436
+\]
+Thus, the fitted model is:
+\[
+y = 0.00436 \cdot x^3
+\]
+\section*{Chebyshev Criterion}
+To apply the Chebyshev criterion, we calculate the predicted values \(\hat{y}_i = 0.00436 \cdot x_i^3\) and the absolute errors:
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$x$ & $y$ & $\hat{y} = 0.00436 \cdot x^3$ & $|y - \hat{y}|$ \\
+\midrule
+17 & 19 & 21.44 & 2.44 \\
+19 & 25 & 29.93 & 4.93 \\
+20 & 32 & 34.89 & 2.89 \\
+23 & 57 & 53.09 & 3.91 \\
+25 & 71 & 68.17 & 2.83 \\
+28 & 113 & 95.75 & 17.25 \\
+32 & 123 & 142.98 & 19.98 \\
+38 & 252 & 239.30 & 12.70 \\
+39 & 259 & 257.31 & 1.69 \\
+41 & 294 & 292.28 & 1.72 \\
+\midrule
+\textbf{Max error (Chebyshev)} & & & \textbf{19.98} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\section*{Conclusion}
+Under the assumption that tree height is proportional to diameter, the cubic model:
+\[
+y = 0.00436 \cdot x^3
+\]
+provides a good fit with a maximum absolute error (Chebyshev bound) of approximately:
+\[
+\boxed{19.98}
+\]
+\end{document}

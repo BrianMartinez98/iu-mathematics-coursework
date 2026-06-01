@@ -1,0 +1,193 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{mathrsfs}
+
+\title{HW1 HONORS}
+\author{Brian Martínez}
+\date{Feb 2025}
+
+\begin{document}
+
+\maketitle
+
+\section{Section 3.6}
+\subsection*{Problem 3.6.3 (a)}
+Let $X = \mathbb{R}^2$ and define $d_2 : \mathbb{R}^2 X \mathbb{R}^2$
+\[
+d_2((x_1, y_1), (x_2, y_2)) = max{|x_1 - x_2|, |y_1 - y_2|}.
+\]
+Verify that $d_2$ is a metric on $\mathbb{R}^2$.
+\section*{Proof:}
+\textbf{1. Non-negativity:} 
+Since absolute value is equal or greater than zero, \( max{|x_1 - x_2|, |y_1 - y_2|} \geq 0 \) and \( d_2((x_1, y_1), (x_2, y_2)) \geq 0 \)
+\\
+\\
+\textbf{2. Identity of Indiscernibles:} 
+By definition, absolute values are always non-negative, so we have 
+\[
+d_2((x_1, y_1), (x_2, y_2)) \geq 0.
+\]
+Moreover, $d_2((x_1, y_1), (x_2, y_2)) = 0$ if and only if 
+\[
+\max \{ |x_1 - x_2|, |y_1 - y_2| \} = 0,
+\]
+which implies $|x_1 - x_2| = 0$ and $|y_1 - y_2| = 0$, meaning $x_1 = x_2$ and $y_1 = y_2$. Thus, $d_2((x_1, y_1), (x_2, y_2)) = 0$ if and only if $(x_1, y_1) = (x_2, y_2)$.
+\\
+\\
+\textbf{3. Symmetry:} 
+Since absolute values satisfy $|a - b| = |b - a|$, we have
+\[
+d_2((x_1, y_1), (x_2, y_2)) = \max \{ |x_1 - x_2|, |y_1 - y_2| \} = \max \{ |x_2 - x_1|, |y_2 - y_1| \} = d_2((x_2, y_2), (x_1, y_1)).
+\]
+Thus, symmetry holds.
+\\
+\\
+\textbf{4. Triangle Inequality:} 
+For any three points $(x_1, y_1), (x_2, y_2), (x_3, y_3) \in \mathbb{R}^2$, we must show that
+\[
+d_2((x_1, y_1), (x_3, y_3)) \leq d_2((x_1, y_1), (x_2, y_2)) + d_2((x_2, y_2), (x_3, y_3)).
+\]
+By definition,
+\[
+d_2((x_1, y_1), (x_3, y_3)) = \max \{ |x_1 - x_3|, |y_1 - y_3| \}.
+\]
+Using the triangle inequality for absolute values,
+\[
+|x_1 - x_3| \leq |x_1 - x_2| + |x_2 - x_3|,
+\]
+\[
+|y_1 - y_3| \leq |y_1 - y_2| + |y_2 - y_3|.
+\]
+Taking maxima on both sides,
+\[
+\max \{ |x_1 - x_3|, |y_1 - y_3| \} \leq \max \{ |x_1 - x_2| + |x_2 - x_3|, |y_1 - y_2| + |y_2 - y_3| \}.
+\]
+Using the property that
+\[
+\max\{a + b, c + d\} \leq \max\{a, c\} + \max\{b, d\},
+\]
+we get
+\[
+d_2((x_1, y_1), (x_3, y_3)) \leq d_2((x_1, y_1), (x_2, y_2)) + d_2((x_2, y_2), (x_3, y_3)).
+\]
+Thus, the triangle inequality holds.
+
+Since $d_2$ satisfies all four properties of a metric, we conclude that it is a valid metric on $\mathbb{R}^2$.
+
+\newpage
+\subsection*{Problem 3.6.3 (b)}
+Let $X = \mathbb{R}^2$ and define $d_2 : \mathbb{R}^2 X \mathbb{R}^2$
+\[
+d_2((x_1, y_1), (x_2, y_2)) = max{|x_1 - x_2|, |y_1 - y_2|}.
+\]
+Draw a neighborhood $N(0; 1)$ for $d_2$, where $0$ is the origin in $\mathbb{R}^2$.
+\section*{Proof:}
+The neighborhood $N(0;1)$ is defined as:
+\[
+N(0;1) = \{(x,y) \in \mathbb{R}^2 \mid d_2((0,0), (x,y)) < 1 \}.
+\]
+Expanding the definition of $d_2$, we obtain:
+\[
+\max \{|x - 0|, |y - 0|\} < 1,
+\]
+which simplifies to:
+\[
+|x| < 1 \quad \text{and} \quad |y| < 1.
+\]
+This describes an open square centered at the origin, with vertices at $(1,1)$, $(-1,1)$, $(-1,-1)$, and $(1,-1)$, excluding the edges.
+
+\begin{center}
+    \begin{tikzpicture}[scale=1.5]
+        \draw[->] (-1.5,0) -- (1.5,0) node[right] {$x$};
+        \draw[->] (0,-1.5) -- (0,1.5) node[above] {$y$};
+        \draw[dashed] (-1,-1) rectangle (1,1);
+        \node[above right] at (1,1) {$(1,1)$};
+        \node[above left] at (-1,1) {$(-1,1)$};
+        \node[below left] at (-1,-1) {$(-1,-1)$};
+        \node[below right] at (1,-1) {$(1,-1)$};
+    \end{tikzpicture}
+\end{center}
+
+\newpage
+\subsection*{Problem 3.6.8}
+Let $F$ be a nonempty set of functions that map $[0, 1]$ into $[0, 1]$. For $f$ and $g$ in $F$, define
+\[
+d(f,g) = \sup \{|f(x) - g(x) | : x \in [0,1]\}.
+\]
+Show that $d$ is a metric on $F$.
+\section*{Proof:}
+\textbf{1. Non-negativity:} For all $f, g \in F$, we have
+\[
+|f(x) - g(x)| \geq 0 \quad \text{for all } x \in [0,1].
+\]
+Taking the supremum, we get
+\[
+ d(f,g) = \sup \{|f(x) - g(x)| : x \in [0,1]\} \geq 0.
+\]
+Thus, $d(f,g) \geq 0$.
+
+\textbf{2. Identity of Indiscernibles:} We show that $d(f,g) = 0$ if and only if $f = g$.
+- If $f = g$, then $|f(x) - g(x)| = 0$ for all $x \in [0,1]$, so
+  \[
+  d(f,g) = \sup \{0\} = 0.
+  \]
+- Conversely, if $d(f,g) = 0$, then
+  \[
+  \sup \{|f(x) - g(x)| : x \in [0,1]\} = 0.
+  \]
+  This implies $|f(x) - g(x)| = 0$ for all $x \in [0,1]$, so $f(x) = g(x)$ for all $x$. Hence, $f = g$.
+
+\textbf{3. Symmetry:} For all $f, g \in F$, we have
+\[
+|f(x) - g(x)| = |g(x) - f(x)| \quad \text{for all } x \in [0,1].
+\]
+Taking the supremum on both sides,
+\[
+ d(f,g) = \sup \{|f(x) - g(x)| : x \in [0,1]\} = \sup \{|g(x) - f(x)| : x \in [0,1]\} = d(g,f).
+\]
+
+\textbf{4. Triangle Inequality:} For any $f, g, h \in F$, we must show that
+\[
+ d(f,h) \leq d(f,g) + d(g,h).
+\]
+By the definition of $d$, we have
+\[
+ |f(x) - h(x)| \leq |f(x) - g(x)| + |g(x) - h(x)| \quad \text{for all } x \in [0,1].
+\]
+Taking the supremum on both sides,
+\[
+ \sup \{|f(x) - h(x)| : x \in [0,1]\} \leq \sup \{|f(x) - g(x)| : x \in [0,1]\} + \sup \{|g(x) - h(x)| : x \in [0,1]\}.
+\]
+This simplifies to
+\[
+ d(f,h) \leq d(f,g) + d(g,h).
+\]
+Since all four metric properties are satisfied, $d$ is a \textbf{metric} on $F$.
+
+\newpage
+\subsection*{Problem 3.6.12 (a)}
+If $A$ is a compact subset of a metric space $(X, d )$ and $B$ is a closed subset of $A$, prove that $B$ is also compact.
+\section*{Proof:}
+Since $A$ is compact, every open cover of $A$ has a finite subcover. Consider an arbitrary open cover of $B$:
+\[
+\mathcal{U} = \{U_\alpha \}_{\alpha \in I}, \quad B \subset \bigcup_{\alpha \in I} U_\alpha.
+\]
+Since $B$ is closed in $A$, the set $A \setminus B$ is open in $A$. Define the collection:
+\[
+\mathcal{V} = \mathcal{U} \cup \{A \setminus B\}.
+\]
+Since $\mathcal{V}$ is an open cover of $A$ and $A$ is compact, there exists a finite subcover:
+\[
+ U_{\alpha_1}, U_{\alpha_2}, \dots, U_{\alpha_n}, A \setminus B.
+\]
+Since $B \subset A$, the open sets $A \setminus B$ do not contribute to covering $B$. Therefore, the collection $\{U_{\alpha_1}, U_{\alpha_2}, \dots, U_{\alpha_n}\}$ is a finite cover of $B$.
+\\
+\\
+Since every open cover of $B$ has a finite subcover, $B$ is compact.
+
+\end{document}

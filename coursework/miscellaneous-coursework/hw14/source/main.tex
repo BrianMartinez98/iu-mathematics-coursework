@@ -1,0 +1,85 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+
+\title{HW14}
+\author{Brian Martínez}
+\date{December 2023}
+
+
+\begin{document}
+
+\maketitle
+
+\section{\textit{Section 5.1}}
+\subsection*{Problem 5}
+In order to complete the proof 5.1.2 (b) we need to prove that the function is one-to-one and onto.
+\\
+\\
+First, we are going to prove that it is one-to-one. 
+\\
+\\
+Assume \((a_1, b_1)\) and \((a_2, b_2)\) are two arbitrary elements in the domain of \(f\) such that \(f(a_1, b_1) = f(a_2, b_2)\). We need to show that \((a_1, b_1) = (a_2, b_2)\).
+\\
+\\
+\[f(a_1, b_1) = (h(a_1), g(b_1))\]
+\[f(a_2, b_2) = (h(a_2), g(b_2))\]
+\\
+\\
+Since \(f(a_1, b_1) = f(a_2, b_2)\), we have:
+\\
+\\
+\[(h(a_1), g(b_1)) = (h(a_2), g(b_2))\]
+\\
+\\
+This implies \(h(a_1) = h(a_2)\) and \(g(b_1) = g(b_2)\). Now, since \(h\) and \(g\) are bijections:
+\\
+\\
+\(a_1 = a_2\) and \(b_1 = b_2\)
+\\
+\\
+Therefore, \((a_1, b_1) = (a_2, b_2)\), and \(f\) is one-to-one.
+\\
+\\
+Now, we need to prove that the \(f\) is onto.
+\\
+\\
+Let \((x, y)\) be an arbitrary element in the codomain of \(f\). We need to show that there exists an element \((a, b)\) in the domain of \(f\) such that \(f(a, b) = (x, y)\).
+\\
+\\
+Since \(h\) and \(g\) are bijections, there exist \(a\) and \(b\) such that \(h(a) = x\) and \(g(b) = y\). Then, \[f(a, b) = (h(a), g(b)) = (x, y)\]
+\\
+\\
+Therefore, for any \((x, y)\) in the codomain, there exists \((a, b)\) in the domain such that \(f(a, b) = (x, y)\), and \(f\) is onto.
+\\
+\\
+Therefore, since \(f\) is both injective and surjective, it is a one-to-one correspondence. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 8. a}
+Prove that if \(A\) and \(B\) are finite sets, then \(\overline{A\cup B} = \overline{A} + \overline{B} - \overline{A\cap B}\).
+\subsection*{Proof:}
+Consider \(A\cup B = (A - B) \cup (A\cap B) \cup (B - A)\). 
+\\
+\\
+Now, \(A = (A - B) \cup (A\cap B)\) and \(B = (B - A) \cup (A\cap B)\), then \(\overline{A} = \overline{(A - B)} + \overline{(A\cap B)}\) amd \(\overline{B} = \overline{(B - A)} + \overline{(A\cap B)}\).
+\\
+\\
+Substituting in \(\overline{A\cup B} = \overline{(A - B)} + \overline{(A\cap B)} + \overline{(B - A)}\) we get, \(\overline{A\cup B} = \overline{A} - \overline{(A\cap B)} + \overline{(A\cap B)} + \overline{B} - \overline{(A\cap B)}\).
+\\
+\\
+Therefore, \(\overline{A\cup B} = \overline{A} + \overline{B} - \overline{A\cap B}\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 14}
+Prove Corollary 5.1.10; if \(\overline{A} = n\), \(\overline{B} = r\) and \(n > r\), then there is no one-to-one function from \(A\) to \(B\).
+\subsection*{Proof:}
+Since \(A\) and \(B\) are finite, there are bijections such that \(j : A \rightarrow \mathbb{N}_n\) and \(i : B \rightarrow \mathbb{N}_r\). Then, there will be a one-to-one map from \(A\) to \(B\) and, therefore, there is a \(f\) such that \(f : \mathbb{N}_n \rightarrow \mathbb{N}_r\), but this contradicts the Pigeonhole Principle.
+\\
+\\
+Therefore, if we consider \(k : A \rightarrow B\), then \(k\) is no one-to-one because at least one element from \(B\) would be map twice. \(\blacksquare\)
+
+\end{document}

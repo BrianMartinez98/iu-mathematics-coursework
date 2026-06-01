@@ -1,0 +1,269 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{mathrsfs}
+
+\title{HW3}
+\author{Brian Martínez}
+\date{Feb 2025}
+
+\begin{document}
+
+\maketitle
+
+\section{Section 3.5}
+\subsection*{Problem 3.5.5 (a)}
+If \(S_1\) and \(S_2\) are compact subsets of \(\mathbb{R}\), prove that \(S_1 \cup S_2\) is compact.
+\subsection*{Proof:}
+\colorbox{yellow}{
+\parbox{\dimexpr\linewidth-2\fboxsep}{
+By definition, a set \(S \subseteq \mathbb{R}\) is compact if every open cover of \(S\) has a finite subcover. That is, if \(\{ U_\alpha \}_{\alpha \in A}\) is a collection of open sets such that
+
+\[S \subseteq \bigcup_{\alpha \in A} U_\alpha,\]
+
+then there exists a finite subcollection \(\{ U_{\alpha_1}, U_{\alpha_2}, \dots, U_{\alpha_n} \}\) that still covers \(S\).
+\\
+\\
+Now, suppose \(S_1\) and \(S_2\) are compact subsets of \(\mathbb{R}\), and consider an arbitrary open cover \(\{ U_\alpha \}_{\alpha \in A}\) of \(S_1 \cup S_2\), meaning that
+
+\[S_1 \cup S_2 \subseteq \bigcup_{\alpha \in A} U_\alpha.\]
+
+Since \(S_1 \subseteq S_1 \cup S_2\), the collection \(\{ U_\alpha \}_{\alpha \in A}\) is also an open cover for \(S_1\).
+\\
+\\
+Since \(S_1\) is compact, there exists a finite subcover
+
+\[\{ U_{\alpha_1}, U_{\alpha_2}, \dots, U_{\alpha_m} \}\]
+
+that covers \(S_1\).
+\\
+\\
+Similarly, since \(S_2 \subseteq S_1 \cup S_2 \), the collection \( \{ U_\alpha \}_{\alpha \in A}\) is an open cover for \(S_2\).
+
+Since \(S_2\) is compact, there exists a finite subcover
+
+\[\{ U_{\beta_1}, U_{\beta_2}, \dots, U_{\beta_n} \}\]
+
+that covers \(S_2\).
+\\
+\\
+Now, the union of these two finite subcollections
+
+\[\{ U_{\alpha_1}, U_{\alpha_2}, \dots, U_{\alpha_m}, U_{\beta_1}, U_{\beta_2}, \dots, U_{\beta_n} \}\]
+
+is a finite set of open sets that covers both \(S_1\) and \(S_2\), and hence covers \(S_1 \cup S_2\).
+\\
+\\
+Since we have found a finite subcover for every open cover of \(S_1 \cup S_2\), it follows that \(S_1 \cup S_2\) is compact. \(\blacksquare\)}}
+
+\newpage
+\subsection*{Problem 3.5.5 (b)}
+Find an infinite collection \(\{S_n : n \in \mathbb{N}\}\) of compact sets in \(\mathbb{R}\) such that \(\bigcup^\infty_{n=1} S_n\) is not compact.
+\subsection*{Proof:}
+Consider the sets \( S_n = [n, n+1] \) for each \( n \in \mathbb{N} \).
+\\
+\\
+Each set \( S_n = [n, n+1] \) is a closed interval in \( \mathbb{R} \), and closed intervals in \( \mathbb{R} \) are compact by the Heine-Borel theorem. Therefore, each \( S_n \) is compact.
+\\
+\\
+The union of all the sets is given by:
+\\
+\\
+\(\bigcup_{n=1}^\infty S_n = \bigcup_{n=1}^\infty [n, n+1].\)
+\\
+\\
+This is the set of all real numbers \(x\) such that \(x \geq 1\). In other words:
+\\
+\\
+\(\bigcup_{n=1}^\infty S_n = [1, \infty).\)
+\\
+\\
+The set \([1, \infty)\) is not compact because:
+It is not bounded, as it extends infinitely in the positive direction. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3.5.6 (a)}
+Show that compactness is necessary in Corollary 3.5.8. That is, find a family of intervals \(\{A_n : n\in \mathbb{N}\}\) with \(A_{n+1} \subseteq A_n\) for all \(n\), \(\bigcap_{n=1}^\infty A_n = \emptyset\) and such that.
+\\
+\\
+The set \(A_n\) are all closed.
+\subsection*{Proof:}
+Consider the family of intervals \(A_n = [n, \infty)\) for each \(n \in \mathbb{N}\).
+\\
+\\
+\(A_{n+1} \subseteq A_n\) for all \(n \in \mathbb{N}\). Indeed, \(A_n = [n, \infty)\) and \(A_{n+1} = [n+1, \infty) \), so clearly \( A_{n+1} \subseteq A_n\) for all \(n\).
+\\
+\\
+The intersection of all \(A_n\) is empty:
+\\
+\\
+\(\bigcap_{n=1}^\infty A_n = \bigcap_{n=1}^\infty [n, \infty) = \emptyset,\)
+\\
+\\
+because no point in \(\mathbb{R}\) is greater than or equal to all natural numbers.
+\\
+\\
+Therefore, we have found a family of intervals \(A_n = [n, \infty)\) such that:
+\(A_{n+1} \subseteq A_n\),
+\\
+\\
+\(\bigcap_{n=1}^\infty A_n = \emptyset\),
+\\
+\\
+This demonstrates that compactness is necessary for the Nested Intervals Theorem.
+
+\newpage
+\subsection*{Problem 3.5.6 (b)}
+Show that compactness is necessary in Corollary 3.5.8. That is, find a family of intervals \(\{A_n : n\in \mathbb{N}\}\) with \(A_{n+1} \subseteq A_n\) for all \(n\), \(\bigcap_{n=1}^\infty A_n = \emptyset\) and such that.
+\\
+\\
+The set \(A_n\) are all bounded.
+\subsection*{Proof:}
+Consider the sequence of intervals \(A_n\) defined by:
+\(A_n = \left( 0, \frac{1}{n} \right]\)
+\\
+\\
+We check that \(A_{n+1} \subseteq A_n\) for all \(n\). For \(n \in \mathbb{N}\), we have
+\\
+\\
+\(A_n = \left( 0, \frac{1}{n} \right] \quad \text{and} \quad A_{n+1} = \left( 0, \frac{1}{n+1} \right].\)
+\\
+\\
+Since \(\frac{1}{n+1} < \frac{1}{n}\) for all \(n\), it follows that
+\\
+\\
+\(A_{n+1} = \left( 0, \frac{1}{n+1} \right] \subseteq \left( 0, \frac{1}{n} \right] = A_n.\)
+\\
+\\
+Thus, the intervals are nested.
+\\
+\\
+Next, we compute the intersection of all the intervals \(A_n\):
+\(\bigcap_{n=1}^\infty A_n = \bigcap_{n=1}^\infty \left( 0, \frac{1}{n} \right].\)
+\\
+\\
+Any \(x\) in the intersection must belong to every \(A_n\). Since \(x > 0\), there must be some \(n\) such that \(x \leq \frac{1}{n}\) for all \(n\). However, for any fixed \(x > 0\), we can find a sufficiently large \(N\) such that \(x > \frac{1}{N}\), which means \(x \notin A_N\). This contradiction implies that no such \(x > 0\) can exist in the intersection.
+\\
+\\
+Thus, we conclude
+\\
+\\
+\(\bigcap_{n=1}^\infty A_n = \emptyset.\)
+\\
+\\
+Each interval \(A_n = \left( 0, \frac{1}{n} \right]\) is clearly bounded, since for all \(n\), we have
+\\
+\\
+\(0 < x \leq \frac{1}{n} \leq 1.\)
+\\
+\\
+Hence, every \(A_n\) is bounded.
+
+\newpage
+\subsection*{Problem 3.5.8 (a)}
+If \(S\) is a compact subset of \(\mathbb{R}\) and \(T\) is a closed subset of \(S\), then \(T\) is compact.
+\\
+\\
+Prove this using the definition of compactness
+\subsection*{Proof:}
+By definition, a set is compact if every open cover has a finite subcover. That is, a set \( X \) is compact if for every open cover \( \{U_\alpha\}_{\alpha \in I} \) of \( X \), there exists a finite subcover \( \{U_{\alpha_1}, U_{\alpha_2}, \dots, U_{\alpha_n}\} \) that still covers \( X \).
+\\
+\\
+Let \( S \) be a compact subset of \( \mathbb{R} \), and let \( T \) be a closed subset of \( S \).
+\\
+\\
+Let \( \{V_\alpha\}_{\alpha \in I} \) be an open cover of \( T \), meaning that
+\\
+\\
+\(T \subseteq \bigcup_{\alpha \in I} V_\alpha.\)
+\\
+\\
+We need to show that there exists a finite subcover of \( \{V_\alpha\} \) that covers \( T \).
+\\
+\\
+Now, we need to construct an Open Cover of \(S\)
+\\
+\\
+Define the set \( W \) as
+\\
+\\
+\(W = S \setminus T.\)
+\\
+\\
+Since \(T\) is closed in \(S\), it follows that \(W\) is open in \(S\).
+\\
+\\
+Define the collection of open sets
+\\
+\\
+\(\{V_\alpha\}_{\alpha \in I} \cup \{W\}.\)
+\\
+\\
+This collection is an open cover of \(S\), because every point in \(T\) is covered by some \(V_\alpha\), and every point in \(S \setminus T\) is covered by \(W\).
+\\
+\\
+Since \(S\) is compact, there exists a finite subcover of \(S\), say
+\\
+\\
+\(V_{\alpha_1}, V_{\alpha_2}, \dots, V_{\alpha_n}, W.\)
+This means
+\\
+\\
+\(S \subseteq V_{\alpha_1} \cup V_{\alpha_2} \cup \dots \cup V_{\alpha_n} \cup W.\)
+\\
+\\
+Restrict to \(T\)
+\\
+\\
+Since \(T \subseteq S\) and \(T \cap W = \emptyset\) (because \(W = S \setminus T\)), we conclude that
+\\
+\\
+\(T \subseteq V_{\alpha_1} \cup V_{\alpha_2} \cup \dots \cup V_{\alpha_n}.\)
+\\
+\\
+This shows that \(\{V_{\alpha_1}, V_{\alpha_2}, \dots, V_{\alpha_n}\}\) is a finite subcover of \(T\).
+\\
+\\
+Since every open cover of \(T\) has a finite subcover, \(T\) is compact.
+
+\newpage
+\subsection*{Problem 3.5.8 (b)}
+If \(S\) is a compact subset of \(\mathbb{R}\) and \(T\) is a closed subset of \(S\), then \(T\) is compact.
+\\
+\\
+Prove this using the Heine-Borel theorem.
+\subsection*{Proof:}
+By the Heine-Borel theorem, a subset of \(\mathbb{R}\) is compact if and only if it is closed and bounded.
+\\
+\\
+Since \(S\) is compact, the Heine-Borel theorem guarantees that \(S\) is closed and bounded.
+\\
+\\
+Show that \(T\) is bounded
+\\
+\\
+Since \(T \subseteq S\) and \(S\) is bounded, there exists some \(M > 0\) such that
+\\
+\\
+\(T \subseteq S \subseteq [-M, M].\)
+\\
+\\
+Thus, \(T\) is also bounded.
+\\
+\\
+Show that \(T\) is closed
+\\
+\\
+By assumption, \( T \) is a closed subset of \(S\). Since \( S \) is closed in \(\mathbb{R}\), it follows that \( T \) is also closed in \(\mathbb{R}\).
+\\
+\\
+Apply the Heine-Borel Theorem
+\\
+\\
+Since we have shown that \(T\) is both bounded and closed in \(\mathbb{R}\), the Heine-Borel theorem implies that \(T\) is compact.
+
+\end{document}

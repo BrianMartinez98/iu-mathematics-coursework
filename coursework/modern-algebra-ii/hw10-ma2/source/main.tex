@@ -1,0 +1,152 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+\title{HW10}
+\author{Brian Martínez}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Determine whether or not there exists a finite field having $3127$ elements.
+\subsection*{Proof}
+By Corollary 42.2, if there exists a finite field with $3127$ elements, we need to check if $3127$ is a power of a prime number, because a finite field exists only if the number of elements is of the form $p^n$, where $p$ is a prime and $n$ is a positive integer.
+\\
+\\
+Calculate $\sqrt{3127} \approx 55.9$. This means we only need to check prime numbers up to 55
+\[2, 3, 5, \dots, 41, 43, 47, 53\]
+Perform long division of $3127 \div 53$
+\begin{itemize}
+    \item $312 \div 53 \approx 5$ since $53 \times 5 = 265$
+    \item Subtract: $312 - 265 = 47$
+    \item Bring down the next digit (7), now we have $477$.
+    \item $477 \div 53 \approx 9$ since $53 \times 9 = 477$
+    \item Remainder is $0$, so $3127 \div 53 = 59$
+\end{itemize}
+Since the result is an integer (59), we confirm that $53$ is a factor.
+\\
+\\
+Check divisibility of 59 by primes up to $\sqrt{59} \approx 7.68$:
+\begin{itemize}
+    \item \textbf{2:} 59 is odd.
+    \item \textbf{3:} Sum of digits $5+9=14$, not divisible by 3.
+    \item \textbf{5:} Last digit is not 0 or 5.
+    \item \textbf{7:} $59 \div 7 \approx 8.43$, not an integer.
+\end{itemize}
+Since 59 is not divisible by any prime $\leq \sqrt{59}$, it is prime.
+\\
+\\
+Since we found that
+\[ 3127 = 53 \times 59 \]
+Therefore, there is not a finite field having $3127$ elements. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2}
+Find the number of primitive 8th roots of unity in \(GF(9)\).
+\subsection*{Proof}
+The field $GF(9)$ is a finite field with $9$ elements. Since $9 = 3^2$, this field has order $3^2 = 9$.
+\\
+\\
+The multiplicative group $GF(9)^*$ (the nonzero elements) has order
+\[ |GF(9)^*| = 9 - 1 = 8. \]
+An element $\alpha \in GF(9)$ is an eighth root of unity if it satisfies
+\[ \alpha^8 = 1. \]
+Since the multiplicative group $GF(9)^*$ has order $8$, all of its elements are eighth roots of unity.
+\\
+\\
+A \textbf{primitive root} of order $8$ is an eighth root of unity that is not a root of any smaller power (less than $8$).
+\\
+\\
+In a cyclic group of order $n$, the number of elements of exact order $n$ is given by Euler's totient function $\varphi(n)$.
+For $n = 8$, we compute:
+\[ \varphi(8) = 8 \left(1 - \frac{1}{2}\right) \left(1 - \frac{1}{4}\right) = 8 \times \frac{1}{2} \times \frac{3}{4} = 4. \]
+\\
+\\
+Therefore, the number of primitive eighth roots of unity in $GF(9)$ is \(4.\) \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3}
+Let $\overline{\mathbb{Z}_2}$ be an algebraic closure of $\mathbb{Z}_2$, and let $\alpha, \beta \in \overline{\mathbb{Z}_2}$ be roots of the polynomials
+\begin{align*}
+    f(x) &= x^3 + x^2 + 1, \\
+    g(x) &= x^3 + x + 1,
+\end{align*}
+respectively. We aim to show that $\mathbb{Z}_2(\alpha) = \mathbb{Z}_2(\beta)$.
+\subsection*{Proof}
+We first prove that both polynomials $f(x)$ and $g(x)$ are irreducible over $\mathbb{Z}_2$.
+\\
+\\
+By Corollary 42.11, a polynomial of degree $3$ is reducible over $\mathbb{Z}_2$ if and only if it has a root in $\mathbb{Z}_2$. We check for roots by substituting $x = 0$ and $x = 1$:
+\begin{align*}
+    f(0) &= 0^3 + 0^2 + 1 = 1, & f(1) &= 1^3 + 1^2 + 1 = 1 + 1 + 1 = 3 \equiv 1 \pmod{2}. \\
+    g(0) &= 0^3 + 0 + 1 = 1, & g(1) &= 1^3 + 1 + 1 = 1 + 1 + 1 = 3 \equiv 1 \pmod{2}.
+\end{align*}
+Since neither $f(x)$ nor $g(x)$ has a root in $\mathbb{Z}_2$, and they are of degree 3, they must be irreducible.
+\\
+\\
+Since $f(x)$ and $g(x)$ are irreducible, By theorem 31.9, the quotient rings
+\begin{align*}
+    \mathbb{Z}_2[x] / \langle f(x) \rangle \quad \text{and} \quad \mathbb{Z}_2[x] / \langle g(x) \rangle
+\end{align*}
+are fields. Moreover, each of these fields is a degree $3$ extension of $\mathbb{Z}_2$, meaning they both have $2^3 = 8$ elements.
+\\
+\\
+By the theorem 42.12, we conclude that
+\begin{align*}
+    \mathbb{Z}_2[x] / \langle f(x) \rangle \cong \mathbb{Z}_2[x] / \langle g(x) \rangle.
+\end{align*}
+Since $\mathbb{Z}_2(\alpha)$ and $\mathbb{Z}_2(\beta)$ are both representations of the unique field of order 8 inside $\overline{\mathbb{Z}_2}$, they must be equal
+\begin{align*}
+    \mathbb{Z}_2(\alpha) = \mathbb{Z}_2(\beta).
+\end{align*}
+Using the irreducibility of the given polynomials and the uniqueness of finite fields of a given order, we have proven that $\mathbb{Z}_2(\alpha)$ and $\mathbb{Z}_2(\beta)$ are the same field. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 4}
+Let $F$ be a finite field of $p^n$ elements containing the prime subfield $\mathbb{Z}_p$. Show that if $\alpha \in F$ is a generator of the cyclic group $\langle F^*, \cdot \rangle$ of nonzero elements of $F$, then the degree of $\alpha$ over $\mathbb{Z}_p$ is $n$
+\[
+\deg(\alpha, \mathbb{Z}_p) = n.
+\]
+\subsection*{Proof}
+We are given that
+\\
+\\
+$F$ is a finite field with $|F| = p^n$ elements.
+\\
+\\
+The multiplicative group of nonzero elements $F^*$ is cyclic of order $p^n - 1$, and $\alpha$ is a generator of $F^*$.
+\\
+\\
+The field $\mathbb{Z}_p$ is the prime subfield of $F$, meaning that $F$ is an extension of $\mathbb{Z}_p$.
+\\
+\\
+The degree $\deg(\alpha, \mathbb{Z}_p)$ is defined as the degree of the minimal polynomial of $\alpha$ over $\mathbb{Z}_p$, the smallest degree of a nonzero polynomial in $\mathbb{Z}_p[x]$ that has $\alpha$ as a root.
+\\
+\\
+We need to show that this minimal polynomial has degree exactly $n$.
+\\
+\\
+Since $\alpha$ is a generator of $F^*$, every nonzero element of $F$ can be written as a power of $\alpha$. Thus, we conclude that
+\[
+F = \mathbb{Z}_p(\alpha).
+\]
+This implies that $\alpha$ is a primitive element of $F$ over $\mathbb{Z}_p$, and thus $\mathbb{Z}_p(\alpha) = F$.
+\\
+\\
+Since the field extension $F$ over $\mathbb{Z}_p$ has degree $n$, we know that
+\[
+[F : \mathbb{Z}_p] = n.
+\]
+By definition, the degree of an element is equal to the degree of its minimal polynomial. Since $\alpha$ generates the entire field extension $F$, we conclude that
+\[
+\deg(\alpha, \mathbb{Z}_p) = [\mathbb{Z}_p(\alpha) : \mathbb{Z}_p] = n.
+\]
+Thus, the minimal polynomial of $\alpha$ over $\mathbb{Z}_p$ has degree $n$, as required. \(\blacksquare\)
+
+\end{document}

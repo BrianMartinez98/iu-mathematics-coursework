@@ -1,0 +1,206 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+\title{HW2 Second Draft}
+\author{Brian Martínez}
+\date{January 2025}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Let \(\phi : \mathbb{Z}_{14}\rightarrow\mathbb{Z}_7\) be the homomorphism where \(\phi(1) = 4\). Find the kernel. Give the correspondence between \( \mathbb{Z}_{14}/K\) and \(\mathbb{Z}_7\) given by the map \(\mu\) described in theorem 16.2 (First First Isomorphism Theorem).
+
+
+\subsection*{Sol:}
+The kernel of a homomorphism is the set of elements \( k \in \mathbb{Z}_{14} \) such that \( \phi(k) = 0 \) (Definition 8.6). We have
+
+\[
+\phi(k) = k \cdot 4 \equiv 0 \pmod{7}.
+\]
+
+Since \(\gcd(4,7) = 1\), the only solutions are \( k \equiv 0 \pmod{7} \). Therefore, the kernel is:
+
+\[
+\ker(\phi) = \{0,7\}.
+\]
+
+Since \( \ker(\phi) = \{0,7\} \), the quotient group \( \mathbb{Z}_{14} / \ker(\phi) \) consists of the following cosets:
+
+\[
+\{0,7\}, \{1,8\}, \{2,9\}, \{3,10\}, \{4,11\}, \{5,12\}, \{6,13\}.
+\]
+
+By the First Isomorphism Theorem,
+
+\[
+\mathbb{Z}_{14} / \ker(\phi) \cong \text{Im}(\phi).
+\]
+
+Since \( \phi \) is surjective onto \( \mathbb{Z}_7 \), we have:
+
+\[
+\mathbb{Z}_{14} / \ker(\phi) \cong \mathbb{Z}_7.
+\]
+
+The isomorphism \( \mu : \mathbb{Z}_{14}/\ker(\phi) \to \mathbb{Z}_7 \) is given by:
+
+\[
+\mu([k]) = \phi(k) = k \cdot 4 \pmod{7}.
+\]
+
+Computing for each coset:
+
+\[
+\begin{aligned}
+[0] &= \{0,7\} \mapsto 0 \cdot 4 \equiv 0 \pmod{7}, \\
+[1] &= \{1,8\} \mapsto 1 \cdot 4 \equiv 4 \pmod{7}, \\
+[2] &= \{2,9\} \mapsto 2 \cdot 4 \equiv 8 \equiv 1 \pmod{7}, \\
+[3] &= \{3,10\} \mapsto 3 \cdot 4 \equiv 12 \equiv 5 \pmod{7}, \\
+[4] &= \{4,11\} \mapsto 4 \cdot 4 \equiv 16 \equiv 2 \pmod{7}, \\
+[5] &= \{5,12\} \mapsto 5 \cdot 4 \equiv 20 \equiv 6 \pmod{7}, \\
+[6] &= \{6,13\} \mapsto 6 \cdot 4 \equiv 24 \equiv 3 \pmod{7}.
+\end{aligned}
+\]
+
+Thus, the explicit correspondence is:
+
+\[
+\begin{array}{c|c}
+\mathbb{Z}_{14}/\ker(\phi) & \mathbb{Z}_7 \\
+\hline
+\left[ 0 \right] & 0 \\
+\left[ 1 \right] & 4 \\
+\left[ 2 \right] & 1 \\
+\left[ 3 \right] & 5 \\
+\left[ 4 \right] & 2 \\
+\left[ 5 \right] & 6 \\
+\left[ 6 \right] & 3 \\
+\end{array}
+\]
+
+This completes the solution. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2}
+Show directly from the definition of a normal subgroup that if \(H\) and \(N\) are subgroups of a group \(G\) and \(N\) is normal in \(G\), then \(H\cap N\) is normal in \(H\).
+\subsection*{Proof} 
+By definition 12.3, since \( N \) is normal in \( G \), this means that for all \( g \in G \) and all \( n \in N \), we have:
+
+\[gng^{-1} \in N.\]
+
+Since \( x \in H \cap N \), we know \( x \in H \). Since \( H \) is a subgroup, it is closed under conjugation by its own elements, so
+
+\[h x h^{-1} \in H.\]
+
+Since \( x \in H \cap N \), we also know \( x \in N \). Since \( N \) is normal in \( G \), conjugation by any element of \( G \) preserves membership in \( N \), so in particular, for any \( h \in H \subseteq G \),
+
+\[h x h^{-1} \in N.\]
+ 
+Since \( h x h^{-1} \in H \) and \( h x h^{-1} \in N \), it follows that
+
+\[h x h^{-1} \in H \cap N.\]
+
+Thus, \( H \cap N \) is closed under conjugation by elements of \( H \), which shows that it is normal in \( H \). Therefore,
+
+\[H \cap N \text{ is a normal subgroup of } H.\]
+
+\(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3}
+Let \(K\) and \(L\) be normal subgroups of \(G\) with \(K \vee L = G\) and \(K \cap L = \{e\}\). Show that \(G/K \cong L\) and \(G/L \cong K\).
+\subsection*{Proof}
+Define the map \(\varphi: G/K \to L\) by
+
+\[
+\varphi(gK) = gL
+\]
+
+for each \(g \in G\). We will show that \(\varphi\) is well-defined, a homomorphism, and bijective.
+
+\[
+gL = (g^{-1}g')L = L
+\]
+
+Hence, \(gL = g'L\), so the map is well-defined. Now,
+
+\[
+\varphi((g_1K)(g_2K)) = \varphi(g_1g_2K) = (g_1g_2)L = (g_1L)(g_2L) = \varphi(g_1K)\varphi(g_2K)
+\]
+
+
+By definition 8.1, \(\varphi\) is a homomorphism.
+\\
+\\
+Suppose \(\varphi(gK) = e_L\), where \(e_L\) is the identity in \(L\). Then \(gL = L\), which implies \(g \in L\). Since \(K \cap L = \{e\}\), this means that \(gK = K\), and thus \(gK = e_{G/K}\). Therefore, \(\varphi\) is injective.
+
+
+\textit{Surjectivity:} For any \(l \in L\), consider \(g = l \in G\). Then \(gK = lK\), and we have:
+
+
+\[
+\varphi(gK) = gL = lL = l
+\]
+
+
+Therefore, \(\varphi\) is surjective.
+\\
+\\
+Since \(\varphi\) is a well-defined, injective, and surjective homomorphism, it is an isomorphism. Thus, \(G/K \cong L\).
+\\
+\\
+Define the map \(\psi: G/L \to K\) by:
+
+
+\[
+\psi(gL) = gK
+\]
+
+Suppose \(gL = g'L\), meaning \(g^{-1}g' \in L\). We need to show that \(\psi(gL) = \psi(g'L)\), i.e., \(gK = g'K\). Since \(g^{-1}g' \in L\), and \(L\) is normal in \(G\), we have
+
+
+\[
+gK = (g^{-1}g')K = K
+\]
+
+Hence, \(gK = g'K\), so the map is well-defined.
+\\
+\\
+Let \(g_1L, g_2L \in G/L\). Then
+
+\[
+\psi((g_1L)(g_2L)) = \psi(g_1g_2L) = (g_1g_2)K = (g_1K)(g_2K) = \psi(g_1L)\psi(g_2L)
+\]
+
+By definition 8.1, \(\psi\) is a homomorphism.
+\\
+\\
+Suppose \(\psi(gL) = e_K\), where \(e_K\) is the identity in \(K\). Then \(gK = K\), which implies \(g \in K\). Since \(K \cap L = \{e\}\), this means that \(gL = L\), and thus \(gL = e_{G/L}\). Therefore, \(\psi\) is injective.
+\\
+\\
+For any \(k \in K\), consider \(g = k \in G\). Then \(gL = kL\), and we have
+
+\[
+\psi(gL) = gK = kK = k
+\]
+
+Therefore, \(\psi\) is surjective.
+\\
+\\
+Since \(\psi\) is a well-defined, injective, and surjective homomorphism, it is an isomorphism. Thus, \(G/L \cong K\).
+\\
+\\
+We have shown that
+\[
+G/K \cong L \quad \text{and} \quad G/L \cong K 
+\] \(\blacksquare\)
+
+
+\end{document}

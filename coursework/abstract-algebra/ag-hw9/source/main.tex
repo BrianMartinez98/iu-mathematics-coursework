@@ -1,0 +1,51 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+\title{HW9}
+\author{Brian Martínez}
+\date{Oct 2025}
+
+\begin{document}
+
+\maketitle
+
+Consider the ideal
+\[
+I = \langle x^2 + y^2 + z^2 + 2,\; 3x^2 + 4y^2 + 4z^2 + 4 \rangle \subset \mathbb{C}[x,y,z],
+\]
+and let
+\[
+V = \mathbf{V}(I) \subset \mathbb{C}^3
+\]
+be the corresponding complex algebraic variety. Let $\pi_1 : \mathbb{C}^3 \to \mathbb{C}^2$ denote the projection
+\[
+\pi_1(x,y,z) = (y,z),
+\]
+and let $I_1$ be the elimination ideal of $I$ with respect to $x$.
+
+\subsection*{Problem 1: Complex Case}
+\begin{figure}[h] \centering \includegraphics[width=0.5\linewidth]{image.png} \label{fig:placeholder} \end{figure}
+
+1. \textbf{Gröbner basis and elimination ideal.}
+
+Choosing the lexicographic order $x>y>z$, a Gröbner basis for $I$ is
+\[
+G = \{ x^2 + 4, \; y^2 + z^2 - 2 \}.
+\]
+
+From this, the elimination ideal with respect to $x$ is
+\[
+I_1 = \langle y^2 + z^2 - 2 \rangle.
+\]
+
+By 3.2-4, the projection of \( V \) onto the \( (y,z) \)-plane is the cylinder:
+\[
+y^2 + z^2 = 2. \blacksquare
+\]
+
+\end{document}

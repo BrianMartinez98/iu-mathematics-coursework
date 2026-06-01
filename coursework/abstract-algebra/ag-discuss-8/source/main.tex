@@ -1,0 +1,266 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath, amsthm}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+\title{HW5}
+\author{Brian Martínez}
+\date{Sep 2025}
+
+\begin{document}
+
+\section*{Exercise 1: Verification of Gröbner Basis}
+
+Consider the ideal \( I = \langle f_1, f_2 \rangle \) in \( \mathbb{Q}[x, y] \) with the \textbf{grlex} order, where:
+\[
+f_1 = x^2 y - y^2 + x, \quad f_2 = x y^2 - y^3 + y
+\]
+
+\subsection*{Solution}
+
+\[
+\text{LCM}(\text{LM}(f_1), \text{LM}(f_2)) = x^2 y^2
+\]
+\[
+S(f_1, f_2) = \frac{x^2 y^2}{x^2 y} f_1 - \frac{x^2 y^2}{x y^2} f_2 = y f_1 - x f_2
+\]
+\[
+= y(x^2 y - y^2 + x) - x(x y^2 - y^3 + y)
+\]
+\[
+= x^2 y^2 - y^3 + x y - x^2 y^2 + x y^3 - x y
+\]
+\[
+= -y^3 + x y^3 = y^3(x - 1)
+\]
+
+The remainder of \( S(f_1, f_2) \) when divided by \(\{f_1, f_2\}\) is \( y^3(x - 1) \neq 0 \). Thus, \(\{f_1, f_2\}\) is \textbf{not} a Gröbner basis.
+
+
+Add \( f_3 = y^3(x - 1) \) to the basis. After computing all S-polynomials for \(\{f_1, f_2, f_3\}\) and reducing them, the Gröbner basis for \( I \) is:
+\[
+\{x^2 y - y^2 + x, x y^2 - y^3 + y, y^3(x - 1), y^4\}
+\]
+
+\newpage
+
+\section*{Exercise 2: Reduced Gröbner Basis}
+
+Let \( I = \langle f_1, f_2 \rangle \) be an ideal in \( \mathbb{Q}[x, y] \) with the \textbf{lex} order, where:
+\[
+f_1 = x^2 + y^2 - 1, \quad f_2 = x y - 1
+\]
+
+\subsection*{Solution}
+
+\[
+\text{LCM}(\text{LM}(f_1), \text{LM}(f_2)) = x^2 y
+\]
+\[
+S(f_1, f_2) = \frac{x^2 y}{x^2} f_1 - \frac{x^2 y}{x y} f_2 = y f_1 - x f_2
+\]
+\[
+= y(x^2 + y^2 - 1) - x(x y - 1)
+\]
+\[
+= x^2 y + y^3 - y - x^2 y + x = y^3 - y + x
+\]
+
+The remainder of \( S(f_1, f_2) \) when divided by \(\{f_1, f_2\}\) is \( y^3 - y + x \neq 0 \). Add \( f_3 = y^3 - y + x \) to the basis.
+
+
+Compute \( S(f_1, f_3) \) and \( S(f_2, f_3) \):
+- Both reduce to zero.
+
+The leading coefficients are already 1, and no leading term divides another. The reduced Gröbner basis for \( I \) is:
+\[
+\{x^2 + y^2 - 1, x y - 1, y^3 - y + x\}
+\]
+
+\newpage
+\section*{Equivalence of Statements (i) and (ii) in a Commutative Ring \( R \)}
+
+\subsection*{Statement (i) implies Statement (ii):}
+\textbf{If every ideal \( I \subseteq R \) is finitely generated, then every ascending chain of ideals of \( R \) stabilizes.}
+
+\begin{proof}
+Let \( I_1 \subseteq I_2 \subseteq I_3 \subseteq \cdots \) be an ascending chain of ideals in \( R \).
+
+Consider the union \( I = \bigcup_{i=1}^\infty I_i \). It is straightforward to verify that \( I \) is an ideal in \( R \).
+
+By hypothesis, \( I \) is finitely generated. Let \( \{a_1, a_2, \ldots, a_n\} \) be a finite generating set for \( I \).
+
+Since \( I \) is the union of the ascending chain, each generator \( a_j \) must belong to some \( I_{k_j} \) in the chain.
+
+Let \( N \) be the maximum index among the \( k_j \). Then, \( a_j \in I_N \) for all \( j \).
+
+Since \( \{a_1, a_2, \ldots, a_n\} \subseteq I_N \), it follows that \( I = \langle a_1, a_2, \ldots, a_n \rangle \subseteq I_N \).
+
+But \( I_N \subseteq I \) by definition, so \( I = I_N \).
+
+Therefore, for all \( m \geq N \), \( I_m = I_N \), and the chain stabilizes.
+\end{proof}
+
+\subsection*{Statement (ii) implies Statement (i):}
+\textbf{If every ascending chain of ideals of \( R \) stabilizes, then every ideal \( I \subseteq R \) is finitely generated.}
+
+Let \( I \) be an ideal in \( R \). We want to show that \( I \) is finitely generated.
+
+Consider the set of all finitely generated ideals contained in \( I \). This set is non-empty because it contains the zero ideal.
+
+Let \( \mathcal{S} \) be the set of all finitely generated ideals contained in \( I \). Partially order \( \mathcal{S} \) by inclusion.
+
+Every chain in \( \mathcal{S} \) has an upper bound (the union of the chain), so by Zorn's Lemma, \( \mathcal{S} \) has a maximal element, say \( J \).
+
+Suppose, for contradiction, that \( J \neq I \). Then there exists an element \( x \in I \setminus J \).
+
+Consider the ideal \( J + \langle x \rangle \). This ideal is finitely generated and strictly contains \( J \), contradicting the maximality of \( J \).
+
+Therefore, \( J = I \), and \( I \) is finitely generated.
+
+\subsection*{Conclusion}
+We have shown that in any commutative ring \( R \), the following two statements are equivalent:
+\begin{enumerate}
+    \item Every ideal \( I \subseteq R \) is finitely generated.
+    \item Every ascending chain of ideals of \( R \) stabilizes.
+\end{enumerate}
+
+This equivalence is often referred to as the \textbf{Ascending Chain Condition (ACC)} on ideals, and a ring \( R \) that satisfies this condition is called a \textbf{Noetherian ring}.
+
+\subsection*{Application to the Hilbert Basis Theorem}
+The Hilbert Basis Theorem states that if \( R \) is a Noetherian ring, then the polynomial ring \( R[x_1, x_2, \ldots, x_n] \) is also Noetherian. This means that every ideal in \( k[x_1, x_2, \ldots, x_n] \) is finitely generated, which is equivalent to saying that every ascending chain of ideals in \( k[x_1, x_2, \ldots, x_n] \) stabilizes.
+
+Thus, if we take as a hypothesis that every ascending chain of ideals in \( k[x_1, \ldots, x_n] \) stabilizes, it follows that every ideal in \( k[x_1, \ldots, x_n] \) is finitely generated, which is the conclusion of the Hilbert Basis Theorem.
+
+\newpage
+
+
+\section*{Exercise: Gröbner Basis Verification}
+
+Consider the ideal \( J = \langle g_1, g_2 \rangle \) in \( \mathbb{R}[x, y, z] \) with the \textbf{lex} order, where:
+\[
+g_1 = x + 2z, \quad g_2 = y - z
+\]
+
+Solution
+\( L = \mathbf{V}(x + 2z, y - z) \)
+
+Show that \( L = \mathbf{V}(x + 2z, y - z) \subseteq \mathbb{R}^3 \) is given by the parametric equations:
+\[
+(x, y, z) = (-2t, t, t) \quad \text{for any real number } t.
+\]
+
+To find the points in \( L \), we solve the system of equations:
+\[
+x + 2z = 0 \\
+y - z = 0
+\]
+
+From the second equation, we have \( y = z \). Substituting \( z = t \) (where \( t \) is a real number), we get:
+\[
+x = -2t, \quad y = t, \quad z = t.
+\]
+
+Thus, the parametric equations for \( L \) are:
+\[
+(x, y, z) = (-2t, t, t) \quad \text{for any real number } t.
+\]
+
+
+\subsection*{Part (b): \(\{g_1, g_2\}\) is a Gröbner Basis for \( J \)}
+
+Prove that \(\{g_1, g_2\}\) is a Gröbner basis for \( J \) by showing that any nonzero polynomial \( f \in J \) with \( \text{LT}(f) \) not divisible by \( x \) or \( y \) leads to a contradiction.
+
+\begin{proof}
+Let \( f = A g_1 + B g_2 \in J \) be a nonzero polynomial, where \( A, B \in \mathbb{R}[x, y, z] \).
+
+Assume, by way of contradiction, that \( \text{LT}(f) \) is divisible by neither \( x \) nor \( y \). By the definition of the lex order, \( f \) must be a polynomial in \( z \) alone.
+
+However, \( f \) vanishes on \( L = \mathbf{V}(x + 2z, y - z) \). By part (a), any point in \( L \) can be written as:
+\[
+(x, y, z) = (-2t, t, t) \quad \text{for any real number } t.
+\]
+
+Since \( f \) is a polynomial in \( z \) alone and vanishes at all points \( z = t \), it must be the zero polynomial. This is a contradiction because \( f \) is nonzero.
+
+Therefore, \( \text{LT}(f) \) must be divisible by either \( x \) or \( y \), and \(\{g_1, g_2\}\) is a Gröbner basis for \( J \).
+\end{proof}
+
+\newpage
+\section*{Example: Minimal and Reduced Gröbner Basis}
+
+Consider the ideal \( I = \langle f_1, f_2 \rangle \) in \( \mathbb{Q}[x, y] \) with the \textbf{grlex} order, where:
+\[
+f_1 = x^3 - 3xy, \quad f_2 = x^2y - 2y^2 + y
+\]
+
+\subsection*{Step 1: Compute the Gröbner Basis}
+
+Using Buchberger's algorithm, we find that the Gröbner basis for \( I \) is:
+\[
+
+    g_1 &= x^3 - 3xy, \\
+    g_2 &= x^2y - 2y^2 + y, \\
+    g_3 &= -x^2, \\
+    g_4 &= -3xy, \\
+    g_5 &= -2y^2 + y.
+
+\]
+
+\subsection*{Step 2: Make Leading Coefficients Equal to 1}
+
+Multiply each polynomial by a suitable constant to make the leading coefficient 1:
+\[
+
+    g_1 &= x^3 - 3xy, \\
+    g_2 &= x^2y - 2y^2 + y, \\
+    g_3 &= -x^2 \quad \Rightarrow \quad g_3' = x^2, \\
+    g_4 &= -3xy \quad \Rightarrow \quad g_4' = xy, \\
+    g_5 &= -2y^2 + y \quad \Rightarrow \quad g_5' = y^2 - \frac{1}{2}y.
+\]
+
+\subsection*{Step 3: Eliminate Redundant Polynomials}
+
+We can eliminate redundant polynomials using Lemma 2.7-3. Notice that:
+\[
+\text{LT}(g_1) = x^3 = x \cdot \text{LT}(g_3')
+\]
+Thus, \( g_1 \) can be dispensed with in the minimal Gröbner basis.
+
+Similarly, observe that:
+\[
+\text{LT}(g_2) = x^2y = x^2 \cdot \text{LT}(g_4')
+\]
+Thus, \( g_2 \) can also be eliminated.
+
+The remaining polynomials are:
+\[
+g_3' = x^2, \quad g_4' = xy, \quad g_5' = y^2 - \frac{1}{2}y.
+\]
+
+\subsection*{Step 4: Verify Minimality}
+
+No leading term of \( g_3' \), \( g_4' \), or \( g_5' \) divides the leading term of another. Therefore, the minimal Gröbner basis for \( I \) is:
+\[
+\{x^2, xy, y^2 - \frac{1}{2}y\}.
+\]
+
+\subsection*{Step 5: Find the Reduced Gröbner Basis}
+
+To obtain the reduced Gröbner basis, we ensure that no monomial of any polynomial is divisible by the leading term of another polynomial in the basis.
+
+- For \( g_3' = x^2 \), no monomial is divisible by \( xy \) or \( y^2 \).
+- For \( g_4' = xy \), no monomial is divisible by \( x^2 \) or \( y^2 \).
+- For \( g_5' = y^2 - \frac{1}{2}y \), no monomial is divisible by \( x^2 \) or \( xy \).
+
+Thus, the reduced Gröbner basis for \( I \) is:
+\[
+\{x^2, xy, y^2 - \frac{1}{2}y\}.
+\]
+
+
+
+\end{document}

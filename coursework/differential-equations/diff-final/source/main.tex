@@ -1,0 +1,286 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{mathrsfs}
+
+\title{Final}
+\author{Brian Martínez}
+\date{May 2025}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Find the explicit solution of the following intitial value problem.
+\[
+y' = \frac{4x - 6x^2}{y}, \quad y(0) = 3
+\]
+\subsection*{Solution}
+First, rewrite the differential equation in separable form
+\[
+\frac{dy}{dx} = \frac{4x - 6x^2}{y}
+\]
+\[
+y \, dy = (4x - 6x^2) \, dx
+\]
+Integrate both sides to find the general solution
+\[
+\int y \, dy = \int (4x - 6x^2) \, dx
+\]
+\[
+\frac{y^2}{2} = 2x^2 - 2x^3 + C
+\]
+Apply the initial condition \( y(0) = 3 \)
+\[
+\frac{3^2}{2} = 2(0)^2 - 2(0)^3 + C \implies \frac{9}{2} = C
+\]
+Substitute \( C \) back into the equation and solve for \( y \)
+\[
+\frac{y^2}{2} = 2x^2 - 2x^3 + \frac{9}{2}
+\]
+Multiply both sides by 2
+\[
+y^2 = 4x^2 - 4x^3 + 9
+\]
+Take the square root (using the positive root since \( y(0) = 3 > 0 \))
+\[
+y = \sqrt{4x^2 - 4x^3 + 9}
+\]
+The explicit solution to the initial value problem is:
+\[
+\boxed{y = \sqrt{4x^2 - 4x^3 + 9}}
+\]
+
+\newpage
+\subsection*{Problem 2}
+A tank originally contains $500$ gallons of pure water. Brine containing $2$ lb of salt per gallon is pumped into the tank at a rate of $5$ gal/min. The well-stirred mixture is pumped out at the same rate. Find the salt quantity $Q(t)$ in the tank at time $t$.
+\subsection*{Solution}
+The rate of change of salt, \( \frac{dQ}{dt} \), is
+\[
+\frac{dQ}{dt} = \text{Rate in} - \text{Rate out}.
+\]
+\begin{align*}
+    \text{Rate in} &= 5 \, \text{gal/min} \times 2 \, \text{lb/gal} = 10 \, \text{lb/min}, \\
+    \text{Rate out} &= 5 \, \text{gal/min} \times \frac{Q(t)}{500} \, \text{lb/gal} = \frac{Q(t)}{100} \, \text{lb/min}.
+\end{align*}
+Thus,
+\[
+\frac{dQ}{dt} = 10 - \frac{Q(t)}{100}.
+\]
+\\
+\[
+\frac{dQ}{dt} + \frac{Q}{100} = 10.
+\]
+The equation is of the form
+\[
+\frac{dQ}{dt} + P(t)Q = G(t), \quad \text{where } P(t) = \frac{1}{100}, \quad G(t) = 10.
+\]
+Thus, let's compute the Integrating Factor
+\[
+\mu(t) = e^{\int P(t) \, dt} = e^{\int \frac{1}{100} \, dt} = e^{t/100}.
+\]
+\\
+\[
+e^{t/100} \frac{dQ}{dt} + \frac{e^{t/100}}{100} Q = 10 e^{t/100}.
+\]
+\\
+The left side is the derivative of \( Q \cdot e^{t/100} \)
+\[
+\frac{d}{dt} \left( Q e^{t/100} \right) = 10 e^{t/100}.
+\]
+Integrate Both Sides
+\[
+\int \frac{d}{dt} \left( Q e^{t/100} \right) \, dt = \int 10 e^{t/100} \, dt.
+\]
+\[
+Q e^{t/100} = 10 \int e^{t/100} \, dt.
+\]
+Solve the Integral Using Substitution
+Let \( u = \frac{t}{100} \), then \( du = \frac{1}{100} dt \) or \( dt = 100 du \).
+\[
+\int e^{t/100} \, dt = \int e^u \cdot 100 \, du = 100 e^u + C = 100 e^{t/100} + C.
+\]
+Thus,
+\[
+Q e^{t/100} = 10 \left( 100 e^{t/100} + C \right) = 1000 e^{t/100} + C'.
+\]
+(Here, \( C' = 10C \).)
+
+\subsubsection*{Solve for \( Q(t) \):}
+\[
+Q(t) = 1000 + C' e^{-t/100}.
+\]
+Apply the Initial Condition
+\\
+\\
+At \( t = 0 \), \( Q(0) = 0 \)
+\[
+0 = 1000 + C' \implies C' = -1000.
+\]
+Thus, the solution is
+\[
+Q(t) = 1000 \left( 1 - e^{-t/100} \right).
+\]
+The quantity of salt in the tank at time \( t \) is:
+\[
+\boxed{Q(t) = 1000 \left( 1 - e^{-t/100} \right) \, \text{lb}}.
+\]
+
+\newpage
+\subsection*{Problem 3}
+Find the Laplace transform of the following function.
+\[ f(x) = 
+\begin{cases} 
+t, & 0 \leq t < 1 \\ 
+2t, & t \geq 1 
+\end{cases}
+\]
+\subsection*{Solution}
+We can express \( f(t) \) in terms unit step function \( u(t-a) \):
+\[
+f(t) = t \cdot \big[1 - u(t-1)\big] + 2t \cdot u(t-1).
+\]
+Simplify
+\[
+f(t) = t + t \cdot u(t-1).
+\]
+Using the linearity of the Laplace transform
+\[
+\mathscr{L}\{f(t)\} = \mathscr{L}\{t\} + \mathscr{L}\{t \cdot u(t-1)\}.
+\]
+\subsubsection*{Part 1 \(\mathscr{L}\{t\}\)}
+From Laplace transform tables
+\[
+\mathscr{L}\{t\} = \frac{1}{s^2}, \quad s > 0.
+\]
+
+\subsubsection*{Part 2 \(\mathscr{L}\{t \cdot u(t-1)\}\)}
+From Laplace transform tables
+\[
+\mathscr{L}\{t \cdot u(t-1)\} = e^{-s} \mathscr{L}\{t + 1\} = e^{-s}(\frac{1}{s^2} + \frac{1}{s}).
+\]
+Therefore,
+\[
+\mathscr{L}\{t \cdot u(t-1)\} = \frac{e^{-s}}{s^2} + \frac{e^{-s}}{s}.
+\]
+Combine Both Parts
+\[
+\mathscr{L}\{f(t)\} = \frac{1}{s^2} + \frac{e^{-s}}{s^2} + \frac{e^{-s}}{s}.
+\]
+The Laplace transform of \( f(t) \) is
+\[
+\boxed{\mathscr{L}\{f(t)\} = \frac{1}{s^2} + e^{-s}\left( \frac{1}{s^2} + \frac{1}{s} \right), \quad s > 0.}
+\]
+
+\newpage
+\subsection*{Problem 4}
+Find the Laplace transform of the following function.
+\[ f(t) = \int_{0}^{t} \cos(t - \tau) e^{\tau} \sin \tau \, d\tau \]
+\subsection*{Solution}
+The integral represents the convolution of $\cos t$ and $e^{t} \sin t$:
+\[ f(t) = (\cos t) * (e^{t} \sin t) \]
+where $*$ denotes the convolution operation.
+\\
+\\
+The Convolution Theorem states
+\[ \mathscr{L}\{f * g\} = F(s) \cdot G(s) \]
+where $F(s) = \mathscr{L}\{f(t)\}$ and $G(s) = \mathscr{L}\{g(t)\}$.
+\\
+\\
+Thus
+\[ \mathscr{L}\{f(t)\} = \mathscr{L}\{\cos t\} \cdot \mathscr{L}\{e^{t} \sin t\} \]
+\begin{enumerate}
+\item \textbf{Laplace Transform of $\cos t$}
+\[ \mathscr{L}\{\cos t\} = \frac{s}{s^2 + 1}, \quad s > 0 \]
+\item \textbf{Laplace Transform of $e^{t} \sin t$}
+\[ \mathscr{L}\{e^{t} \sin t\} = \frac{1}{(s - 1)^2 + 1}, \quad s > 1 \]
+\end{enumerate}
+Combine the results
+\[ \mathscr{L}\{f(t)\} = \frac{s}{s^2 + 1} \cdot \frac{1}{(s - 1)^2 + 1} \]
+Simplify the denominator
+\[ (s - 1)^2 + 1 = s^2 - 2s + 2 \]
+Thus, the Laplace transform of $f(t)$ is
+\[ \boxed{\mathscr{L}\{f(t)\} = \frac{s}{(s^2 + 1)(s^2 - 2s + 2)}} \]
+
+\newpage
+\subsection*{Problem 5}
+Find the solution of the initial value problem.
+\[
+2y'' - 5y' + 3y = \delta(t-1), \quad y(0) = 0, \quad y'(0) = 0.
+\]
+\subsection*{Solution}
+Apply the Laplace transform to both sides of the equation
+\[
+2\mathscr{L}\{y''\} - 5\mathscr{L}\{y'\} + 3\mathscr{L}\{y\} = \mathscr{L}\{\delta(t-1)\}.
+\]
+Using standard Laplace transform properties
+\begin{align*}
+\mathscr{L}\{y'\} &= sY(s) - y(0) = sY(s), \\
+\mathscr{L}\{y''\} &= s^2Y(s) - sy(0) - y'(0) = s^2Y(s), \\
+\mathscr{L}\{\delta(t-1)\} &= e^{-s}.
+\end{align*}
+Substitute into the equation
+\[
+2s^2Y(s) - 5sY(s) + 3Y(s) = e^{-s}.
+\]
+Factor the left-hand side
+\[
+(2s^2 - 5s + 3)Y(s) = e^{-s}.
+\]
+Solve for \( Y(s) \)
+\[
+Y(s) = \frac{e^{-s}}{2s^2 - 5s + 3}.
+\]
+Factor the denominator
+\[
+2s^2 - 5s + 3 = (2s - 3)(s - 1).
+\]
+Thus
+\[
+Y(s) = \frac{e^{-s}}{(2s - 3)(s - 1)}.
+\]
+Express \( \frac{1}{(2s - 3)(s - 1)} \) as partial fractions
+\[
+\frac{1}{(2s - 3)(s - 1)} = \frac{A}{2s - 3} + \frac{B}{s - 1}.
+\]
+Solve for \( A \) and \( B \):
+\[
+1 = A(s - 1) + B(2s - 3).
+\]
+Setting \( s = 1 \):
+\[
+1 = B(-1) \implies B = -1.
+\]
+Setting \( s = \frac{3}{2} \):
+\[
+1 = A\left(\frac{1}{2}\right) \implies A = 2.
+\]
+Thus
+\[
+Y(s) = e^{-s}\left(\frac{2}{2s - 3} - \frac{1}{s - 1}\right).
+\]
+Take the inverse Laplace transform term by term
+\[
+y(t) = 2\mathscr{L}^{-1}\left\{\frac{e^{-s}}{2s - 3}\right\} - \mathscr{L}^{-1}\left\{\frac{e^{-s}}{s - 1}\right\}.
+\]
+Then,
+\[
+\mathscr{L}^{-1}\left\{\frac{e^{-s}}{2s - 3}\right\} = \frac{1}{2}u(t-1)e^{\frac{3}{2}(t-1)}, \\
+\mathscr{L}^{-1}\left\{\frac{e^{-s}}{s - 1}\right\} = u(t-1)e^{t-1}.
+\]
+Combine the results
+\[
+y(t) = u(t-1)\left(e^{\frac{3}{2}(t-1)} - e^{t-1}\right).
+\]
+The solution to the initial value problem is
+\[
+\boxed{y(t) = u(t-1)\left(e^{\frac{3}{2}(t-1)} - e^{t-1}\right)}.
+\]
+
+
+\end{document}

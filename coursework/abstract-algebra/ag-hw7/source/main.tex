@@ -1,0 +1,403 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{amsmath}
+
+\title{Project 1}
+\author{Brian Martínez}
+\date{October 2025}
+
+\begin{document}
+\maketitle
+\subsection*{Problem 1}
+Consider a robot arm in \(\mathbb{R}^2\) that consists of three arms of lengths \(3, 2,\) and \(1\), respectively.
+The arm of length \(3\) is anchored at the origin, the arm of length \(2\) is attached to the free
+end of the arm of length \(3\), and the arm of length \(1\) is attached to the free end of the arm
+of length \(2\). The “hand” of the robot arm is attached to the end of the arm of length  \(1\).
+\\
+\\
+a. Draw a picture of the robot arm.
+\\
+\\
+b. How many variables does it take to determine the “state” of the robot arm?
+\\
+\\
+c. Give the equations for the variety of possible states.
+\\
+\\
+d. Using the intuitive notion of dimension discussed in this section, guess what the
+dimension of the variety of states should be.
+\newpage
+\subsection*{Solution}
+
+\textbf{a.}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\linewidth]{IMG_0386.jpg}
+\end{figure}
+\\
+\\
+\textbf{b.} To determine the state of the robot arm, we need to specify the coordinates of the joints and the end of the arm. Let the coordinates be:
+\begin{itemize}
+    \item $(x, y)$ for the end of the first arm (length 3),
+    \item $(z, w)$ for the end of the second arm (length 2),
+    \item $(m, n)$ for the end of the third arm (length 1).
+\end{itemize}
+
+Since the first arm is anchored at the origin, we have 6 variables in total: $x, y, z, w, m, n$.
+\\
+\\
+\textbf{c.} The constraints are based on the lengths of the arms:
+\begin{align*}
+    x^2 + y^2 &= 3^2 \quad \text{(from the origin to $(x, y)$)}, \\
+    (z - x)^2 + (w - y)^2 &= 2^2 \quad \text{(from $(x, y)$ to $(z, w)$)}, \\
+    (m - z)^2 + (n - w)^2 &= 1^2 \quad \text{(from $(z, w)$ to $(m, n)$)}.
+\end{align*}
+\\
+\\
+\textbf{d.} The variety of states is defined by the above equations. Each equation represents a constraint that reduces the dimension of the system by 1. Since we have 6 variables and 3 independent equations, the dimension of the variety of states is:
+\[
+6 - 3 = 3.
+\]
+
+\newpage
+\subsection*{Problem 2}
+This exercise will study the possible “hand” positions of the robot arm described in Exercise 13.
+\\
+\\
+a. If $(u, v)$ is the position of the hand, explain why $u_2 + v_2 \leq 36$.
+\\
+\\
+b. Suppose we “lock” the joint between the length $3$ and length $2$ arms to form a straight
+angle, but allow the other joint to move freely. Draw a picture to show that in these
+configurations, (u, v) can be any point of the annulus $16 \leq u_2 + v_2 \leq 36$.
+\\
+\\
+c. Draw a picture to show that $(u, v)$ can be any point in the disk $u_2 + v_2 \leq 36$. Hint:
+Consider $16 \leq u_2 + v_2 \leq 36$, $4 \leq u_2 + v_2 \leq 16$, and $u_2 + v_2 \leq 4$ separately.
+\subsection*{Solution}
+\textbf{a.} The robot arm consists of three segments with lengths $3, 2,$ and $1$. The maximum distance the "hand" can reach is when all segments are aligned in a straight line. Therefore, the maximum distance is \(3 + 2 + 1 = 6\). The set of all possible positions \((u, v)\) of the "hand" forms a disk centered at the origin with radius $6$. Hence, the inequality for the possible positions is:
+\[
+u^2 + v^2 \leq 6^2 \implies u^2 + v^2 \leq 36
+\]
+\textbf{b.} When the joint between the length $3$ and length $2$ arms is locked to form a straight line. Therefore, the length of the arm is \(3 + 2 = 5\). The arm of length 1 can move around this locked segment.
+
+\begin{tikzpicture}[scale=0.5]
+    \draw[->] (-7, 0) -- (7, 0) node[right] {$u$};
+    \draw[->] (0, -7) -- (0, 7) node[above] {$v$};
+    \draw[thick] (0, 0) -- (5, 0);
+    \draw[thick, dashed] (5, 0) circle (1);
+    \draw[thick, fill=gray!20] (0, 0) circle (6);
+    \draw[thick, fill=gray!40] (0, 0) circle (5 + 1);
+    \draw[thick, fill=gray!60] (0, 0) circle (5 - 1);
+    \node at (3, 3) {\(u^2 + v^2 \leq 36\)};
+    \node at (3, -3) {\(16 \leq u^2 + v^2 \leq 36\)};
+\end{tikzpicture}
+
+The "hand" can now reach any point in the annulus defined by:
+
+\[
+16 \leq u^2 + v^2 \leq 36
+\]
+
+\textbf{c.} The "hand" can reach any point within the disk of radius 6.
+
+\[
+u^2 + v^2 \leq 36
+\]
+
+\begin{itemize}
+    \item \(u^2 + v^2 \leq 4\): The area reachable when the arm is fully folded.
+    \item \(4 \leq u^2 + v^2 \leq 16\): The area reachable with intermediate extensions.
+    \item \(16 \leq u^2 + v^2 \leq 36\): The area reachable with the arm fully extended or in intermediate locked configurations.
+\end{itemize}
+
+\begin{tikzpicture}[scale=0.5]
+    \draw[->] (-7, 0) -- (7, 0) node[right] {$u$};
+    \draw[->] (0, -7) -- (0, 7) node[above] {$v$};
+    \draw[thick, fill=gray!20] (0, 0) circle (6);
+    \draw[thick, fill=gray!40] (0, 0) circle (4);
+    \draw[thick, fill=gray!60] (0, 0) circle (2);
+    \node at (3, 3) {\(u^2 + v^2 \leq 36\)};
+    \node at (3, 0) {\(4 \leq u^2 + v^2 \leq 16\)};
+    \node at (3, -3) {\(u^2 + v^2 \leq 4\)};
+\end{tikzpicture}
+
+\newpage
+\subsection*{Problem 3}
+We will study the division of $f = x^3 - x^2y - x^2z + x$ by $f_1 = x^2y - z$ and $f_2 = xy - 1$.
+\\
+\\
+a. Compute using grlex order:
+\\
+\\
+$r1 =$ remainder of f on division by $(f_1, f_2)$.
+\\
+\\
+$r2 =$ remainder of f on division by $(f_2, f_1)$.
+\\
+\\
+Your results should be different. Where in the division algorithm did the difference occur? (You may need to do a few steps by hand here.)
+\\
+\\
+b. Is $r = r_1 - r_2$ in the ideal $\langle f_1, f_2 \rangle$? If so, find an explicit expression $r = Af_1 + Bf_2$. If
+not, say why not.
+\\
+\\
+c. Compute the remainder of r on division by $(f_1, f_2)$. Why could you have predicted your answer before doing the division?
+\\
+\\
+d. Find another polynomial $g \in f_1, f_2$ such that the remainder on division of $g$ by $(f_1, f_2)$ is nonzero. Hint: $(xy + 1) · f_2 = x^2y^2 - 1$, whereas $y · f_1 = x^2y^2 - yz$.
+\\
+\\
+e. Does the division algorithm give us a solution for the ideal membership problem for the ideal $f_1, f_2$? Explain your answer.
+\subsection*{Solution}
+\begin{enumerate}[label=\alph*.]
+    \item Compute the remainder of \( f \) on division by \( f_1 \):
+    \[
+    f = x^3 - x^2y - x^2z + x
+    \]
+    \[
+    f_1 = x^2y - z
+    \]
+    Then,
+    \[
+    (q1) = \frac{x^3 - x^2y - x^2z + x}{x^2y - z} = x - \frac{1}{x}
+    \]
+    Now, Multiply \( q_1 \) by \( f_1 \) and subtract from \( f \) to find the remainder \( r_1 \)
+    \[
+    r_1 = f - q_1 \times f_1
+    \]
+    \[
+    r_1 = (x^3 - x^2y - x^2z + x) - \left(x - \frac{1}{x}\right) \times (x^2y - z)
+    \]
+    \[
+    r_1 = (x^3 - x^2y - x^2z + x) - (x^3y - z - x + 1)
+    \]
+    \[
+    r_1 = -x^2y + x^2z - z + 1
+    \]
+    On the other hand,
+    \[
+    f = x^3 - x^2y - x^2z + x
+    \]
+    \[
+    f_2 = xy - 1
+    \]
+    Then,
+    \[
+    (q_2) = \frac{x^3 - x^2y - x^2z + x}{xy - 1} = x^2 - x
+    \]
+    Now, Multiply \( q_2 \) by \( f_2 \) and subtract from \( f \) to find the remainder \( r_2 \)
+    \[
+    r_2 = f - q_2 \times f_2
+    \]
+    \[
+    r_2 = (x^3 - x^2y - x^2z + x) - (x^2 - x)(xy - 1)
+    \]
+    \[
+    r_2 = (x^3 - x^2y - x^2z + x) - (x^3y - x^2)
+    \]
+    \[
+    r_2 = -x^2z + x
+    \]
+    So, the remainders are:
+    \[
+    r_1 = -x^2y + x^2z - z + 1
+    \]
+    \[
+    r_2 = -x^2z + x
+    \]
+    Since different quotients were used, the results differed. Thus, the order matters.
+    \newpage
+    \item Is $ r = r1 - r2 $ in the ideal $ (f_1, f_2) $?
+
+    To check if $ r = r_1 - r_2 $ is in the ideal $ (f_1, f_2) $, we need to express it as a linear combination of $ f_1 $ and $ f_2 $:
+    
+    Let $ r = r_1 - r_2 $:
+    
+    $$
+    \Rightarrow r = (-x^2y + x^2z - z + 1) - (-x^2z + x)
+    $$
+    $$
+    \Rightarrow r = -x^2y + x^2z - z + 1 + x^2z - x
+    $$
+    $$
+    \Rightarrow r = -x^2y - z + 1 - x
+    $$
+    
+    We need to find coefficients $ A $ and $ B $ such that:
+    
+    $$
+    r = A f_1 + B f_2
+    $$
+    
+    Comparing the terms, we get:
+    
+    $$
+    A = -1
+    $$
+    $$
+    B = -1
+    $$
+    
+    So, $ r $ can be expressed as a linear combination of $ f1 $ and $ f2 $:
+    
+    $$
+    \Rightarrow r = -f_1 - f_2
+    $$
+
+    \newpage
+    \item Compute the remainder of \( r \) on division by \( (f_1, f_2) \)
+
+    Now, let's compute the remainder of \( r \) on division by \( (f_1, f_2) \). Then, Divide \( r \) by \( f_1 \):
+    
+    \[
+    \Rightarrow r = -x^2y - z + 1 - x
+    \]
+    \[
+    \Rightarrow f_1 = x^2y - z
+    \]
+    
+    And we get
+    
+    \[
+    (q3) = \frac{-x^2y - z + 1 - x}{x^2y - z} = -1 - \frac{1}{x^2}
+    \]
+    
+    Now, Multiply \( q_3 \) by \( f_1 \) and subtract from \( r \) to find the remainder \( r_3 \)
+    
+    \[
+    \Rightarrow r_3 = r - q_3 \times f_1
+    \]
+    \[
+    \Rightarrow r_3 = (-x^2y - z + 1 - x) + \left(x^2y - z + \left(\frac{1}{x^2}\right)(x^2y - z)\right)
+    \]
+    \[
+    \Rightarrow r_3 = -x - \frac{z}{x^2} + 1 - x
+    \]
+
+    Now, let us explain why this result could have been anticipated even before performing the division. 
+    The \textbf{division algorithm for polynomials} guarantees that when a polynomial is divided by another, 
+    the remainder has a strictly lower degree than the divisor.
+    
+    In this case, the divisors \( f_1 \) and \( f_2 \) both have lower degrees than the dividend \( f \). 
+    Therefore, we can predict that the remainder \( r \) obtained by dividing \( f \) by \( (f_1, f_2) \) 
+    will also have a degree lower than that of \( f \).
+    
+    In other words, the remainder \( r \) will be a polynomial of degree less than \( 2 \) 
+    in the variables \( x \) and \( y \), and of degree less than \( 1 \) in the variable \( z \).
+
+    \newpage
+    \item Find another polynomial \( g \in (f_1, f_2) \) such that the remainder on division of \( g \) by \( (f_1, f_2) \) is nonzero:
+
+    Let's find such a polynomial \( g \):
+    
+    We know that \( f_1 = x^2y - z \) and \( f_2 = xy - 1 \). Let's consider the polynomial \( g \) as follows:
+    
+    \[
+    \Rightarrow g = x^2y^2 - zy
+    \]
+    
+    Now, let's compute the remainder of \( g \) on division by \( (f_1, f_2) \). Divide \( g \) by \( f_1 \)
+    
+    \[
+    \Rightarrow g = x^2y^2 - zy
+    \]
+    \[
+    \Rightarrow f_1 = x^2y - z
+    \]
+    
+    And we get
+    
+    \[
+    (q_4) = \frac{x^2y^2 - zy}{x^2y - z} = xy
+    \]
+    
+    Multiply \( q_4 \) by \( f_1 \) and subtract from \( g \) to find the remainder \( r_4 \)
+    
+    \[
+    \Rightarrow r_4 = g - q4 \times f1
+    \]
+    \[
+    \Rightarrow r_4 = (x^2y^2 - zy) - xy \times (x^2y - z)
+    \]
+    \[
+    \Rightarrow r_4 = (x^2y^2 - zy) - (x^3y^2 - xyz)
+    \]
+    \[
+    \Rightarrow r_4 = -xyz + zy
+    \]
+
+    \newpage
+    \item Does the division algorithm give us a solution for the ideal membership problem for the ideal $\langle f_1, f_2 \rangle$?
+
+    The standard division algorithm does not solve the ideal membership problem for the ideal $\langle f_1, f_2 \rangle$. This is because the problem asks whether a given polynomial belongs to the ideal, whereas the division algorithm merely computes remainders when dividing by the generators. It does not, by itself, provide a reliable criterion for determining membership in the ideal.
+\end{enumerate}
+
+\newpage
+\subsection*{Problem 4}
+Let \( I = \langle x^\alpha \mid \alpha \in A \rangle \) be a monomial ideal, and assume that we have a finite basis
+\[
+I = \langle x^{\beta(1)}, \ldots, x^{\beta(s)} \rangle.
+\]
+In the proof of Dickson's Lemma, we observed that each \( x^{\beta(i)} \) is divisible by \( x^{\alpha(i)} \) for some \( \alpha(i) \in A \). Prove that
+\[
+I = \langle x^{\alpha(1)}, \ldots, x^{\alpha(s)} \rangle.
+\]
+\subsection*{Proof}
+We need to prove \( I = \langle x^{\alpha(1)}, \ldots, x^{\alpha(s)} \rangle \)
+\\
+\\
+First, we are going to prove \( \langle x^{\alpha(1)}, \ldots, x^{\alpha(s)} \rangle \subseteq I \)
+\\
+\\
+Since \( \alpha(i) \in A \) for each \( i \in \{1, \ldots, s\} \), by definition of \( I = \langle x^{\alpha} \mid \alpha \in A \rangle \), we have \( x^{\alpha(i)} \in I \) for each \( i \).
+\\
+\\
+Therefore, \( \langle x^{\alpha(1)}, \ldots, x^{\alpha(s)} \rangle \subseteq I \).
+\\
+\\
+Now, we want to prove \( I \subseteq \langle x^{\alpha(1)}, \ldots, x^{\alpha(s)} \rangle \)
+\\
+\\
+We know that \( I = \langle x^{\beta(1)}, \ldots, x^{\beta(s)} \rangle \).
+\\
+\\
+For each \( i \in \{1, \ldots, s\} \), since \( x^{\beta(i)} \) is divisible by \( x^{\alpha(i)} \), we can write:
+\[ x^{\beta(i)} = x^{\alpha(i)} \cdot x^{\gamma(i)} \]
+for some \( \gamma(i) \in \mathbb{N}^n \) (assuming we're working in \( n \) variables).
+\\
+\\
+Now, any element \( f \in I \) can be written as
+\[ f = \sum_{i=1}^{s} h_i \cdot x^{\beta(i)} \]
+where \( h_i \) are polynomials.
+\\
+\\
+Substituting our expression for \( x^{\beta(i)} \)
+\[ f = \sum_{i=1}^{s} h_i \cdot x^{\alpha(i)} \cdot x^{\gamma(i)} = \sum_{i=1}^{s} (h_i \cdot x^{\gamma(i)}) \cdot x^{\alpha(i)} \]
+\\
+\\
+This shows that \( f \in \langle x^{\alpha(1)}, \ldots, x^{\alpha(s)} \rangle \).
+\\
+\\
+Therefore, \( I \subseteq \langle x^{\alpha(1)}, \ldots, x^{\alpha(s)} \rangle \).
+\\
+\\
+Finally, we have both inclusions
+\( \langle x^{\alpha(1)}, \ldots, x^{\alpha(s)} \rangle \subseteq I \)
+\( I \subseteq \langle x^{\alpha(1)}, \ldots, x^{\alpha(s)} \rangle \)
+\\
+\\
+Therefore:
+\[ I = \langle x^{\alpha(1)}, \ldots, x^{\alpha(s)} \rangle \]
+\\
+\\
+This completes the proof.
+
+\end{document}

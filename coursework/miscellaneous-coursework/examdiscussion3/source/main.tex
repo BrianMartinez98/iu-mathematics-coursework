@@ -1,0 +1,40 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+
+\begin{document}
+
+\section*{Proof that \(I = \langle x^2 - 4xy + 4y^2, 2xy - 4y^2 \rangle\) is not a Radical Ideal}
+
+Let \(I = \langle f_1, f_2 \rangle\) where \(f_1 = x^2 - 4xy + 4y^2\) and \(f_2 = 2xy - 4y^2\).
+We prove \(I\) is not radical by finding \(h\) such that \(h^m \in I\) but \(h \notin I\).
+
+Observe that \(f_1\) is a perfect square:
+\[
+f_1 = x^2 - 4xy + 4y^2 = (x - 2y)^2
+\]
+Let \(h = x - 2y\) and \(m = 2\).
+Since \(f_1\) is a generator of \(I\):
+\[
+h^2 = f_1 \in I
+\]
+
+Assume, for contradiction, that \(h \in I\). Then \(h\) can be written as \(h = g_1 f_1 + g_2 f_2\).
+\[
+x - 2y = g_1(x - 2y)^2 + g_2(2xy - 4y^2)
+\]
+We compare the total degree:
+\(\text{deg}(h) = 1\).
+\(\text{deg}(f_1) = 2\) and \(\text{deg}(f_2) = 2\).
+Since \(\text{deg}(g_1 f_1) \ge 2\) and \(\text{deg}(g_2 f_2) \ge 2\), the right-hand side must have a degree of at least \(2\) (unless \(g_1=g_2=0\)).
+The equation requires \(\text{deg}(\text{LHS}) = \text{deg}(\text{RHS})\), meaning \(1 \ge 2\), which is impossible for polynomials. The only way to make the equation consistent is if \(g_1=g_2=0\).
+If \(g_1=g_2=0\), then \(x - 2y = 0\), which is false.
+Thus, the assumption \(h \in I\) is false.
+\[
+h = x - 2y \notin I
+\]
+
+Since \(h^2 \in I\) and \(h \notin I\), the ideal \(I\) is not a radical ideal.
+
+\end{document}

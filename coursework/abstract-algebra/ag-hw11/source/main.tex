@@ -1,0 +1,125 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{HW11}
+\author{Brian Martínez}
+\date{Nov 2025}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+In \(\mathbb{Q}[x, y]\), show that
+\[
+\langle (x+y)^4(x^2+y)^2(x-5y) \rangle \cap \langle (x+y)(x^2+y)^3(x+3y) \rangle = \langle (x+y)^4(x^2+y)^3(x-5y)(x+3y) \rangle.
+\]
+\subsection*{Solution:}
+
+We want to find the intersection of the ideals \(\langle (x+y)^4(x^2+y)^2(x-5y) \rangle\) and \(\langle (x+y)(x^2+y)^3(x+3y) \rangle\).
+
+\medskip
+
+Let \(f = (x+y)^4(x^2+y)^2(x-5y)\) and \(g = (x+y)(x^2+y)^3(x+3y)\).
+\\
+\\
+To find \(\langle f \rangle \cap \langle g \rangle\), we use Proposition 4.3-13, which states that \(\langle f \rangle \cap \langle g \rangle = \langle \text{lcm}(f, g) \rangle\).
+
+\medskip
+
+The least common multiple (LCM) of \(f\) and \(g\) is obtained by taking the highest power of each irreducible factor present in \(f\) and \(g\):
+\\
+\\
+- For the factor \((x+y)\): The highest power is \((x+y)^4\) (from \(f\)).
+\\
+\\
+- For the factor \((x^2+y)\): The highest power is \((x^2+y)^3\) (from \(g\)).
+\\
+\\
+- For the factor \((x-5y)\): It appears only in \(f\).
+\\
+\\
+- For the factor \((x+3y)\): It appears only in \(g\).
+\\
+\\
+Thus, the LCM of \(f\) and \(g\) is:
+\[
+\text{lcm}(f, g) = (x+y)^4(x^2+y)^3(x-5y)(x+3y).
+\]
+By Proposition 4.3-13, we have:
+\[
+\langle (x+y)^4(x^2+y)^2(x-5y) \rangle \cap \langle (x+y)(x^2+y)^3(x+3y) \rangle = \langle (x+y)^4(x^2+y)^3(x-5y)(x+3y) \rangle. \blacksquare
+\]
+
+\newpage
+\section*{Problem 2}
+Let \(I\) and \(J\) be ideals in \(k[x_1, \ldots, x_n]\).
+Show that if \(I\) is radical, then \(I:J\) is radical and
+\[
+I:J = I:\sqrt{J} = I:J^\infty.
+\]
+\section*{Proof}
+By Definition 4.4-5, the colon ideal is
+\[
+I:J = \{ f \in k[x_1,\ldots,x_n] \mid f g \in I \text{ for all } g \in J \}.
+\]
+Assume \(f^n \in I:J\). Then \(f^n g \in I\) for all \(g \in J\).
+Since \(J\) is an ideal, \(g^{n-1} \in J\), so
+\[
+f^n g^n = (f^n g) g^{n-1} \in I.
+\]
+Hence \((fg)^n \in I\). Because \(I\) is radical, it follows that \(fg \in I\) for all \(g \in J\),
+and therefore \(f \in I:J\). Thus \(I:J\) is radical.
+
+\medskip
+
+Since \(J \subseteq \sqrt{J}\), clearly \(I:\sqrt{J} \subseteq I:J\).
+For the reverse inclusion, let \(f \in I:J\) and \(h \in \sqrt{J}\),
+so there exists \(m>0\) with \(h^m \in J\).
+Then \(f h^m \in I\), hence
+\[
+(fh)^m = f^m h^m = f^{m-1}(f h^m) \in I.
+\]
+Since \(I\) is radical, \(fh \in I\). Thus \(f \in I:\sqrt{J}\),
+showing \(I:J \subseteq I:\sqrt{J}\). Hence
+\[
+I:J = I:\sqrt{J}.
+\]
+
+\medskip
+
+By Definition 4.4-8, the saturation is
+\[
+I:J^\infty = \{ f \mid \forall g \in J,\ \exists N\ge0\ \text{such that } f g^N \in I \}.
+\]
+Proposition 4.4-9(1) states that \(I \subseteq I:J \subseteq I:J^\infty\),
+and Proposition 4.4-9(3) gives that
+\[
+\sqrt{I:J^\infty} = \sqrt{I}:J.
+\]
+Since \(I\) is radical, \(\sqrt{I} = I\), and hence
+\[
+\sqrt{I:J^\infty} = I:J.
+\]
+But Step 1 already established that \(I:J\) is radical, so taking radicals has no effect:
+\[
+I:J^\infty = I:J.
+\]
+
+\medskip
+
+Therefore
+\[
+I:J = I:\sqrt{J} = I:J^\infty.
+\]
+
+\(\blacksquare\)
+
+
+\end{document}

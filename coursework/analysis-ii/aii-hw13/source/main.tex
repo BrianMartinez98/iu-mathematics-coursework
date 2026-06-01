@@ -1,0 +1,387 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{HW13}
+\author{Brian Martínez}
+\date{April 2026}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+The Vitali Covering Lemma requires that the intervals are non-degenerate.
+Construct a set \(E\) and a family of intervals which need not be non-degenerate, yet meet all other conditions to cover \(E\) in the sense of Vitali, and for which the statement of the Vitali Covering Lemma fails.
+\subsection*{Proof}
+Let
+\[
+E=[0,1]
+\]
+and define the family of intervals
+\[
+\mathcal{F}=\{[x,x] : x\in E\}.
+\]
+Each interval in \(\mathcal{F}\) is closed and bounded, but each one is degenerate, since
+\[
+\ell([x,x])=0.
+\]
+We now check that \(\mathcal{F}\) covers \(E\) in the sense of Vitali, except for the non-degeneracy condition. Let \(x\in E\) and let \(\varepsilon>0\). Then the interval
+\[
+[x,x]\in \mathcal{F}
+\]
+contains \(x\), and
+\[
+\ell([x,x])=0<\varepsilon.
+\]
+Therefore, \(\mathcal{F}\) satisfies the Vitali covering condition for \(E\), except that the intervals are allowed to be degenerate.
+\\
+\\
+However, the conclusion of the Vitali Covering Lemma fails. Indeed, any finite disjoint subcollection of \(\mathcal{F}\) has the form
+\[
+\{[x_1,x_1], [x_2,x_2], \dots, [x_n,x_n]\},
+\]
+where \(x_1,\dots,x_n\in E\). Its union is a finite set:
+\[
+\bigcup_{k=1}^{n} [x_k,x_k]=\{x_1,\dots,x_n\}.
+\]
+Hence
+\[
+E\setminus \bigcup_{k=1}^{n} [x_k,x_k]
+=
+[0,1]\setminus \{x_1,\dots,x_n\}.
+\]
+Removing finitely many points from \([0,1]\) does not change its outer measure, so
+\[
+m^*\left(E\setminus \bigcup_{k=1}^{n} [x_k,x_k]\right)=1.
+\]
+Now choose, for example, \(\varepsilon=\frac{1}{2}\). Then no finite disjoint subcollection of \(\mathcal{F}\) can satisfy
+\[
+m^*\left(E\setminus \bigcup_{k=1}^{n} I_k\right)<\varepsilon.
+\]
+Therefore, the conclusion of the Vitali Covering Lemma fails.
+\\
+\\
+Thus, the non-degeneracy assumption is necessary.
+
+\newpage
+\subsection*{Problem 2}
+Consider the Dirichlet function \(f:[0,1]\to \mathbb{R}\) given by
+\[
+f(x)=
+\begin{cases}
+1, & \text{if } x \text{ is rational},\\
+0, & \text{if } x \text{ is irrational}.
+\end{cases}
+\]
+Let \(x\in (0,1)\). Compute \(\overline{D}f(x)\) and \(\underline{D}f(x)\).
+\subsection*{Proof}
+Recall that
+\[
+\overline{D}f(x)
+=
+\lim_{h\to 0^+}
+\sup
+\left\{
+\frac{f(x+t)-f(x)}{t}: 0<|t|\le h
+\right\},
+\]
+and
+\[
+\underline{D}f(x)
+=
+\lim_{h\to 0^+}
+\inf
+\left\{
+\frac{f(x+t)-f(x)}{t}: 0<|t|\le h
+\right\}.
+\]
+\\
+\\
+We consider two cases.
+\\
+\\
+\textbf{Case 1: \(x\in \mathbb{Q}\).}
+\\
+\\
+Then \(f(x)=1\). Hence
+\[
+\frac{f(x+t)-f(x)}{t}
+=
+\frac{f(x+t)-1}{t}.
+\]
+Because the rationals and irrationals are both dense in \(\mathbb{R}\), for every \(h>0\) there are values of \(t\) with \(0<|t|\le h\) such that \(x+t\) is rational, and there are also values of \(t\) such that \(x+t\) is irrational.
+\\
+\\
+If \(x+t\) is rational, then
+\[
+\frac{f(x+t)-1}{t}
+=
+\frac{1-1}{t}
+=
+0.
+\]
+If \(x+t\) is irrational, then
+\[
+\frac{f(x+t)-1}{t}
+=
+\frac{0-1}{t}
+=
+-\frac{1}{t}.
+\]
+For negative values of \(t\) arbitrarily close to \(0\), the quantity \(-1/t\) becomes arbitrarily large and positive. Therefore,
+\[
+\sup
+\left\{
+\frac{f(x+t)-f(x)}{t}: 0<|t|\le h
+\right\}
+=
++\infty.
+\]
+For positive values of \(t\) arbitrarily close to \(0\), the quantity \(-1/t\) becomes arbitrarily large and negative. Therefore,
+\[
+\inf
+\left\{
+\frac{f(x+t)-f(x)}{t}: 0<|t|\le h
+\right\}
+=
+-\infty.
+\]
+Thus,
+\[
+\overline{D}f(x)=+\infty
+\]
+and
+\[
+\underline{D}f(x)=-\infty.
+\]
+\\
+\\
+\textbf{Case 2: \(x\notin \mathbb{Q}\).}
+\\
+\\
+Then \(f(x)=0\). Hence
+\[
+\frac{f(x+t)-f(x)}{t}
+=
+\frac{f(x+t)}{t}.
+\]
+Again, since the rationals and irrationals are dense in \(\mathbb{R}\), for every \(h>0\) there are values of \(t\) with \(0<|t|\le h\) such that \(x+t\) is rational, and there are also values of \(t\) such that \(x+t\) is irrational.
+\\
+\\
+If \(x+t\) is irrational, then
+\[
+\frac{f(x+t)}{t}
+=
+\frac{0}{t}
+=
+0.
+\]
+If \(x+t\) is rational, then
+\[
+\frac{f(x+t)}{t}
+=
+\frac{1}{t}.
+\]
+For positive values of \(t\) arbitrarily close to \(0\), the quantity \(1/t\) becomes arbitrarily large and positive. Therefore,
+\[
+\sup
+\left\{
+\frac{f(x+t)-f(x)}{t}: 0<|t|\le h
+\right\}
+=
++\infty.
+\]
+For negative values of \(t\) arbitrarily close to \(0\), the quantity \(1/t\) becomes arbitrarily large and negative. Therefore,
+\[
+\inf
+\left\{
+\frac{f(x+t)-f(x)}{t}: 0<|t|\le h
+\right\}
+=
+-\infty.
+\]
+Thus,
+\[
+\overline{D}f(x)=+\infty
+\]
+and
+\[
+\underline{D}f(x)=-\infty.
+\]
+Therefore, for every \(x\in (0,1)\),
+\[
+\boxed{\overline{D}f(x)=+\infty}
+\]
+and
+\[
+\boxed{\underline{D}f(x)=-\infty}.
+\]
+
+\newpage
+\subsection*{Problem 3}
+In the lectures, we proved Lebesgue's Theorem for increasing functions on a bounded interval \((a,b)\). Prove a generalization of the theorem by showing that:
+
+\begin{enumerate}
+    \item[(a)] The interval \((a,b)\) may be an unbounded interval.
+    \item[(b)] The theorem also holds for decreasing functions.
+\end{enumerate}
+\subsection*{Proof}
+Recall Lebesgue's Theorem:
+\\
+\\
+If \(f\) is monotone on an open interval \((a,b)\), then \(f\) is differentiable almost everywhere on \((a,b)\).
+\\
+\\
+In the lectures, this theorem was first proved for increasing functions on bounded open intervals. We now show how to extend the result.
+\subsection*{Part (a): The interval may be unbounded}
+Assume first that \(f\) is increasing on an unbounded open interval. We consider three cases.
+\\
+\\
+\textbf{Case 1: \((a,b)=(a,\infty)\), where \(a\in \mathbb{R}\).}
+\\
+\\
+We can write
+\[
+(a,\infty)=\bigcup_{n=1}^{\infty} (a,a+n).
+\]
+On each bounded interval \((a,a+n)\), the function \(f\) is increasing. Therefore, by the bounded-interval version of Lebesgue's Theorem, \(f\) is differentiable almost everywhere on \((a,a+n)\).
+\\
+\\
+Let
+\[
+N_n=\{x\in (a,a+n): f \text{ is not differentiable at } x\}.
+\]
+Then
+\[
+m(N_n)=0
+\]
+for each \(n\in \mathbb{N}\).
+\\
+\\
+The set of points in \((a,\infty)\) where \(f\) is not differentiable is contained in
+\[
+\bigcup_{n=1}^{\infty} N_n.
+\]
+Since a countable union of sets of measure zero has measure zero,
+\[
+m\left(\bigcup_{n=1}^{\infty} N_n\right)=0.
+\]
+Therefore, \(f\) is differentiable almost everywhere on \((a,\infty)\).
+\\
+\\
+\textbf{Case 2: \((a,b)=(-\infty,b)\), where \(b\in \mathbb{R}\).}
+\\
+\\
+We can write
+\[
+(-\infty,b)=\bigcup_{n=1}^{\infty} (b-n,b).
+\]
+On each bounded interval \((b-n,b)\), the function \(f\) is increasing. Therefore, by the bounded-interval version of Lebesgue's Theorem, \(f\) is differentiable almost everywhere on \((b-n,b)\).
+\\
+\\
+Let
+\[
+N_n=\{x\in (b-n,b): f \text{ is not differentiable at } x\}.
+\]
+Then
+\[
+m(N_n)=0
+\]
+for each \(n\in \mathbb{N}\).
+\\
+\\
+The set of points in \((-\infty,b)\) where \(f\) is not differentiable is contained in
+\[
+\bigcup_{n=1}^{\infty} N_n.
+\]
+Since countable unions of null sets are null,
+\[
+m\left(\bigcup_{n=1}^{\infty} N_n\right)=0.
+\]
+Therefore, \(f\) is differentiable almost everywhere on \((-\infty,b)\).
+\\
+\\
+\textbf{Case 3: \((a,b)=(-\infty,\infty)\).}
+\\
+\\
+We can write
+\[
+(-\infty,\infty)=\bigcup_{n=1}^{\infty} (-n,n).
+\]
+On each bounded interval \((-n,n)\), the function \(f\) is increasing. Therefore, by the bounded-interval version of Lebesgue's Theorem, \(f\) is differentiable almost everywhere on \((-n,n)\).
+\\
+\\
+Let
+\[
+N_n=\{x\in (-n,n): f \text{ is not differentiable at } x\}.
+\]
+Then
+\[
+m(N_n)=0
+\]
+for each \(n\in \mathbb{N}\).
+\\
+\\
+The set of points in \(\mathbb{R}\) where \(f\) is not differentiable is contained in
+\[
+\bigcup_{n=1}^{\infty} N_n.
+\]
+Thus,
+\[
+m\left(\bigcup_{n=1}^{\infty} N_n\right)=0.
+\]
+Therefore, \(f\) is differentiable almost everywhere on \(\mathbb{R}\).
+\\
+\\
+Hence, Lebesgue's Theorem holds for increasing functions on unbounded open intervals.
+\subsection*{Part (b): The theorem also holds for decreasing functions}
+Now suppose that \(f\) is decreasing on an open interval \((a,b)\). Define
+\[
+g=-f.
+\]
+Then \(g\) is increasing on \((a,b)\). Indeed, if \(x<y\), then since \(f\) is decreasing,
+\[
+f(x)\ge f(y).
+\]
+Multiplying by \(-1\), we get
+\[
+-f(x)\le -f(y),
+\]
+so
+\[
+g(x)\le g(y).
+\]
+Thus, \(g\) is increasing.
+\\
+\\
+By the increasing case of Lebesgue's Theorem, \(g\) is differentiable almost everywhere on \((a,b)\). Therefore, there exists a set \(N\subset (a,b)\) with
+\[
+m(N)=0
+\]
+such that \(g\) is differentiable at every point \(x\in (a,b)\setminus N\).
+\\
+\\
+For every \(x\in (a,b)\setminus N\), since \(g=-f\), we have
+\[
+g'(x)=(-f)'(x)=-f'(x),
+\]
+whenever the derivative exists. Therefore, if \(g\) is differentiable at \(x\), then \(f\) is also differentiable at \(x\), and
+\[
+f'(x)=-g'(x).
+\]
+Hence \(f\) is differentiable at every point of \((a,b)\setminus N\).
+\\
+\\
+Since \(m(N)=0\), it follows that \(f\) is differentiable almost everywhere on \((a,b)\).
+\\
+\\
+Therefore, Lebesgue's Theorem also holds for decreasing functions.
+
+\end{document}

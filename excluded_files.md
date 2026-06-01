@@ -1,0 +1,24 @@
+# Excluded files
+
+- `BlankDoc.zip` - empty placeholder file
+- `BrianMartinezFullCredit.zip` - placeholder/non-coursework file
+- `Discussions.zip` - empty source file
+- `HW7 MA2 (Copy).zip` - duplicate copy
+- `NoRevision.zip` - placeholder/non-coursework file
+- `Possible posts.zip` - not coursework
+- `PowerPoint.zip` - presentation notes, not coursework archive
+- `Project Real Analysis (Copy).zip` - duplicate copy
+- `Research_4.zip` - research draft replaced by final paper
+- `Research_5.zip` - research draft replaced by final paper
+- `Research_6.zip` - research draft replaced by final paper
+- `Research_7.zip` - research draft replaced by final paper
+- `Research_Trash.zip` - trash/draft file
+- `Structures and Properties of Integral Domains.zip` - separate final research-paper repository
+- `TOPO - Final_Project_V1.zip` - older duplicate version
+- `Test II.zip` - test/draft file
+- `Test III.zip` - test/draft file
+- `Test.zip` - test/draft file
+- `Test2.zip` - test/draft file
+- `Test3.zip` - test/draft file
+- `Test4.zip` - test/draft file
+- `test.zip` - test/draft file

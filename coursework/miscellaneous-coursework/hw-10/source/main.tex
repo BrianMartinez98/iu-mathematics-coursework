@@ -1,0 +1,321 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+
+\title{HW 10}
+\author{Brian Martínez}
+\date{October 2023}
+
+\begin{document}
+
+\maketitle
+
+\section{\textit{Section 3.2}}
+\subsection*{Problem 1. h}
+Indicate which of the following relations on the given sets are reflexive on the given set, which are symmetric, and which are transitive.
+\\
+\\
+\(\{(x, y) \in \mathbb{Z} X \mathbb{Z}: x + y = 10\}\)
+\\
+\\
+(i) The relation is reflexive if and only if every element is related with itself.
+\\
+\\
+Therefore, for every \(x\), \(x\) must be related to \(x\), but it is not the case.
+\\
+\\
+Just \(x = 5\) satifies the property. If we take, for example, \(x = 2\), then \(2 + 2 \neq 10\). 
+\\
+\\
+(ii) This relation is actually symmetric because for every \((x, y)\), \(yRx\).
+\subsection*{Proof:}
+Assume \((x, y) \in R\), that means \(x + y = 10\). Since addition is commutative on \(\mathbb{Z}\), \(y + x = 10\) as well. Therefore, \((y, x) \in R\). 
+\\
+\\
+(iii) Finally, this relation is not transitive. 
+\subsection*{Proof:}
+We are going to proceed by counterexample.
+\\
+\\
+Suppose \((2, 8)\) and \((8, 2)\) are in \(R\). 
+\\
+\\
+That means, \(2 + 8 = 10\) and \(8 + 2 = 10\), but it is clear that \(2 + 2 \neq 10\).
+\\
+\\
+Therefore, \((2, 2) \notin R\)
+
+\newpage
+\subsection*{Problem 4. c}
+The properties of reflexivity, symmetry, and transitivity are related to the identity relation and the operations of inversion and composition. Prove that \(R\) is transitive if and only if \(R \circ R \subseteq R\).
+\subsection*{Proof:}
+Let \(S\) be a set such that \(S = \{x_1, x_2, \dots, x_n\}\). Now, let \(R\) be a transitive relation over \(S\). 
+\\
+\\
+Now, let \(\{(x, y), (y, z), (x, z)\} \subseteq R\).
+\\
+\\
+Then \(x(R \circ R)z\) if and only if \((x, z) \in R \circ R\)
+\\
+\\
+Therefore, \(R\circ R \subseteq R\).
+\\
+\\
+Now, we need to prove the other direction.
+\\
+\\
+Assume \(R\circ R \subseteq R\).
+\\
+\\
+Let \((x, z) \in R\circ R\). Then \((x, z) \in R\).
+\\
+\\
+Then, there exists an \(y \in S\), such that \((x, y) \in R\) and \((y, z) \in R\).
+\\
+\\
+Therefore, \(\{(x, y), (y, z), (x, z)\} \subseteq R\) and \(R\) is transitive.
+ \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 6. a}
+For each of the following, prove that the relation is an equivalence relation. Then give information about the equivalence classes as specified. 
+\\
+\\
+The relation \(S\) on \(\mathbb{R}\) given by \(xSy\) iff \(x - y \in \mathbb{Q}\). Give the equivalence class of \(0\); \(\sqrt{2}\).
+\subsection*{Proof:}
+i) First, for every \(x\) in \(S\) it holds that \(xSx\) since \(x - x = 0 \in \mathbb{Q}\).
+\\
+\\
+ii) For symmetry, suppose that \(xSy\).
+\\
+\\
+That means \(x - y \in \mathbb{Q}\).
+\\
+\\
+Now, consider \(ySx\) if and only if \(y - x = -(x - y) \in \mathbb{Q}\), that is true because it is just a change on the sign.
+\\
+\\
+iii) Finally, Assume that \(xSy\) and \(ySz\). Since \(\mathbb{Q}\) is close under addition,
+\\
+\((x - y)+(y - z) = x - z\in \mathbb{Q}\).
+\\
+\\
+Since the three properties holds, \(S\) is an equivalence relation. \(\blacksquare\)
+\\
+\\
+b) The equivalence class of \(0\) consists of all real numbers \(x\) such that \(x - 0\) is a rational number. Therefore, \(\overline{0} = \mathbb{Q}\).
+\\
+\\
+On the other hand, the equivalence class of \(\sqrt{2}\) is the set of all real numbers such that \(\sqrt{2} - x \in \mathbb{Q}\). Therefore, \(\overline{\sqrt{2}} = \{x \in \mathbb{R} : \sqrt{2} - x  \in \mathbb{Q}\}\). This set contains all real numbers that can be expressed as  \(\sqrt{2} + q\). Hence, the equivalence class can be represented as \(\overline{\sqrt{2}} = \{\sqrt{2} + q : q \in \mathbb{Q}\}\).
+\(\blacksquare\)
+
+\newpage
+\subsection*{Problem 8. b}
+Does the following digraph represent a relation that is transitive?
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{digraph.png}
+    \caption{Enter Caption}
+    \label{fig:enter-label}
+\end{figure}
+\subsection*{Proof:}
+We are going to proceed by counterexample. Consider \(1R2\) and \(2R3\), then it should be \(1R3\) and there would be an arrow between \(1\) and \(3\), but is not the case. Therefore, This digraph does not represent a transitive relation since there is no direct edge from vertices. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 9. b}
+Determine the equivalence class for the relation:
+\\
+\\
+Congruence modulo \(8\).
+\\
+\\
+It would be \(\mathbb{Z_8} = \{\overline{0}, \overline{1}, \overline{2}, \overline{3}, \overline{4}, \overline{5}, \overline{6}, \overline{7}\}\). \(\blacksquare\)
+\\
+\\
+Where,
+\\
+\\
+\(\overline{0} = \{\ldots, -8, 0, 8, 16, \ldots\}\)
+\\
+\\
+\(\overline{1} = \{\ldots, -9, -1, 1, 9, 17, \ldots\}\)
+\\
+\\
+\(\overline{2} = \{\ldots, -10, -2, 2, 10, 18, \ldots\}\)
+\\
+\\
+\(\overline{3} = \{\ldots, -11, -3, 3, 11, 19, \ldots\}\)
+\\
+\\
+\(\overline{4} = \{\ldots, -12, -4, 4, 12, 20, \ldots\}\)
+\\
+\\
+\(\overline{5} = \{\ldots, -13, -5, 5, 13, 21, \ldots\}\)
+\\
+\\
+\(\overline{6} = \{\ldots, -14, -6, 6, 14, 22, \ldots\}\)
+\\
+\\
+\(\overline{7} = \{\ldots, -15, -7, 7, 15, 23, \ldots\}\)
+
+\newpage
+\subsection*{Problem 12. e}
+Prove if \(\overline{x} \cap \overline{y} \neq \emptyset\), then \(\overline{x} = \overline{y}\).
+\subsection*{Proof:}
+Since \(\overline{x} \cap \overline{y} \neq \emptyset\), then there is \(a \in \overline{x} \cap \overline{y}\).
+\\
+\\
+Therefore, \(a \in \overline{x}\) and \(a \in \overline{y}\). That means, \(a \equiv x\mod m\) and \(a \equiv y \mod m\).
+\\
+\\
+Since congruence is a transitive and symmetry relation, \(x \equiv y \mod m\).
+\\
+\\
+Therefore, we have that if \(\overline{x} \cap \overline{y} \neq \emptyset\), then \(x = y\) (mod \(m\)).
+\\
+\\
+Now, we want to prove if \(x = y\) (mod \(m\)), then \(\overline{x} = \overline{y}\).
+\\
+\\
+We are going to proceed by contradiction.
+\\
+\\
+Assume \(x = y\)(mod m) and \(\overline{x} \neq \overline{y}\).
+\\
+\\
+Consider \(a \in \overline{x}\). Hence, \(a \equiv x\mod m\).
+\\
+\\
+Since the congruence has the transitive property, it must be the case \(a \equiv y \mod m\).
+\\
+\\
+Therefore, for all \(a \in \overline{x}\), \(a \in \overline{y}\), Hence, \(\overline{x} \subseteq \overline{y}\). 
+\\
+\\
+By a similar argument and without loss of generality, we can conclude that \(\overline{y} \subseteq \overline{x}\), then \(\overline{y} = \overline{x}\). But that contradicts our assumption. Therefore, the assumption is wrong and if \(x = y\) (mod \(m\)), then \(\overline{x} = \overline{y}\).
+\\
+\\
+Finally, putting everything together,
+\\
+\\
+if \(\overline{x} \cap \overline{y} \neq \emptyset\), then \(\overline{x} = \overline{y}\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 12. f}
+Prove if \(\overline{x} \cap \overline{y} = \emptyset\), then \(\overline{x} \neq \overline{y}\).
+\subsection*{Proof:}
+We are going to proceed by contraposition. Thus, we have,
+\\
+\\
+if \(\overline{x} = \overline{y}\), then \(\overline{x} \cap \overline{y} \neq \emptyset\).
+\\
+\\
+Assume that \(\overline{x} = \overline{y}\).
+\\
+\\
+Therefore, if some \(a \in \overline{x}\), then \(a \in \overline{y}\).
+\\
+\\
+That means that \(\overline{x} \cap \overline{y}\) is at least \(\{a\}\).
+\\
+\\
+Hence, \(\overline{x} \cap \overline{y} \neq \emptyset\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 15}
+Suppose that \(R\) and \(S\) are equivalence relations on a set \(A\). Prove that \(R \cap S\) is an equivalence relation on \(A\).
+\subsection*{Proof:}
+
+Suppose that \(R\) and \(S\) are equivalence relations on a set \(A\). We will prove that \(R \cap S\) is an equivalence relation on \(A\).
+\\
+\\
+1. \textbf{Reflexivity:} For all \(a \in A\), \((a, a)\) is in \(R\) (since \(R\) is an equivalence relation) and \((a, a)\) is in \(S\) (since \(S\) is an equivalence relation). Therefore, \((a, a)\) is in \(R \cap S\), demonstrating reflexivity.
+\\
+\\
+2. \textbf{Symmetry:} If \((a, b)\) is in \(R \cap S\), it means \((a, b)\) is in both \(R\) and \(S\). Since \(R\) and \(S\) are equivalence relations, \((b, a)\) is in both \(R\) and \(S\) as well. Hence, \((b, a)\) is in \(R \cap S\), proving symmetry.
+\\
+\\
+3. \textbf{Transitivity:} If \((a, b)\) and \((b, c)\) are in \(R \cap S\), it means both pairs are in both \(R\) and \(S\). Equivalence relations are transitive, so \((a, c)\) must be in both \(R\) and \(S\) due to the transitive property. Therefore, \((a, c)\) is in \(R \cap S\), demonstrating transitivity.
+\\
+\\
+Since \(R \cap S\) satisfies the properties of reflexivity, symmetry, and transitivity, it is an equivalence relation on set \(A\). \(\blacksquare\)
+
+\newpage
+\section{\textit{Section 3.3}}
+\subsection*{Problem 2. c}
+For the given set \(A\), determine whether \(\wp\) is a partition of \(A\).
+\\
+\\
+\(A = \{1, 2, 3, 4, 5, 6, 7\}\), \(\wp = \{\{1, 3\}, \{5, 6\}, \{2, 4\}, \{7\}\}\)
+\subsection*{Proof:}
+(i) For the first property, the \(\{\emptyset\}\) does not belongs to the partition \(\wp\). Therefore, it satisfies the first requirement.
+\\
+\\
+(ii) Now, it is clear that every element on \(\wp\) satisfies that, for every \(X\) and \(Y \in \wp\), \(X \cap Y = \emptyset\) or \(X = Y\). Thus, the second requirement holds.
+\\
+\\
+(iii) \(\wp\) holds the third requirement since \(\bigcup_{X\in \wp} X = A\) for every \( X\in \wp\).
+\\
+\\
+Since the partition \(\wp\) on \(A\) holds the three requirements, we conclude that \(\wp\) is a partition of \(A\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 7. c}
+Describe the equivalence relation on \(\mathbb{R}\) with the partition \(\{(-\infty , 0), \{0\}, (0, \infty)\}\)
+\\
+\\
+Let call this relation \(R\)
+\\
+\\
+In order to be a equivalence relation, \(R\) has to be reflexive in each partition.
+\\
+\\
+Therefore, we have \(\{\ldots,(-n, -n), \dots, (-2, -2), (-1, -1), (0, 0), (1, 1), (2, 2), \ldots, (n, n), \ldots\}\).
+\\
+\\
+On the other hand, \(R\) has to be transitive in both partition. Therefore, we have \(\{\ldots,(-n, -1), \dots, (-3, -2), (-2, -1), (1, 2), (2, 3), \ldots, (1, n), \ldots\}\). 
+\\
+\\
+Finally, it has to be symmetry. \(\{\ldots,(-1, -n), \dots, (-2, -3), (-1, -2), (2, 1), (3, 2), \ldots, (n, 1), \ldots\}\).
+\\
+\\
+If we group together all of the sets above, we would get \(R\) that would be
+\\
+\\
+\(R = \{(x, y) : x, y \in \mathbb{R}\) and \(xy > 0\) or \(x = y = 0\}\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 9. b}
+List the ordered pairs in the equivalence relation on \(A = \{1, 2, 3, 4, 5\}\) associated with the following partitions:
+\\
+\\
+\(\{\{1\}, \{2\}, \{3, 4\}, \{5\}\}\)
+\\
+\\
+\(\{(1, 1), (2, 2), (3, 3), (3, 4), (4, 3), (4, 4), (5, 5)\}\)
+
+\newpage
+\subsection*{Problem 10}
+Suppose \(\wp\) is a partition of \(A\) and suppose that \(xQy\) if there exists \(C \in \wp\) such that \(x\in C\) and \(y\in C\). Prove that \(Q\) is reflexive on \(A\).
+\subsection*{Proof:}
+Suppose \(xQx\) for an arbitrary \(x\in A\).
+\\
+\\
+Choose \(C \in \wp\) such that \(x \in C\).
+\\
+\\
+This choice is possible because \(\wp\) is a partition of \(A\).
+\\
+\\
+Since it is a partition of \(A\), \(C\) is the only element with \(x\).
+\\
+\\
+Therefore, \(x\in C\) and \(x\in C\).
+\\
+\\
+Therefore, because \(x\) was arbitrary, for all \(x\in C\), \(xQx\). \(\blacksquare\)
+
+\end{document}

@@ -1,0 +1,221 @@
+\documentclass{article}
+\usepackage{amssymb}
+\usepackage{graphicx} % Required for inserting images
+
+\title{HW4}
+\author{Brian Martínez}
+
+\begin{document}
+
+\maketitle
+\section{\textbf{\textit{Section 1.5}}}
+\subsection*{Problem 3. f}
+Let \(x\) and \(y\) be integers.
+\\
+\\
+If \(xy\) is odd, then both \(x\) and \(y\) are odd.
+
+\subsection*{Proof:}
+We are going to proceed by proving the contrapositive.
+\\
+\\
+The contrapositive would be
+\\
+\\
+If \(x\) or \(y\) is even, then \(xy\) is even.
+\\
+\\
+Assume that \(x\) or \(y\) is even. Then, for some \(m, n \in \mathbb{Z}\) we have \(x = 2m\) or \(y = 2n\). Therefore,
+\\
+\\
+\(xy = 2(my)\) or \(xy = 2(xn)\)
+\\
+\\
+Since \(my\) and \(xn\) are both integers, then we conclude that, in both cases, \(xy\) is even. 
+\\
+\\
+Therefore, \(xy\) is even and we have proved the contrapositive. That means, the original statement "if \(xy\) is odd, then both \(x\) and \(y\) are odd." is also true and we are done. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 6. c}
+Let \(a\) be a positive integer.
+\\
+\\
+If \(a\) is odd, then \(a + 1\) is even.
+\subsection*{Proof:}
+We are going to proceed by contradiction.
+\\
+\\
+Suppose that \(a\) is odd and \(a + 1\) is odd as well. 
+\\
+\\
+Therefore, \(a\) has the form \(a = 2n + 1\) for some \(n \in \mathbb{Z}\).
+\\
+\\
+Now, \(a + 1 = (2n + 1) + 1\).
+\\
+\\
+\((2n + 1) + 1 = 2n + 2\)
+\\
+\\
+\(2n + 2 = 2(n + 1)\)
+\\
+\\
+Since \(n + 1\) is an integer, \(a + 1\) is even. However, that contradicts our assumption. That means, our assumption is not correct and we are done. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 7. c}
+Suppose \(a, b, c\)and \(d\) are positive integers. Prove the biconditional statement:
+\\
+\\
+\(a + c = b\) and \(2b - a = d\) if and only if \(a = b - c\) and \(b + c = d\)
+\subsection*{Proof:}
+we are going to proceed by direct proof.
+\\
+\\
+Let \(a, b, c\) and \(d\) arbitrary integers.
+\\
+\\
+Assume \(a + c = b\) and \(2b - a = d\) 
+\\
+\\
+If and only if \(a = b - c\) and \(2b - a = d\) 
+\\
+\\
+If and only if \(a = b - c\) and \(2b - (b - c) = d\) 
+\\
+\\
+If and only if \(a = b - c\) and \(2b - b + c = d\) 
+\\
+\\
+If and only if \(a = b - c\) and \(b + c = d\) 
+\\
+\\
+That is exactly what we wanted to proof and, since Let \(a, b, c\) and \(d\) are arbitrary, 
+\\
+\\
+\((\forall a)\)\((\forall b)\)\((\forall c)\)\((\forall d)\) ((\(a + c = b\) \(\land\) \(2b - a = d\)) \(\iff\) (\(a = b - c\) \(\land\) \(b + c = d\)))
+\\
+\\
+Therefore, \(a + c = b\) and \(2b - a = d\) if and only if \(a = b - c\) and \(b + c = d\)                                                                        
+ \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 10.}
+Prove that \(\sqrt{5}\) is not a rational number.
+\subsection*{Proof:}
+We are going to proceed by contradiction.
+\\
+\\
+First, assume that \(\sqrt{5}\) is rational.
+\\
+\\
+Hence, \(\sqrt{5}\) can be written as a fraction. Thus, for some \(p, q \in \mathbb{Z}\) that have no common factors others than 1. 
+\\
+\\
+As a result, we have.
+\\
+\\
+\(\sqrt{5} = \frac{p}{q}\)
+\\
+\\
+Now, square both sides.
+\\
+\\
+\(5 = (\frac{p}{q})^2 = \frac{p^2}{q^2} \)
+\\
+\\
+Cross-multiplying
+\\
+\\
+\(5q^2 = p^2 \) (i)
+\\
+\\
+Consequently, since \(p\) is a multiple of \(5\), we may write \(p = 5k\) for some \(k \in \mathbb{Z}\)
+\\
+\\
+Substituting in (i)
+\\
+\\
+\(5q^2 = (5k)^2 = 25k^2 \)
+\\
+\\
+Simplifying.
+\\
+\\
+\(q^2 = 5k^2 \)
+\\
+\\
+Therefore, \(q\) is a multiple of \(5\), but that contradicts the fact that \(p\) and \(q\) only have 1 as a common factor. As a result, our assumption that \(\sqrt{5}\) is rational is wrong and \(\sqrt{5}\) is irrational. \(\blacksquare\)
+
+\newpage
+\section{\textbf{\textit{Section 1.6}}}
+\subsection*{Problem 1. b}
+There exist integers \(m\) and \(n\) such that \(15m + 12n = 3\)
+\subsection*{Proof:}
+We are going to proceed by a constructive proof.
+\\
+\\
+Let \(m = 1\) and \(n = -1\).
+\\
+\\
+Now, let's demonstrate that these values of \(m\) and \(n\) satisfy the equation \(15m + 12n = 3\):
+\\
+\\
+\(15(1) + 12(-) = 15 - 12 = 3\)
+\\
+\\
+So, when we substitute \(m = 1\) and \(n = -1\) into the equation, we get 
+\(15 - 12 = 3\), which is indeed true. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2. b}
+Prove for all integers \(a\) and \(b\),
+\\
+\\
+if \(a\) divides \(b\), then for all numbers \(n\), \(a^n\) divides \(b^n\).
+\subsection*{Proof:}
+We are going to proceed by direct proof.
+\\
+\\
+Since \(a\) divides \(b\), we can write.
+\\
+\\
+\(b = am\) for some \(m\in \mathbb{Z}\).
+\\
+\\
+Now, we can rise both side to \(n\).
+\\
+\\
+\((b)^n = (am)^n = a^nm^n\)
+\\
+\\
+Since \(\mathbb{Z}\) is close under multiplication, \(m^n\) is an integer, and we may write. 
+\\
+\\
+\(b^n = a^nk\)
+\\
+\\
+Where \(k \in \mathbb{Z}\) and \(k = m^n\).
+\\
+\\
+Hence, we conclude that \(a^n\) divides \(b^n\) and we are done. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 4. b}
+\((\forall x)(\exists y)(x + y = 0)\) \(\mathbb{R}\)
+\subsection*{Proof:}
+We are going to proceed by a constructive proof.
+\\
+\\
+Let \(x\) be any real number
+\\
+\\
+Now, consider \(y = -x\) and verify if this choice of  \(y\) satisfies the equation.
+\\
+\\
+\(x + y = x + (-x) = x - x = 0\)
+\\
+\\
+Indeed, we have found a \(y\) that satisfies \(x + y = 0\) for ever \(x \in \mathbb{R}\). \(\blacksquare\)
+\end{document}

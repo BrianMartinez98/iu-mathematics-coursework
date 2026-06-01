@@ -1,0 +1,142 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{mathrsfs}
+
+\title{HW9}
+\author{Brian Martínez}
+
+\begin{document}
+
+\maketitle
+
+\section{Section 5.4}
+\subsection*{Problem 5.4.3 (b)}
+Determine which of the following continuous functions are uniformly continuous on the given set. Justify your answers.
+\\
+\\
+\(f(x) = \frac{e^x}{x}\) on $(0, 2)$
+\subsection*{Proof}
+To determine if \(f(x)\) is uniformly continuous on \((0,2)\), we analyze its derivative
+\[
+f'(x) = \frac{e^x x - e^x}{x^2} = \frac{e^x (x - 1)}{x^2}.
+\]
+The absolute value of the derivative is
+\[
+|f'(x)| = \left| \frac{e^x (x - 1)}{x^2} \right|.
+\]
+As \(x \to 0^+\), the denominator \(x^2\) approaches $0$, while the numerator \(e^x (x-1)\) approaches \(-e^x\).
+\\
+\\
+This implies that \(|f'(x)|\) grows arbitrarily large near \(x = 0\), meaning the function has steep slopes in this region.
+\\
+\\
+Since \(|f'(x)|\) becomes arbitrarily large near \(x = 0\), the function \(f(x)\) is \textbf{not uniformly continuous} on \( (0,2) \). The lack of a uniform bound on \(|f'(x)|\) suggests that arbitrarily close points can have large function value differences.
+
+\newpage
+\subsection*{Problem 5.4.3 (c)}
+Determine which of the following continuous functions are uniformly continuous on the given set. Justify your answers.
+\\
+\\
+\(f(x) = x^2 + 2x - 7\) on $[0, 5]$
+\subsection*{Proof}
+The given function is
+\[
+f(x) = x^2 + 2x - 7.
+\]
+Since it is a polynomial, it is continuous everywhere, including on \( [0,5] \).
+\\
+\\
+The interval \([0,5]\) is \textbf{closed and bounded}.
+\\
+\\
+\(f(x)\) is continuous on \([0,5]\).
+\\
+\\
+By Theorem 5.4.6, \(f(x)\) must be uniformly continuous on \([0,5]\).
+
+\newpage
+\subsection*{Problem 5.4.6}
+Let \(f\) and \(g\) be real-valued functions that are uniformly continuous on a set \(D\). We will prove that \(f + g\) is also uniformly continuous on \(D\).
+\subsection*{Proof}
+\[
+|(f+g)(x) - (f+g)(y)| = |f(x) + g(x) - f(y) - g(y)|.
+\]
+Using the triangle inequality
+\[
+|(f+g)(x) - (f+g)(y)| \leq |f(x) - f(y)| + |g(x) - g(y)|.
+\]
+By uniform continuity of \(f\) and \(g\), we can choose
+\[
+\delta = \min(\delta_f, \delta_g)
+\]
+such that if \(|x - y| < \delta\), then
+\[
+|f(x) - f(y)| < \frac{\epsilon}{2}, \quad |g(x) - g(y)| < \frac{\epsilon}{2}.
+\]
+Thus, we obtain
+\[
+|(f+g)(x) - (f+g)(y)| \leq |f(x) - f(y)| + |g(x) - g(y)| < \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon.
+\]
+Since we found a single \(\delta > 0\) that works for all \(x, y \in D\), we conclude that \(f+g\) is uniformly continuous on \(D\).
+
+\newpage
+\subsection*{Problem 5.4.8}
+Let $f$ and $g$ be real-valued functions that are uniformly continuous on $D$, and suppose that $g(x) \not= 0$ for all $x \in D$. 
+\\
+\\
+(a) Find an example to show that the function $f/g$ need not be uniformly continuous on $D$.
+\\
+\\
+(b) Prove that if $D$ is compact, then $f/g$ must be uniformly continuous on $D$.
+\subsection*{Proof}
+(a) We provide an example to show that \(f/g\) may fail to be uniformly continuous if \(D\) is not compact. Consider the functions
+\[
+f(x) = x, \quad g(x) = x^2 \quad \text{on } (0,1].
+\]
+Both \(f(x)\) and \(g(x)\) are uniformly continuous on \((0,1]\)
+\begin{itemize}
+    \item \(f(x) = x\) is uniformly continuous since it is a linear function.
+    \item \(g(x) = x^2\) is uniformly continuous on \((0,1]\) because its derivative \(g'(x) = 2x\) is bounded.
+\end{itemize}
+Now, consider their quotient
+\[
+h(x) = \frac{f(x)}{g(x)} = \frac{x}{x^2} = \frac{1}{x}.
+\]
+The function \(h(x) = \frac{1}{x}\) is \textbf{not} uniformly continuous on \((0,1]\) because as \(x \to 0^+\), \(h(x)\) grows arbitrarily large. That is, for any fixed \(\delta\), we can find points \(x, y\) arbitrarily close such that \(|h(x) - h(y)|\) becomes large, violating the uniform continuity condition.
+\\
+\\
+(b) We now prove that if \(D\) is compact, then \(f/g\) is uniformly continuous.
+Since \(f\) and \(g\) are uniformly continuous, for every \(\epsilon > 0\), there exists \(\delta > 0\) such that
+\[
+|x - y| < \delta \Rightarrow |f(x) - f(y)| < \frac{\epsilon m^2}{2M}, \quad |g(x) - g(y)| < \frac{\epsilon m}{2M},
+\]
+where \(M\) is an upper bound for \(f(x)\) and \(g(x)\) on \(D\). Now, we analyze
+\[
+\left| \frac{f(x)}{g(x)} - \frac{f(y)}{g(y)} \right| = \left| \frac{f(x) g(y) - f(y) g(x)}{g(x) g(y)} \right|.
+\]
+Using the identity
+\[
+a b - c d = a (b - d) + d (a - c),
+\]
+we rewrite
+\[
+\left| \frac{f(x)}{g(x)} - \frac{f(y)}{g(y)} \right| = \left| \frac{f(x) (g(y) - g(x)) + g(x) (f(x) - f(y))}{g(x) g(y)} \right|.
+\]
+Applying the triangle inequality
+\[
+\left| \frac{f(x)}{g(x)} - \frac{f(y)}{g(y)} \right| \leq \frac{|f(x)| |g(y) - g(x)| + |g(x)| |f(x) - f(y)|}{|g(x) g(y)|}.
+\]
+Since \(g(x)\) is bounded away from $0$, we can ensure that this expression is bounded, proving that \(f/g\) is uniformly continuous.
+\\
+\\
+Since we found a single \(\delta\) that works for all \(x, y \in D\), we conclude that
+\[
+\text{\( f/g \) is uniformly continuous on \( D \) if \( D \) is compact.}
+\]
+
+\end{document}

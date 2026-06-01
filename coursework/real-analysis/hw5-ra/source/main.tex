@@ -1,0 +1,318 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{mathrsfs}
+
+\title{HW5 Second Draft}
+\author{Brian Martínez}
+\date{Feb 2025}
+
+\begin{document}
+
+\maketitle
+
+\section{Section 4.2}
+\subsection*{Problem 4.2.3 (b)}
+Use Theorem 4.2.1 to find the following limits. Justify your answers.
+\\
+\\
+\(\lim \frac{2n^4 + 7}{n^5 - 3} = 0.\)
+\subsection*{Sol:}
+Theorem 4.2.1(d) states that if \(s_n\) and \(t_n\) are convergent and \(t_n \neq 0\), then
+
+\[
+\lim \frac{s_n}{t_n} = \frac{\lim s_n}{\lim t_n}.
+\]
+
+Here, let:
+
+\[
+s_n = 2n^4 + 7, \quad t_n = n^5 - 3.
+\]
+
+Approximating their limits:
+
+\[
+\lim s_n = \lim 2n^4 = \infty, \quad
+\lim t_n = \lim n^5 = \infty.
+\]
+
+Applying the quotient rule
+
+\[
+\lim \frac{s_n}{t_n} = \frac{\lim 2n^4}{\lim n^5} = \lim \frac{2}{n} = 0.
+\]
+
+Therefore,
+
+\[
+\lim \frac{2n^4 + 7}{n^5 - 3} = 0.
+\]
+
+\newpage
+\subsection*{Problem 4.2.4 (a)}
+Prove 4.2.1 (b)
+\subsection*{Proof:}
+We are given that
+\[
+\lim s_n = s \quad \text{and} \quad \lim t_n = t.
+\]
+This means that for every \(\epsilon > 0\), there exists an integer \(N_1\) such that for all \(n \geq N_1\)
+\[
+|s_n - s| < \epsilon.
+\]
+Similarly, for \(t_n\), there exists an integer \(N_2\) such that for all \(n \geq N_2\):
+\[
+|t_n - t| < \epsilon.
+\]
+Now, we prove the two limit properties.
+\\
+\\
+Proof of \(\lim (k s_n) = k s\) for any \(k \in \mathbb{R}\):
+\\
+\\
+Consider the sequence \(k s_n\). We show that it converges to \(k s\).
+\\
+\\
+For any \(\epsilon > 0\), we consider two cases:
+\\
+\\
+\textbf{Case 1: \(k = 0\)}
+Since \(k s_n = 0\) for all \(n\), the sequence \((k s_n)\) is constantly \(0\).
+The limit of a constant sequence is the constant itself, so:
+\[
+\lim_{n \to \infty} (k s_n) = 0 = k s.
+\]
+\textbf{Case 2: \(k \neq 0\)}
+Since \(s_n \to s\), there exists \(N_1\) such that for all \(n \geq N_1\):
+\[
+|s_n - s| < \frac{\epsilon}{|k|}
+\]
+Multiplying both sides by \(|k|\), we obtain
+\[
+|k s_n - k s| = |k| |s_n - s| < \epsilon.
+\]
+Thus, by the definition of limits,
+\[
+\lim (k s_n) = k s.
+\]
+Proof of \(\lim_{n \to \infty} (k + s_n) = k + s\)
+\\
+\\
+Consider the sequence \(k + s_n\). We show that it converges to \(k + s\).
+\\
+\\
+For any \(\epsilon > 0\), there exists \(N_1\) such that for all \(n \geq N_1\):
+\[
+|s_n - s| < \epsilon.
+\]
+Adding \(k\) to both sides does not affect the inequality
+\[
+|(k + s_n) - (k + s)| = |s_n - s| < \epsilon.
+\]
+Thus, by the definition of limits,
+\[
+\lim (k + s_n) = k + s.
+\]
+We have proven that for any real number \(k\)
+\\
+\\
+ \(\lim (k s_n) = k s\)
+\\
+\\
+ \(\lim (k + s_n) = k + s\) \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 4.2.4 (b)}
+Prove 4.2.5
+\subsection*{Proof:}
+We are given that the sequence \((t_n)\) converges to \(t\),
+\[
+\lim t_n = t.
+\]
+Additionally, we are given that \(t_n \geq 0\) for all \(n\), meaning the sequence is nonnegative.
+\\
+\\
+We will use the following theorem 4.2.4 to prove that \(t \geq 0\):
+\\
+\\
+Define the sequence \(s_n = 0\) for all \(n\). Clearly, \((s_n)\) is a constant sequence and converges to \(s = 0\). 
+\\
+\\
+Since we are given that \(t_n \geq 0\) for all \(n\), we have:
+\[
+s_n \leq t_n \quad \text{for all } n.
+\]
+By applying the theorem 4.2.4, we conclude that:
+\[
+\lim s_n \leq \lim t_n.
+\]
+Substituting the known limits
+\[
+0 \leq t.
+\]
+Since we have shown that \(t \geq 0\), it follows that if a sequence \((t_n)\) converges to \(t\) and satisfies \(t_n \geq 0\) for all \(n\), then the limit must satisfy \(t \geq 0\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 4.2.5 (i)}
+For \(s_n\) given by the following formulas, determine the convergence or divergence of the sequence \((s_n)\). Find any limits that exist
+\\
+\\
+\(s_n = \frac{n!}{2^n}\)
+\subsection*{Sol:}
+We are going to proceed by the Ratio Test
+\\
+\\
+To analyze the behavior of the sequence, we compute the ratio:
+
+\[
+\frac{s_{n+1}}{s_n} = \frac{(n+1)!}{2^{n+1}} \cdot \frac{2^n}{n!}.
+\]
+
+Simplifying:
+
+\[
+\frac{s_{n+1}}{s_n} = \frac{(n+1)!}{n!} \cdot \frac{2^n}{2^{n+1}} = \frac{n+1}{2}.
+\]
+\\
+\\
+Now, we compute
+
+\[
+\lim \frac{s_{n+1}}{s_n} = \lim_{n \to \infty} \frac{n+1}{2} = \infty.
+\]
+
+Since the ratio grows indefinitely, the sequence \(s_n\) is unbounded and diverges.
+\\
+\\
+The sequence \(s_n = \frac{n!}{2^n}\) diverges to infinity. That is,
+
+\[
+\lim s_n = \infty.
+\]
+
+\newpage
+\subsection*{Problem 4.2.6 (b)}
+For each of the following, prove or give a counterexample 
+\\
+\\
+(b) If \((s_n)\) and \((t_n)\) are divergent sequences, then \((s_nt_n)\) diverges.
+\subsection*{Proof:}
+A sequence can diverge in different ways:
+\begin{itemize}
+    \item \( s_n \to \infty \) or \( s_n \to -\infty \).
+    \item \( s_n \) oscillates without converging.
+\end{itemize}
+
+Similarly, \( t_n \) may behave in one of these ways.
+\\
+\\
+\textbf{Case 1}, Both \(s_n \to \infty\) and \(t_n \to \infty\)
+\\
+\\
+If both sequences tend to infinity, then their product also tends to infinity
+
+\[
+s_n t_n \to \infty \cdot \infty = \infty.
+\]
+
+So the product diverges.
+\\
+\\
+\textbf{Case 2}, \( s_n \) and \( t_n \) Oscillate
+
+Consider \( s_n = (-1)^n n \) and \( t_n = (-1)^n n \). Both sequences diverge since they oscillate between large positive and negative values.
+
+Their product is:
+\[
+s_n t_n = (-1)^n n \cdot (-1)^n n = n^2,
+\]
+which diverges to infinity.
+\\
+\\
+However, if \( s_n = (-1)^n \) (which oscillates) and \( t_n = (-1)^n \), then
+
+\[
+s_n t_n = (-1)^n \cdot (-1)^n = 1,
+\]
+
+which converges.
+\\
+\\
+Since we found a counterexample where both sequences diverge but their product converges (\(s_n = n\), \(t_n = \frac{1}{n}\), giving \(s_n t_n = 1\)), the claim is \textbf{false}.
+
+Thus, the product of two divergent sequences does not necessarily diverge.
+
+\newpage
+\subsection*{Problem 4.2.6 (d)}
+For each of the following, prove or give a counterexample 
+\\
+\\
+(d) If \((s_n)\) and \((s_nt_n)\) are convergent sequences, then \((t_n)\) converges.
+\subsection*{Proof:}
+We are given that the sequences \((s_n)\) and \((s_n t_n)\) are convergent. That is, there exist real numbers \(S\) and \(L\) such that
+\[
+\lim s_n = S, \quad \lim (s_n t_n) = L.
+\]
+We want to show that \((t_n)\) is also convergent.
+\\
+\\
+\textbf{Case 1: \(S \neq 0\)}  
+Since \(s_n \to S\) and \(S \neq 0\), there exists \(N \in \mathbb{N}\) such that for all \(n \geq N\), we have \(s_n \neq 0\). Therefore, we can divide both sides of the equation
+\[
+\lim (s_n t_n) = L
+\]
+by \(s_n\), giving
+\[
+\lim t_n = \lim \frac{s_n t_n}{s_n} = \frac{L}{S}.
+\]
+Since the limit of a quotient exists whenever the denominator is nonzero and the numerator converges, it follows that \((t_n)\) converges to \(L/S\).
+\\
+\\
+\textbf{Case 2: \(S = 0\)}  
+In this case, \(\lim s_n = 0\). Since \((s_n t_n)\) converges to \(L\), we analyze what this means for \(L\).
+\\
+\\
+If \(L \neq 0\), then \(s_n t_n\) does not tend to zero, which contradicts the fact that \(s_n \to 0\).
+\\
+\\
+Therefore, the only possibility is \(L = 0\), meaning
+\[
+\lim s_n t_n = 0.
+\]
+However, this does not necessarily imply the convergence of \( (t_n) \). For example, if \(s_n = \frac{1}{n}\) and \(t_n = (-1)^n n\), then \(s_n \to 0\), but \((t_n)\) does not converge.
+\\
+\\
+Thus, the given statement is false, and a counterexample shows that \((t_n)\) may diverge even if \((s_n)\) and \((s_n t_n)\) converge.
+
+\newpage
+\subsection*{Problem 4.2.18}
+Suppose that \((s_n)\) is a convergent sequence with \(a \leq s_n \leq b.\) for all \(n\). Prove that \(a \leq \lim s_n \leq b.\)
+\subsection*{Proof:}
+Since \((s_n)\) is a convergent sequence, there exists a real number \(s\) such that
+\[
+\lim s_n = s.
+\]
+From the given condition, we know that for all \(n\),
+\[
+a \leq s_n \leq b.
+\]
+Now, we take the limit on both sides of this inequality. Using the limit properties, we obtain
+\[
+\lim a \leq \lim s_n \leq \lim b.
+\]
+Since \(a\) and \(b\) are constants, their limits remain the same
+\[
+a \leq s \leq b.
+\]
+Thus, we have shown that
+\[
+a \leq \lim s_n \leq b.
+\]
+If a convergent sequence \((s_n)\) is bounded between \(a\) and \(b\) for all \(n\), then its limit must also lie between \(a\) and \(b\).
+
+\end{document}

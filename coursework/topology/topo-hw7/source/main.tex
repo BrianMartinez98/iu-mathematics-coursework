@@ -1,0 +1,72 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{HW7}
+\author{Brian Martínez}
+\date{March 2026}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Let \(X\) be the subset of \(\mathbb{R}^\omega\) consisting of all sequences \(x_n\) such that \(\sum_{i=1}^{\infty} x_i^2\) converges. Then \(d(x, y) = \left(\sum_{i=1}^{\infty} (x_i - y_i)^2\right)^{1/2}\) defines a metric on \(X\) which we will call the \(\ell^2\)-topology. We also have the subspaces topologies induced by the box, uniform and product topologies. Show that the box topology is finer than the \(\ell^2\)-topology.
+\subsection*{Proof}
+To show that the box topology is finer than the \(\ell^2\)-topology, we need to demonstrate that every open ball in the \(\ell^2\)-topology contains an open set in the box topology.
+\\
+\\
+Let \(x \in X\) and \(\varepsilon > 0\). Since \(\sum_{i=1}^{\infty} x_i^2\) converges, there exists \(N \in \mathbb{N}\) such that:
+\[
+\sum_{i=N+1}^{\infty} x_i^2 < \frac{\varepsilon^2}{2}.
+\]
+For \(i = 1, \ldots, N\), define:
+\[
+U_i = \left( x_i - \frac{\varepsilon}{\sqrt{N}}, x_i + \frac{\varepsilon}{\sqrt{N}} \right).
+\]
+For \(i > N\), choose \(\eta_i > 0\) such that
+\[
+\sum_{i=N+1}^{\infty} (\eta_i)^2 < \frac{\varepsilon^2}{2}.
+\]
+Define
+\[
+U_i = \left( x_i - \eta_i, x_i + \eta_i \right).
+\]
+Consider the open set in the box topology
+\[
+U = \prod_{i=1}^\infty U_i.
+\]
+Let \(y \in U\). Then for \(i = 1, \ldots, N\), we have
+\[
+|x_i - y_i| < \frac{\varepsilon}{\sqrt{N}}.
+\]
+For \(i > N\), we have
+\[
+|x_i - y_i| < \eta_i.
+\]
+Therefore, the distance \(d(x, y)\) is
+\[
+d(x, y) = \left( \sum_{i=1}^\infty (x_i - y_i)^2 \right)^{1/2} < \left( \sum_{i=1}^N \left( \frac{\varepsilon}{\sqrt{N}} \right)^2 + \sum_{i=N+1}^\infty (\eta_i)^2 \right)^{1/2} < \left( \frac{\varepsilon^2}{2} + \frac{\varepsilon^2}{2} \right)^{1/2} = \varepsilon.
+\]
+Thus, \(y \in B_\varepsilon^\ell(x)\), and hence \(U \subseteq B_\varepsilon^\ell(x)\). Therefore, by Lemma 7.2.2, the box topology is finer than the \(\ell^2\)-topology.
+
+\newpage
+\subsection*{Problem 2}
+Give an example of a metric space that is of the first category.
+\subsection*{Proof}
+Consider the set of rational numbers \(\mathbb{Q}\) with the usual metric \(d(x, y) = |x - y|\).
+\\
+\\
+Each singleton set \(\{q\}\) in \(\mathbb{Q}\) is nowhere dense because its closure is itself, and it does not contain any open interval. Since \(\mathbb{Q}\) is countable, it can be expressed as the countable union of these singleton sets:
+\[
+\mathbb{Q} = \bigcup_{q \in \mathbb{Q}} \{q\}.
+\]
+Therefore, br Definition 7.5.9, \(\mathbb{Q}\) is a metric space of the first category.
+
+\end{document}

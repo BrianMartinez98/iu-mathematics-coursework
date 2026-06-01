@@ -1,0 +1,131 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+\title{HW13 MA}
+\author{Brian Martínez}
+\date{April 2024}
+
+\begin{document}
+
+\maketitle
+
+\section{Section 27}
+\subsection*{Problem 4}
+Problem 27.1  Find the sum and the product of the given polynomials in the given polynomial ring.
+\\
+\\
+\(f(x) = 2x^3 + 4x^2 + 3x + 2\), \(g(x) = 3x^4 + 2x + 4\) in \(\mathbb{Z}_5[x]\).
+\subsection*{Sol:}
+\(f(x) + g(x) = (2x^3 + 4x^2 + 3x + 2) + (3x^4 + 2x + 4) = 3x^4 + 2x^3 + 4x^2 + 5x + 6 = 3x^4 + 2x^3 + 4x^2 + 0x + 1 = 3x^4 + 2x^3 + 4x^2 + 1(mod 5)\).
+\\
+\\
+\(f(x)g(x) = (2x^3 + 4x^2 + 3x + 2)(3x^4 + 2x + 4) = 6x^7 + 4x^4 + 8x^3 + 12x^6 + 8x^3 + 16x^2 + 9x^5 + 6x^2 + 12x + 6x^4 + 4x + 8 = 6x^7 + 12x^6 + 9x^5 + 10x^4 + 16x^3 + 22x^2 + 16x + 8 \equiv x^7 + 2x^6 + 4x^5 + 0x^4 + x^3 + 2x^2 + x + 3 \equiv x^7 + 2x^6 + 4x^5 + x^3 + 2x^2 + x + 3 (mod 5)\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 6}
+Problem 27.1  Find the sum and the product of the given polynomials in the given polynomial ring.
+\\
+\\
+How many polynomials are there of degree \(\leq 2\) in \(\mathbb{Z}_5[x]\)?
+\subsection*{Sol:}
+Any polynomial of degree \(\leq 2\) in \(\mathbb{Z}_5[x]\) is of the form \(ax^2 + bx + c\) with \(a, b, c \in \mathbb{Z}_5\).
+\\
+\\
+Therefore, there are \(5\) possibility for \(a, b, c\).
+\\
+\\
+Hence, we have \(5^3 = 125\) possibles polynomials of degree \(\leq 2\) in \(\mathbb{Z}_5[x]\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 8}
+\(F = E = \mathbb{C}\) in theorem 27.4. Compute the indicated evaluation homomorphism.
+\\
+\\
+\(\phi_i(2x^3 - x^2 + 3x + 2)\)
+\subsection*{Sol:}
+\(\phi_i(2x^3 - x^2 + 3x + 2) = 2(i)^3 - i^2 + 3i + 2 = 2(-i) - (-1) + 3i + 2 = 1 + 2 - 2i + 3i = 3 - i\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 10}
+In \(F = E = \mathbb{Z}_7\)whit theorem 27.4, compute for the indicated evaluation homomorphism.
+\\
+\\
+\(\phi_5[(x^3 + 2)(4x^2 + 3)(x^7 + 3x^2 + 1)]\)
+\subsection*{Sol:}
+\(\phi_5[(x^3 + 2)(4x^2 + 3)(x^7 + 3x^2 + 1)] = (5^3 + 2)(4(5^2) + 3)((5^7) + 3(5^2) + 1) =\)
+\\
+\\
+\(= (125 + 2)(4(25) + 3)((78125) + 3(25) + 1) = (6 + 2)(2 + 3)(5 + 5 + 1) = (8)(5)(11) = (1)(5)(4) = 20 = 6(mod 7)\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 24}
+Prove that if \(D\) is an integral domain, then \(D[x]\) is an integral domain.
+\subsection*{Proof:}
+We will proceed by contradiction.
+\\
+\\
+By theorem 27.2, \(D[x]\) is a commutative ring with \(1\).
+\\
+\\
+Let \(f(x), g(x) \in D[x]\) be non-zero elements with \(f(x)g(x) = 0\).
+\\
+\\
+Then \(\exists s, t \in \mathbb{Z}^+U{0}\) such that \(deg(f(x)) = s\) and \(deg(g(x)) = t\).
+\\
+\\
+This implies that \(f(x) = \sum_{i=0}^{s}a_ix^{i}\) and \(g(x) = \sum_{i=0}^{t}b_ix^{i}\).
+\\
+\\
+Where \(a_s \neq 0\) and \(b_t \neq 0\).
+\\
+\\
+Therefore, since \(f(x)g(x) = 0\), \(\sum_{i=1}^{s} \sum_{j=1}^{t} a_{i}b_{j}x^{i+j} = 0\) if and only if \(a_{i}b_{j} = 0\) for all \(i\) or \(j\), then \(\sum_{i=0}^{s}a_ix^{i} = 0\) or \(\sum_{i=0}^{t}b_ix^{i} = 0\), but that contradicts our assumption.
+\\
+\\
+Therefore, \(D[x]\) is a integral domain. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 25}
+Let \(D\) be an integral domain and x an indeterminate.
+\\
+\\
+a. Describe the units in \(D[x]\).
+\\
+\\
+b. Find the units in \(\mathbb{Z}[x]\).
+\\
+\\
+c. Find the units in \(\mathbb{Z}_7[x]\).
+\subsection*{Proof:}
+a. Let \(p, q \in D[x]\) since \(D\) is an integral domain.
+\\
+\\
+Consider \(deg(pq) = deg(p) + deg(q)\).
+\\
+\\
+Therefore, if \(pq = 1\), then \(deg(pq) = deg(p) + deg(q) = 0\).
+\\
+\\
+Thus every unit in \(D[x]\) is a constant polynomial that is, an element of \(D\), and its inverse is also a constant polynomial.
+\\
+\\
+Therefore, the units \(D[x]\) are exactly the units in \(D\).
+\\
+\\
+b. Since \(\mathbb{Z}[x]\) is an integral domain, by the previous exercise the units in \(\mathbb{Z}[x]\) are the same in \(\mathbb{Z}\).
+\\
+\\
+Therefore, the units in \(\mathbb{Z}[x]\) are \(1\) and \(-1\).
+\\
+\\
+c. Since the order of \(\mathbb{Z}_7\) is prime, by theorem 23.5 every element is a unit.
+\\
+\\
+Therefore, the units of \(\mathbb{Z}_7\) are \(\{1, 2, 3, 4, 5, 6\}\). \(\blacksquare\)
+
+\end{document}

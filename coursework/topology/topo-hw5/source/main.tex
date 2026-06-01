@@ -1,0 +1,103 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{HW4}
+\author{Brian Martínez}
+\date{Feb 2026}
+
+\begin{document}
+
+\maketitle
+
+Let $X$ be an arbitrary set and let $Y$ be a topological space. Let $f: X \to Y$ be a function. Define a subset $U$ of $X$ to be open if there exists an open subset $V$ of $Y$ such that $U = f^{-1}(V)$. Prove that:
+
+\newpage
+\subsection*{Problem 1}
+The collection of open subsets as defined above are a topology on $X$.
+\subsection*{Proof}
+Let $X$ be an arbitrary set, $Y$ a topological space with topology $\mathcal{T}_Y$, and
+$f : X \to Y$ a function. Define
+\[
+\mathcal{T}_X := \{ f^{-1}(V) \mid V \in \mathcal{T}_Y \}.
+\]
+\textbf{(1) $\mathcal{T}_X$ is a topology on $X$.}
+We verify the three axioms of a topology (Definition 2.2.1).
+\\
+\\
+\emph{(i) $\varnothing, X \in \mathcal{T}_X$.}
+Since $\varnothing$ and $Y$ are open in $Y$,
+\[
+f^{-1}(\varnothing) = \varnothing, \qquad f^{-1}(Y) = X.
+\]
+Hence $\varnothing, X \in \mathcal{T}_X$.
+\\
+\\
+\emph{(ii) Arbitrary unions.}
+Let $\{U_\alpha\}_{\alpha \in \Gamma}$ be a family of elements of $\mathcal{T}_X$.
+Then there exist open sets $V_\alpha \subseteq Y$ such that
+$U_\alpha = f^{-1}(V_\alpha)$ for all $\alpha$.
+Using the fact that preimages commute with arbitrary unions (Theorem 1.3.1),
+\[
+\bigcup_{\alpha \in \Gamma} U_\alpha
+= \bigcup_{\alpha \in \Gamma} f^{-1}(V_\alpha)
+= f^{-1}\!\left(\bigcup_{\alpha \in \Gamma} V_\alpha\right).
+\]
+Since $\bigcup_{\alpha \in \Gamma} V_\alpha$ is open in $Y$ (Definition 2.2.1),
+it follows that $\bigcup_{\alpha \in \Gamma} U_\alpha \in \mathcal{T}_X$.
+\\
+\\
+\emph{(iii) Finite intersections.}
+Let $U_1 = f^{-1}(V_1)$ and $U_2 = f^{-1}(V_2)$ with $V_1, V_2$ open in $Y$.
+Again by Theorem 1.3.1,
+\[
+U_1 \cap U_2
+= f^{-1}(V_1) \cap f^{-1}(V_2)
+= f^{-1}(V_1 \cap V_2).
+\]
+Since $V_1 \cap V_2$ is open in $Y$, we conclude that $U_1 \cap U_2 \in \mathcal{T}_X$.
+\\
+\\
+Thus $\mathcal{T}_X$ satisfies all three axioms and is a topology on $X$. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2}
+The function $f: X \to Y$ is continuous where $X$ is given the topology defined above.
+\subsection*{Proof}
+By Definition 4.1.1, a function is continuous if the preimage of every open set in the codomain
+is open in the domain.
+\\
+\\
+Let $V \subseteq Y$ be open. By definition of $\mathcal{T}_X$,
+$f^{-1}(V) \in \mathcal{T}_X$.
+\\
+\\
+Hence $f$ is continuous. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3}
+If $\mathscr{V}$ is a topology on $X$ such that $f: X \to Y$ is continuous with the topology $\mathscr{V}$ on $X$, then the topology defined as above on $X$ is coarser than $\mathscr{V}$. (MLO 4.2, MLO 4.4)
+\subsection*{Proof}
+Let $\mathscr{V}$ be any topology on $X$ such that
+$f : (X,\mathscr{V}) \to Y$ is continuous.
+To show that $\mathcal{T}_X$ is coarser than $\mathscr{V}$ (Definition 2.2.6),
+we prove that $\mathcal{T}_X \subseteq \mathscr{V}$.
+\\
+\\
+Let $U \in \mathcal{T}_X$. Then $U = f^{-1}(V)$ for some open set $V \subseteq Y$.
+Since $f$ is continuous with respect to $\mathscr{V}$ (Definition 4.1.1),
+$f^{-1}(V)$ is open in $(X,\mathscr{V})$.
+Therefore $U \in \mathscr{V}$.
+\\
+\\
+Hence $\mathcal{T}_X \subseteq \mathscr{V}$, and $\mathcal{T}_X$ is the coarsest topology on $X$
+for which $f$ is continuous. \(\blacksquare\)
+
+
+\end{document}

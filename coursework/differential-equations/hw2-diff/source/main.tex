@@ -1,0 +1,127 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{mathrsfs}
+
+\title{HW2}
+\author{Brian Martínez}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Find the solution of the following initial value problem. You
+should show your work!.
+\[
+t^2y' + 2t y = \sin t. \space y(\pi) = 0
+\]
+\subsection*{Sol}
+Divide both sides by \(t^2\) (assuming \(t \neq 0\))
+\[
+y' + \frac{2}{t} y = \frac{\sin t}{t^2}.
+\]
+This is a linear first-order differential equation of the form
+\[
+y' + P(t) y = Q(t),
+\]
+where \(P(t) = \frac{2}{t}\) and \(Q(t) = \frac{\sin t}{t^2}\). The integrating factor \(\mu(t)\) is
+\[
+\mu(t) = e^{\int P(t) \, dt} = e^{2 \ln t} = t^2.
+\]
+Multiply through the entire equation by \(t^2\) to make the left-hand side easier to integrate
+\[
+t^2 y' + t^2 \cdot \frac{2}{t} y = t^2 \cdot \frac{\sin t}{t^2}.
+\]
+Simplifying the terms
+\[
+t^2 y' + 2t y = \sin t.
+\]
+Notice that the left-hand side is now the derivative of \(t^2 y\)
+\[
+\frac{d}{dt} (t^2 y) = \sin t.
+\]
+Now, integrate both sides with respect to \(t\)
+\[
+\int \frac{d}{dt} (t^2 y) \, dt = \int \sin t \, dt.
+\]
+The integral of the left-hand side is simply \(t^2 y\), and the integral of the right-hand side is \(-\cos t\)
+\[
+t^2 y = -\cos t + C,
+\]
+where \(C\) is the constant of integration. Now, solve for \(y(t)\)
+\[
+y(t) = \frac{-\cos t + C}{t^2}.
+\]
+We are given the initial condition \(y(\pi) = 0\). Substitute \(t = \pi\) into the equation
+\[
+0 = \frac{-\cos \pi + C}{\pi^2}.
+\]
+Since \(\cos \pi = -1\), we get
+\[
+0 = \frac{1 + C}{\pi^2}.
+\]
+Multiplying both sides by \(\pi^2\)
+\[
+1 + C = 0,
+\]
+which gives
+\[
+C = -1.
+\]
+Substitute \(C = -1\) into the solution for \(y(t)\)
+\[
+y(t) = \frac{-\cos t - 1}{t^2}, \quad t > 0.
+\]
+Thus, the final solution is
+\[
+y(t) = \frac{-\cos t - 1}{t^2}, \quad t > 0.
+\]
+
+\newpage
+\subsection*{Problem 2}
+Find the solution of the following initial value problem. You
+should show your work!.
+\[
+t^2y' + 2t y = \sin t. \space y(\pi) = 0
+\]
+\subsection*{Sol}
+We define \(Q(t)\) as the amount of salt (in grams) in the tank at time \(t\) (in minutes). The differential equation that describes the rate of change of salt in the tank is given by
+\[
+\frac{dQ}{dt} = 4 - \frac{Q(t)}{50},
+\]
+where
+\\
+\\
+\( 4 \) grams/min is the rate at which salt enters the tank (since the brine has 1 gram of salt per liter and is pumped in at 4 L/min),
+\\
+\\
+\(\frac{Q(t)}{50}\) is the rate at which salt leaves the tank, since the outflow rate is 4 L/min and the concentration of salt in the tank is \(\frac{Q(t)}{200}\).
+\\
+\\
+This is a linear differential equation, which can be solved using an integrating factor. The integrating factor is \(e^{\frac{t}{50}}\), and after multiplying both sides of the equation by this factor, we obtain
+\[
+\frac{d}{dt} \left( Q(t) e^{\frac{t}{50}} \right) = 4 e^{\frac{t}{50}}.
+\]
+Integrating both sides
+\[
+Q(t) e^{\frac{t}{50}} = 200 e^{\frac{t}{50}} + C.
+\]
+Solving for \(Q(t)\)
+\[
+Q(t) = 200 + C e^{-\frac{t}{50}}.
+\]
+Using the initial condition \(Q(0) = 30\), we substitute \(t = 0\) and \(Q(0) = 30\)
+\[
+30 = 200 + C,
+\]
+which gives \(C = -170\). Thus, the solution for the amount of salt in the tank at time \(t\) is
+\[
+Q(t) = 200 - 170 e^{-\frac{t}{50}}.
+\]
+
+\end{document}

@@ -1,0 +1,165 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+
+\title{HW1 MA}
+\author{Brian Martínez}
+\date{January 2024}
+
+\begin{document}
+
+\maketitle
+
+\section{\textit{Section 0}}
+\subsection*{Problem 32}
+Determine whether the given relation is an equivalence relation on the set. Describe the partition arising from each equivalence relation.
+\\
+\\
+\((x_1, y_1)\mathcal{R}(x_2, y_2)\) in \(R x R\) if \(x_1^2 + y_1^2 = x_2^2 + y_2^2\)
+\subsection*{Proof:}
+In order to determine if \(\mathcal{R}\) is an equivalence relation, we need to prove that \(\mathcal{R}\) is reflexive, symmetry and transitive.
+\\
+\\
+For the reflexive part, take \((x, y) \in \mathbb{R}\).
+\\
+\\
+Now, it is clear \((x, y)\mathcal{R}(x, y)\) since \(x^2 + y^2 = x^2 + y^2\) for every \(x, y \in \mathbb{R}\).
+\\
+\\
+Now, consider \((x_1, y_1), (x_2, y_2) \in \mathbb{R}\) and suppose \((x_1, y_1)\mathcal{R}(x_2, y_2)\).
+\\
+\\
+In this case, \(x_1^2 + y_1^2 = x_2^2 + y_2^2\), then \(x_2^2 + y_2^2 = x_1^2 + y_1^2\).
+\\
+\\
+Therefore, the relation is symmetric.
+\\
+\\
+Finally, suppose that \((x_1, y_1)\mathcal{R}(x_2, y_2)\) and \((x_2, y_2)\mathcal{R}(x_3, y_3)\). 
+\\
+\\
+Then \(x_1^2 + y_1^2 = x_2^2 + y_2^2\) and \(x_2^2 + y_2^2 = x_3^2 + y_3^2\). Hence, \(x_1^2 + y_1^2 = x_2^2 + y_2^2 = x_3^2 + y_3^2\).
+\\
+\\
+Therefore, \((x_1, y_1)\mathcal{R}(x_3, y_3)\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 35. c}
+Using set notation of the form \(\{\dots, X, X, X, \dots\}\), write the residue classes modulo \(n\) in \(\mathbb{Z}\) as discussed in Example 0.17 for the indicated values of \(n\). \(n = 5\).
+\\
+\\
+\(\overline{0} = \{\dots, -10, -5, 0, 5, 10,\dots\}\)
+\\
+\\
+\(\overline{1} = \{\dots, -9, -4, 1, 6, 11, \dots\}\)
+\\
+\\
+\(\overline{2} = \{\dots, -8, -3, 2, 7, 12, \dots\}\)
+\\
+\\
+\(\overline{3} = \{\dots, -7, -2, 3, 8, 13, \dots\}\)
+\\
+\\
+\(\overline{4} = \{\dots, -6, -1, 4, 9, 14, \dots\}\)
+\(\blacksquare\)
+
+\newpage
+\subsection*{Problem 36. c}
+Write each set by listing its elements.
+\\
+\\
+\(\mathbb{Z}/5\mathbb{Z} = \{\overline{0}, \overline{1}, \overline{2}, \overline{3}, \overline{4}\}\)
+\\
+\\
+Where
+\\
+\\
+\(\overline{0} = \{\dots, -10, -5, 0, 5, 10,\dots\}\)
+\\
+\\
+\(\overline{1} = \{\dots, -9, -4, 1, 6, 11, \dots\}\)
+\\
+\\
+\(\overline{2} = \{\dots, -8, -3, 2, 7, 12, \dots\}\)
+\\
+\\
+\(\overline{3} = \{\dots, -7, -2, 3, 8, 13, \dots\}\)
+\\
+\\
+\(\overline{4} = \{\dots, -6, -1, 4, 9, 14, \dots\}\)
+\(\blacksquare\)
+
+\newpage
+\section{\textit{Section 1}}
+\subsection*{Problem 2}
+Compute \((a * b) * c\) and \(a * (b * c)\). Can you say on the basis of this computation whether \(*\) is associative?
+\\
+\\
+\((a * b) * c = b * c = a\)
+\\
+\\
+\(a * (b * c) = a * a = a\)
+\\
+\\
+Based on just this computation, is not possible to know if \(*\) is associative, because it has to hold for every element in the set.
+
+\newpage
+\subsection*{Problem 8}
+\(*\) defined on \(\mathbb{Q}\) by letting \(a * b = 2ab + 3\)
+\\
+\\
+It is commutative since \(a * b = 2ab + 3 = 2ba + 3 = b * a\) for every \(a, b \in \mathbb{Q}\).
+\\
+\\
+It is not associative since \((a * b) * c = (2ab + 3) * c = 4abc + 6c + 3 \neq 4abc + 6a + 3 = a * (2bc + 3) = a * (b * c)\) for every \(a, b, c \in \mathbb{Q}\).
+\\
+\\
+Finally, \(*\) does not have any identity element since there is not element \(e\) that satisfies \(a * e = 2a + 3 \neq a\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 32}
+Prove if the statement is true or give a counterexample.
+\\
+\\
+Every commutative binary operation on a set having just two elements is associative.
+\subsection*{Proof:}
+We are going to proceed by counterexample.
+\\
+\\
+Consider, \[
+\begin{array}{c|cc}
+* & a & b \\
+\hline
+a & a & a \\
+b & a & b \\
+\end{array}
+\]
+\\
+\\
+Then \((a * b) * b = b * b = b\)
+\\
+\\
+But \(a * (b * b) = a * b = a\).
+\\
+\\
+Therefore, \(*\) is not associative. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 40}
+Function composition \(\circ\) on \(F\) is commutative.
+\subsection*{Proof:}
+We are going to proceed by counterexample.
+\\
+\\
+Consider \(f(x) = x^2\) and \(g(x) = x + 1\).
+\\
+\\
+Then \((f \circ g) (x) = f(g(x)) = (x + 1)^2 \neq x^2 + 1 = g(f(x)) = (g \circ f) (x)\)
+\\
+\\
+Therefore, the composition of function is not commutative. \(\blacksquare\)
+
+\end{document}

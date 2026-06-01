@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath}
+
+\begin{document}
+
+Performing the division in the order \( z - 2 \), then \( y - 1 \), then \( x + 3 \), we get
+
+\(
+f = \bigl(x^2 + 2xy^3\bigr)(z - 2) + \bigl(-6y^4 + 4xy^3\bigr) + 0
+\)
+
+Next, divide the remainder by \(y - 1\):
+
+\(
+-6y^4 + 4xy^3 = \bigl(-6y^3 - 6y^2 - 6y - 6 + 4xy^2 + 4xy + 4x\bigr)(y - 1) + \text{constant remainder in } x
+\)
+
+Finally, divide the constant remainder by \(x + 3\) to get the form
+
+\(
+f = f_1(x + 3) + f_2(y - 1) + f_3(z - 2),
+\)
+
+where
+
+\(
+\begin{aligned}
+f_1 &= \text{the polynomial from dividing the remainder by } x+3, \\
+f_2 &= -6y^3 - 6y^2 - 6y - 6 + 4xy^2 + 4xy + 4x, \\
+f_3 &= x^2 + 2xy^3.
+\end{aligned}
+\)
+
+\end{document}

@@ -1,0 +1,160 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{amsmath}
+
+\title{HW 8}
+\author{Brian Martínez}
+\date{October 2025}
+
+\begin{document}
+\maketitle
+\subsection*{Problem 1}
+Let \( I \subseteq k[x_1, \ldots, x_n] \) be an ideal. We show that \( G = \{g_1, \ldots, g_t\} \subseteq I \) is a Gröbner basis of \( I \) if and only if the leading term of any element of \( I \) is divisible by one of the \( \mathrm{LT}(g_i) \).
+
+\subsection*{Proof}
+
+We prove both implications separately.
+
+\subsubsection*{($\Rightarrow$) If \( G \) is a Gröbner basis, then \( \mathrm{LT}(f) \) is divisible by some \( \mathrm{LT}(g_i) \) for any \( f \in I \).}
+\\
+\\
+By the definition of a Gröbner basis (Definition 2.5-5), if \( G \) is a Gröbner basis of \( I \), then:
+\[
+\langle \mathrm{LT}(g_1), \ldots, \mathrm{LT}(g_t) \rangle = \langle \mathrm{LT}(I) \rangle.
+\]
+Since \( \langle \mathrm{LT}(I) \rangle \) is a monomial ideal, by \textbf{Lemma 2.4-2}, a monomial \( \mathrm{LT}(f) \) lies in \( \langle \mathrm{LT}(I) \rangle \) if and only if \( \mathrm{LT}(f) \) is divisible by some \( \mathrm{LT}(g_i) \).
+\\
+\\
+Therefore, for any \( f \in I \), \( \mathrm{LT}(f) \in \langle \mathrm{LT}(I) \rangle \), and by Lemma 2.4-2, \( \mathrm{LT}(f) \) is divisible by some \( \mathrm{LT}(g_i) \).
+
+\subsubsection*{($\Leftarrow$) If the leading term of any element of \( I \) is divisible by some \( \mathrm{LT}(g_i) \), then \( G \) is a Gröbner basis of \( I \).}
+
+Assume that for every \( f \in I \), \( \mathrm{LT}(f) \) is divisible by some \( \mathrm{LT}(g_i) \).
+\\
+\\
+By \textbf{Lemma 2.4-2}, this implies that \( \mathrm{LT}(f) \in \langle \mathrm{LT}(g_1), \ldots, \mathrm{LT}(g_t) \rangle \).
+\\
+\\
+Therefore, \( \langle \mathrm{LT}(I) \rangle \subseteq \langle \mathrm{LT}(g_1), \ldots, \mathrm{LT}(g_t) \rangle \).
+\\
+\\
+Since \( G \subseteq I \), the reverse inclusion \( \langle \mathrm{LT}(g_1), \ldots, \mathrm{LT}(g_t) \rangle \subseteq \langle \mathrm{LT}(I) \rangle \) also holds.
+\\
+\\
+Thus, \( \langle \mathrm{LT}(g_1), \ldots, \mathrm{LT}(g_t) \rangle = \langle \mathrm{LT}(I) \rangle \), and by Definition 2.5-5, \( G \) is a Gröbner basis of \( I \). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2}
+Use Buchberger’s Algorithm (as stated in Theorem 2.7-2) to find a Gröbner basis for the ideal
+\[
+I = \langle x^2 y - 1, \; x y^2 - x \rangle
+\]
+in \( \mathbb{Q}[x, y] \) with respect to the \textbf{grlex} (graded lexicographic) order, where \( x > y \).
+\subsection*{Solution}
+We are asked to apply Buchberger’s Algorithm (Theorem 2.7-2) to compute a Gröbner basis for
+\[
+I = \langle x^2 y - 1, \; x y^2 - x \rangle
+\]
+in $\mathbb{Q}[x, y]$ with respect to the graded lexicographic order (\textbf{grlex}) with $x > y$.
+
+\subsubsection*{Step 1. Initial generators}
+Let
+\[
+f_1 = x^2 y - 1, \qquad f_2 = x y^2 - x.
+\]
+Their leading terms under the grlex order are
+\[
+\mathrm{LT}(f_1) = x^2 y, \qquad \mathrm{LT}(f_2) = x y^2.
+\]
+We start with
+\[
+F_1 = \{\, f_1, f_2 \,\}.
+\]
+
+\subsubsection*{Step 2. Compute $S(f_1,f_2)$}
+The least common multiple of the leading terms is
+\[
+\mathrm{lcm}(x^2 y, x y^2) = x^2 y^2.
+\]
+Hence,
+\[
+S(f_1,f_2) = \frac{x^2 y^2}{x^2 y} f_1 - \frac{x^2 y^2}{x y^2} f_2 
+= y f_1 - x f_2 = (x^2 y^2 - y) - (x^2 y^2 - x^2) = x^2 - y.
+\]
+The remainder upon division by $F_1$ is nonzero, so we add
+\[
+f_3 := x^2 - y.
+\]
+Thus,
+\[
+F_2 = \{\, f_1, f_2, f_3 \,\}.
+\]
+
+\subsubsection*{Step 3. Compute $S(f_1,f_3)$}
+We have
+\[
+\mathrm{lcm}(x^2 y, x^2) = x^2 y.
+\]
+Then
+\[
+S(f_1,f_3) = f_1 - y f_3 = (x^2 y - 1) - (x^2 y - y^2) = y^2 - 1.
+\]
+The remainder is nonzero, so we set
+\[
+f_4 := y^2 - 1.
+\]
+Hence
+\[
+F_3 = \{\, f_1, f_2, f_3, f_4 \,\}.
+\]
+
+\subsubsection*{Step 4. Compute $S(f_2,f_3)$}
+\[
+\mathrm{lcm}(x y^2, x^2) = x^2 y^2.
+\]
+Thus,
+\[
+S(f_2,f_3) = y^2 f_3 - x f_2 = (x^2 y^2 - y^3) - (x^2 y^2 - x^2) = x^2 - y^3.
+\]
+Reduce by $f_3 = x^2 - y$:
+\[
+(x^2 - y^3) - (x^2 - y) = -y^3 + y = -y (y^2 - 1).
+\]
+Since this is a multiple of $f_4 = y^2 - 1$, the remainder is $0$.
+No new polynomials are added:
+\[
+F_4 = F_3.
+\]
+
+All other $S$-polynomials among $f_1,f_2,f_3,f_4$ reduce to $0$, so Buchberger’s Algorithm terminates.
+
+\subsubsection*{Step 5. Result of the algorithm}
+
+The resulting Gröbner basis obtained by Buchberger’s Algorithm is
+\[
+\boxed{
+F_5 = \{\, x^2 y - 1, \; x y^2 - x, \; x^2 - y, \; y^2 - 1 \,\}.
+}
+\]
+
+\textbf{Note:} This is a Gröbner basis for $I$, but \emph{it is not reduced}.  
+Indeed, $\mathrm{LT}(x^2 - y) = x^2$ divides $\mathrm{LT}(x^2 y - 1) = x^2 y$, so the set is not reduced.
+
+\subsubsection*{Step 6. Reduced Gröbner basis}
+To obtain the reduced Gröbner basis, we eliminate redundant elements and reduce each polynomial modulo the others:
+\[
+x^2 y - 1 \equiv y^2 - 1 \pmod{(x^2 - y)}, \qquad
+x y^2 - x = x(y^2 - 1).
+\]
+Thus, $f_1$ and $f_2$ are redundant. The reduced Gröbner basis is therefore
+\[
+\boxed{ G_{\text{red}} = \{\, x^2 - y, \; y^2 - 1 \,\}. }
+\]
+
+\end{document}

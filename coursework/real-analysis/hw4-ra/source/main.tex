@@ -1,0 +1,295 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{mathrsfs}
+
+\title{HW4}
+\author{Brian Martínez}
+\date{Feb 2025}
+
+\begin{document}
+
+\maketitle
+
+\section{Section 4.1}
+\subsection*{Problem 4.1.3 (b)}
+Write out the first seven terms of each sequence. \(b_n = \frac{(-1)^n}{n}\)
+\subsection*{Solution:}
+\[b_1 = \frac{(-1)^1}{1} = -1\]
+
+\[b_2 = \frac{(-1)^2}{2} = \frac{1}{2}\]
+
+\[b_3 = \frac{(-1)^3}{3} = \frac{-1}{3}\]
+
+\[b_4 = \frac{(-1)^4}{4} = \frac{1}{4}\]
+
+\[b_5 = \frac{(-1)^5}{5} = \frac{-1}{5}\]
+
+\[b_6 = \frac{(-1)^6}{6} = \frac{1}{6}\]
+
+\[b_7 = \frac{(-1)^7}{7} = \frac{-1}{7}\]
+
+\newpage
+\subsection*{Problem 4.1.7 (a)}
+Using any of the results in this section, prove the following.
+\subsection*{Solution:}
+\subsection*{Problem 4.1.7 (a)}
+Using any of the results in this section, prove the following.
+\subsection*{Solution:}
+
+\[
+\lim_{n \to \infty} \frac{1}{2 + 3n} = 0
+\]
+
+For a formal proof using the definition, we must show that:
+
+\[
+\forall \epsilon > 0, \quad \exists N \in \mathbb{N} \text{ such that } n \geq N \Rightarrow \left| \frac{1}{2 + 3n} - 0 \right| < \epsilon.
+\]
+
+Since
+
+\[
+\left| \frac{1}{2 + 3n} - 0 \right| = \frac{1}{2 + 3n},
+\]
+
+we require
+
+\[
+\frac{1}{2 + 3n} < \epsilon.
+\]
+
+Rearranging,
+
+\[
+2 + 3n > \frac{1}{\epsilon}.
+\]
+
+Solving for \(n\),
+
+\[
+3n > \frac{1}{\epsilon} - 2.
+\]
+
+\[
+n > \frac{\frac{1}{\epsilon} - 2}{3}.
+\]
+
+Setting 
+
+\[
+N = \left\lceil \frac{\frac{1}{\epsilon} - 2}{3} \right\rceil,
+\]
+
+we ensure that for all \(n \geq N\),
+
+\[
+\frac{1}{2 + 3n} < \epsilon.
+\]
+
+However, Substituting \( \epsilon = \frac{1}{2} \), we get
+
+\[
+n > \frac{\frac{1}{(1/2)} - 2}{3} = \frac{2 - 2}{3} = \frac{0}{3} = 0.
+\]
+
+Thus, \( N = \lceil 0 \rceil = 0 \). However, for a strict inequality \( \frac{1}{2 + 3n} < \frac{1}{2} \), we require
+
+\[
+2 + 3n > 2.
+\]
+
+\[
+3n > 0 \Rightarrow n > 0.
+\]
+
+So, the smallest valid choice is \( N = 1 \), ensuring that for all \( n \geq 1 \), the inequality holds.
+\\
+\\
+Thus, by the definition of limits, we conclude:
+
+\[
+\lim_{n \to \infty} \frac{1}{2 + 3n} = 0.
+\] \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 4.1.9 (a)}
+For each of the following, prove or give a counterexample.
+\\
+\\
+If \((s_n)\) converges to \(s\), then \((|s_n|)\) converges to \(|s|\).
+\subsection*{Proof:}
+We need to show that if \( (s_n) \) converges to \( s \), then \( (|s_n|) \) converges to \( |s| \).
+\\
+\\
+Since \( (s_n) \) converges to \( s \), we have
+
+\[\forall \epsilon > 0, \exists N \in \mathbb{N} \text{ such that } n \geq N \Rightarrow |s_n - s| < \epsilon.\]
+
+Using the triangle inequality
+
+\[||s_n| - |s|| \leq |s_n - s|\]
+
+Since \(|s_n - s| < \epsilon\) for sufficiently large \(n\), it follows that
+
+\[||s_n| - |s|| \leq |s_n - s| < \epsilon\]
+
+By the definition, this implies
+
+\[\lim |s_n| = |s|.\]
+
+Conclusion: The sequence \((|s_n|)\) converges to \(|s|\), proving the statement.
+
+\newpage
+\subsection*{Problem 4.1.9 (b)}
+For each of the following, prove or give a counterexample.
+\\
+\\
+If \((|s_n|)\) is convergent, then \((s_n)\) is convergent.
+\subsection*{Proof:}
+We are going to proceed by counterexample.
+\\
+\\
+Consider the sequence
+
+\[s_n = (-1)^n.\]
+
+Taking absolute values:
+
+\[|s_n| = |(-1)^n| = 1 \quad \text{for all } n.\]
+
+Since the sequence \((|s_n|)\) is constantly 1, it is convergent with
+
+\[\lim_{n \to \infty} |s_n| = 1.\]
+
+The original sequence \(s_n = (-1)^n\) does not converge because it oscillates between \(-1\) and \(1\) indefinitely.
+\\
+\\
+We have found a sequence \((s_n)\) such that \((|s_n|)\) is convergent but \((s_n)\) itself is not. Therefore, the given statement is false.
+
+\newpage
+\subsection*{Problem 4.1.9 (c)}
+For each of the following, prove or give a counterexample.
+\\
+\\
+If \(\lim s_n = 0\) if and only if \(\lim |s_n| = 0\).
+\subsection*{Proof:}
+The key difference between \(s_n\) and \(|s_n|\) is that \(s_n\) can take both positive and negative values, while \(|s_n|\) always remains nonnegative. In terms of convergence, if \(s_n\) converges to a limit \(s\), then \(|s_n|\) does not necessarily converge to \(|s|\), though if \(|s_n|\) approaches zero, \(s_n\) must also tend to zero. Additionally, some sequences may diverge due to oscillation while their absolute values converge (e.g., \(s_n = (-1)^n\) diverges, but \(|s_n| = 1\) converges).
+\\
+\\
+We show that the statement is true.
+\\
+\\
+If \(\lim s_n = 0\), then \(\lim |s_n| = 0\)
+\\
+\\
+We assume that
+
+\[\lim s_n = 0.\]
+
+By the definition of limits, for every \(\epsilon > 0\), there exists \(N\) such that for all \(n \geq N\)
+
+\[|s_n - 0| = |s_n| < \epsilon.\]
+
+Since \(|s_n|\) is just the absolute value of \(s_n\), it follows that
+
+\[\lim |s_n| = 0.\]
+
+Thus, this direction is true.
+
+If \( \lim |s_n| = 0 \), then \( \lim s_n = 0 \)
+
+We assume that
+
+\[\lim |s_n| = 0.\]
+
+To show that \(\lim s_n = 0\), consider that for any \(\epsilon > 0\), there exists \(N\) such that for all \(n \geq N\):
+
+\[|s_n| < \epsilon.\]
+
+This means \(-\epsilon < s_n < \epsilon\), which forces \(s_n\) to approach \(0\). Therefore
+
+\[\lim s_n = 0.\]
+
+Thus, both directions hold, and the statement is true.
+
+\newpage
+\subsection*{Problem 4.1.15 (a)}
+Prove that \(x\) is an accumulation point of a set \(S\) iff there exists a sequence \((s_n)\) of points in \(S\{x\}\) such that \((s_n)\) converges to \(x\).
+\subsection*{Proof:}
+\textbf{Forward Direction (\(\Rightarrow\))}
+
+Assume \( x \) is an accumulation point of \( S \). By definition, every neighborhood of \( x \) contains at least one point of \( S \setminus \{x\} \). This means that for every \( \epsilon > 0 \), there exists \( s \in S \setminus \{x\} \) such that:
+
+\[s \in N_{\epsilon}(x) = \{ y \in \mathbb{R} \mid |y - x| < \epsilon \}.\]
+
+To construct a sequence \((s_n)\), for each \(n \in \mathbb{N}\), choose \(s_n \in S \setminus \{x\}\) such that
+
+\[|s_n - x| < \frac{1}{n}.\]
+
+Since \( |s_n - x| \to 0 \), it follows that
+
+\[\lim s_n = x.\]
+
+Thus, such a sequence exists, proving this direction.
+\\
+\\
+\\
+\textbf{Reverse Direction (\(\Leftarrow\))}:
+
+Assume there exists a sequence \( (s_n) \) in \( S \setminus \{x\} \) such that \( \lim s_n = x \). 
+
+By the definition of sequence convergence, for every \( \epsilon > 0 \), there exists \( N \) such that for all \( n \geq N \)
+
+\[|s_n - x| < \epsilon.\]
+
+Since each \( s_n \) is in \( S \setminus \{x\} \), every \( \epsilon \)-neighborhood of \( x \) contains at least one point of \( S \setminus \{x\} \). 
+
+Thus, \( x \) is an accumulation point of \( S \).
+\\
+\\
+\\
+Since both directions are proven, we conclude
+
+\[x \text{ is an accumulation point of } S \iff \text{ there exists a sequence } (s_n) \text{ in } S \setminus \{x\} \text{ such that } \lim s_n = x.\] \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 4.1.15 (b)}
+Prove that a set \(S\) is closed iff, whenever \((s_n)\) is a convergent sequence of points in \(S\), it follows that \(\lim s_n\) is in \(S\).
+\subsection*{Proof:}
+\textbf{Forward Direction (\(\Rightarrow\))} 
+\\
+\\
+Assume that \( S \) is a closed set. We need to show that if \( (s_n) \) is a sequence in \( S \) that converges to some limit \( L \), then \( L \in S \).
+\\
+\\
+By definition, a \textit{closed set} contains all of its accumulation points. Since \( (s_n) \) is a sequence in \( S \) and it converges to \( L \), the point \( L \) is an accumulation point of \( S \). Since \( S \) is closed, it must contain all of its accumulation points, so \( L \in S \).
+\\
+\\
+Thus, whenever a sequence in \( S \) converges, its limit is in \( S \).
+\\
+\\
+\textbf{Reverse Direction (\(\Leftarrow\))} 
+\\
+\\
+Assume that whenever a sequence \( (s_n) \) of points in \( S \) converges, its limit is also in \( S \). We need to prove that \( S \) is closed, meaning it contains all its accumulation points.
+\\
+\\
+Let \( x \) be an accumulation point of \( S \). By definition, this means that there exists a sequence \( (s_n) \) in \( S \setminus \{x\} \) such that \( \lim s_n = x \).
+\\
+\\
+By our assumption, since \( (s_n) \) is a sequence in \( S \) that converges to \( x \), it must follow that \( x \in S \).
+\\
+\\
+Since we have shown that every accumulation point of \( S \) is in \( S \), it follows that \( S \) is closed.
+\\
+\\
+Since both directions are proved, we conclude
+
+\[S \text{ is closed} \iff \text{ every convergent sequence in } S \text{ has its limit in } S.\] \(\blacksquare\)
+
+\end{document}

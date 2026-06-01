@@ -1,0 +1,271 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+
+\title{HW2 MA}
+\author{Brian Martínez}
+\date{January 2024}
+
+\begin{document}
+
+\maketitle
+
+\section{Section 2}
+\subsection*{Problem 6}
+Determine whether the binary operation \(*\) give a group structure on the given set.
+\\
+\\
+Let \(*\) be defined on \(\mathbb{C}\) by letting \(a * b = |ab|\)
+\subsection*{Proof:}
+First of all, since the multiplication of two complex numbers results in a complex number. On other words, \((a + bi)(c + di) = (ac - bd) + (ad + bc)i\) and \(\mathbb{C}\) is close under multiplication and, therefore, \(\mathbb{C}\) is close under \(*\). For example, \((a + bi)*(c + di) = |(a + bi)(c + di)| = |(ac - bd) + (ad + bc)i|\)
+\\
+\\
+For the following problems, I will employ complex number notation for simplicity. For example, if \(a \in \mathbb{C}\), then \(a\) is of the form \(a = x + yi\) for some \(x, y \in \mathbb{R}\).
+\\
+\\
+\textbf{I)} Let \(a, b\) and \(c \in \mathbb{C}\).  
+\\
+\\
+Therefore, by the absolute value properties,
+\\
+\\
+\(a * (b * c) = a * |bc| = |a|bc|| = |a|·|bc| = 
+ |a|·|b|·|c| = |ab|·|c| = ||ab|c| =|ab| * c = (a * b) * c\)
+\\
+\\
+Then the operation is associative on \(\mathbb{C}\).
+\\
+\\
+\textbf{II)} For the identity element we need an element \(e \in \mathbb{C}\) that holds \(e * a = a * e = a\) for every element \(a \in \mathbb{C}\).
+\\
+\\
+Hence, let \(e = 1 + 0i\), and we have,
+\\
+\\
+\(1 * a = |1||a| = a * 1 = |a||1| = |a| = a\)
+\\
+\\
+\textbf{III)} Finally, let \(a \in \mathbb{C}\) and consider some \(a' \in \mathbb{C}\) that satisfies \(a' = \frac{1}{a}\).
+\\
+\\
+Then \(a * a' = a * \frac{1}{a} = |a \frac{1}{a}| = 1\) and 
+\\
+\\
+\(a' * a = \frac{1}{a} * a = |\frac{1}{a} a| = 1\).
+\\
+\\
+But this does not hold for \(a = 0\) because \(\frac{1}{0}\) is not define.
+\\
+\\
+Therefore, the binary operation \(*\) is not a group structure on \(\mathbb{C}\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 9}
+Determine whether the binary operation \(*\) give a group structure on the given set.
+\\
+\\
+Let \(*\) be defined on the set \(\{e, a, b\}\) by the table
+\begin{center}
+\begin{tabular}{c|ccc}
+$\ast$ & $e$ & $a$ & $b$ \\ \hline
+$e$ & $e$ & $a$ & $b$ \\
+$a$ & $a$ & $e$ & $b$ \\
+$b$ & $b$ & $b$ & $e$ \\
+\end{tabular}
+\end{center}
+\subsection*{Proof:}
+\textbf{I)} Consider \((e * a) * b = a * b = b = e * b = e * (a * b)\)
+\\
+\\
+Therefore, it is clear that \(*\) is associative.
+\\
+\\
+\textbf{II)} Now, it is clear that \(e\) is the identity element since 
+\\
+\\
+\(e * a = a * e = a\)
+\\
+\\
+\(e * b = b * e = b\)
+\\
+\\
+and \(e * e = e\).
+\\
+\\
+\textbf{III)} Finally, there are inverse element for each element of the set and these are unique.
+\\
+\\
+\(a * a = e\), \(b * b = e\) and \(e * e = e\).
+\\
+\\
+Therefore, the binary operation \(*\) is a group structure on \(\{e, a, b\}\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 10. a}
+Let \(n\) be a positive integer and let \(n\mathbb{Z} = \{nm | m \in \mathbb{Z}\}\) be a group with \(+\).
+\subsection*{Proof:}
+\textbf{I)} Consider \(a, b\) and \(c \in n\mathbb{Z}\), and, therefore, those elements have the form of \(a = nx\), \(b = ny\) and \(c = nz\) for some \(x, y\) and \(z \in \mathbb{Z}\).
+\\
+\\
+Hence, \(a + (b + c) = nx + n(y + z) = n(x + y + z) = n(x + y) + nz = (a + b) + c\)
+\\
+\\
+Since associative holds with the usual \(+\) on \(\mathbb{Z}\), we are done.
+\\
+\\
+\textbf{II)} Since \(0\) is the identity element on \(\langle \mathbb{Z}, + \rangle\) and \(n·0 = 0\), we conclude that \(e = 0\).
+\\
+\\
+In fact, \(a + 0 = 0 + a = a\) for every \(a \in n\mathbb{Z}\).
+\\
+\\
+\textbf{III)} For the inverse, we can consider \(a, a' \in n\mathbb{Z}\) where \(a' = -a\).
+\\
+\\
+then \(a + a' = a - a = n(x - x) = n0 = 0\) and
+\\
+\\
+\(a' + a = -a + a = n(-x + x) = n0 = 0\)
+\\
+\\
+For some \(x \in \mathbb{Z}\).
+\\
+\\
+Therefore, \(\langle n\mathbb{Z}, + \rangle\) is a group. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 10. b}
+Show that \(\langle n\mathbb{Z}, + \rangle \simeq \langle \mathbb{Z}, + \rangle\).
+\subsection*{Proof:}
+ First, consider the function \(f: n\mathbb{Z} \rightarrow \mathbb{Z}\) that satisfy \(f(x) = \frac{x}{n}\), where \(\frac{x}{n} \in \mathbb{Z}\) since \(x \in n\mathbb{Z}\).
+\\
+\\
+Now, we have to prove that this is a one-to-one correspondence.
+\\
+\\
+consider \(a, b \in n\mathbb{Z}\), then \(f(a) = f(b)\)
+\\
+\\
+if and only if \(\frac{a}{n} = \frac{b}{n}\)
+\\
+\\
+if and only if \(n\frac{a}{n} = n\frac{b}{n}\)
+\\
+\\
+if and only if \(a = b\).
+\\
+\\
+On the other hand, consider \(x = ny\) for some \(x, y \in n\mathbb{Z}\).
+\\
+\\
+Then \(f(x) = \frac{x}{n} = \frac{ny}{n} = y\).
+\\
+\\
+Finally, we need to prove the homomorphism property.
+\\
+\\
+Consider \(a, b \in n\mathbb{Z}\),
+\\
+\\
+then \(f(a + b) = \frac{a + b}{n} = \frac{a}{n} + \frac{b}{n} = f(a) + f(b)\).
+\\
+\\
+Therefore, there is an isomorphism from \(\langle n\mathbb{Z}, + \rangle\) to \(\langle \mathbb{Z}, + \rangle\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 19}
+Let \(S\) be the set of all real numbers except \(-1\). Define \(*\) on \(S\) by \(a * b = a + b + ab\)
+\subsection*{Proof (a):}
+Since we are using sums and multiplication on \(S\), then \(S\) is close under \(*\).Suppose \(a * b = -1\), that is possible if and only if \(a = -1\) or \(b = -1\) but \(S = \mathbb{R}-\{0\}\). Therefore, \(*\) is a binary operation.
+\\
+\\
+\subsection*{Proof (b):}
+Consider \(a, b\) and \(c \in S\).
+\\
+\\
+\(a * (b * c) = a * (b + c + bc) = a + b + c + bc + ab + ac + abc\)
+\\
+\\
+If we reorganize this,
+\\
+\\
+\( = c + (a + b + ab) + c(a + b + ab) = (a + b + ab) * c = (a * b) * c\).
+\\
+\\
+Now, consider \(e = 0\) as the identity element. 
+\\
+\\
+In fact, \(a * 0 = 0 * a = a + 0 + a0 = a\) for every element \(a \in S\). 
+\\
+\\
+Finally, for \(x, a \in S\), we can just isolate the \(x\) in order to find the inverse of \(a\).
+\\
+\\
+\(a + x + ax = 0\)
+\\
+\\
+\(x + ax = -a\)
+\\
+\\
+\(x(1 + a) = -a\)
+\\
+\\
+\(x = \frac{-a}{(1 + a)}\)
+\\
+\\
+Indeed, \(a * \frac{-a}{(1 + a)} = a + \frac{-a}{(1 + a)} + a\frac{-a}{(1 + a)} = \frac{a^2 + a -a}{(1 + a)} + \frac{-a^2}{(1 + a)} = \frac{a^2 - a^2}{(1 + a)} = \frac{0}{1 + a} = 0\).
+\\
+\\
+Therefore, \(\langle S, * \rangle\) is a group. \(\blacksquare\)
+\subsection*{Proof (c):}
+\(2 * x * 3 = (2 + x + 2x) * 3\)
+\\
+\\
+\(= 3 + (2 + x + 2x) + (6 + 3x + 6x)\)
+\\
+\\
+\(= 12x + 11\)
+\\
+\\
+Then \(12x + 12 = 7\) if and only if \(x = \frac{-4}{12} = \frac{-1}{3}\).\(\blacksquare\)
+
+\newpage
+\subsection*{Problem 33}
+Prove that \((a * b)^n = a^n * b^n\)
+\subsection*{Proof:}
+Consider for the base case, \(n = 0\).  
+\\
+\\
+Then \((a * b)^0 = 1 = a^0 * b^0\). Therefore, the property holds for the base case.
+\\
+\\
+Assume that this property holds for \(n = k\), that means, \((a * b)^k = a^k * b^k\)
+\\
+\\
+Now, let \(n = k + 1\), \((a * b)^{k + 1} = (a * b) * (a * b)^k\)
+\\
+\\
+Using our inductive hypothesis,
+\\
+\\
+\((a * b) * (a * b)^k = a * b * a^k * b^k = a * a^k * b * b^k = a^{k + 1} * b^{k + 1}\)
+\\
+\\
+Therefore, from the principle of mathematical induction, we conclude \((a * b)^{n} = a^{n} * b^{n}\).\(\blacksquare\)
+
+\newpage
+\subsection*{Problem 35}
+Rewrite the element \((a * b)^2\) in the form \(b^ka^r\).
+\subsection*{Proof:}
+\((a * b)^2 = (b * a^3)^2\) by definition on this group.
+\\
+\\
+\(= b^2 * a^6\) by exercise 33 and exponents properties.
+\\
+\\
+Therefore, \((a * b)^2\) is \(b^2a^6\). \(\blacksquare\)
+
+\end{document}

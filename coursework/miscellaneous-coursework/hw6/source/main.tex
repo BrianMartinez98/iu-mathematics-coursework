@@ -1,0 +1,230 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage[mathscr]{euscript}
+
+\title{HW6}
+\author{Brian Martínez}
+\date{September 2023}
+
+\begin{document}
+
+\maketitle
+
+\section{\textit{Section 2.2}}
+\subsection*{Problem 9. c}
+Let \(A\), \(B\) and \(C\) be sets.
+\\
+\\
+\(A \subseteq B\) if and only if \(A - B = \emptyset\).
+
+\subsection*{Proof:}
+I am going to prove it by prats. First, \textbf{(\(\rightarrow\))}.
+\\
+\\
+If \(A \subseteq B\), then \(A - B = \emptyset\).
+\\
+\\
+We are going to proceed by contrapositive.
+\\
+\\
+Let \(x\) be an arbitrary element. Suppose \(x \in A - B\).
+\\
+\\
+Then \(x \notin B\)
+\\
+\\
+Then using the subset definition \(A \nsubseteq B\).
+\\
+\\
+We have proved the contrapositive and that means, the original statement is true as well. 
+\\
+\\
+Now, we are going to prove the other direction \textbf{(\(\leftarrow\))}.
+\\
+\\
+If \(A - B = \emptyset\), then \(A \subseteq B\).
+\\
+\\
+We are going to proceed by contradiction. 
+\\
+\\
+Let \(x\) be an arbitrary element. Suppose \(A - B = \emptyset\) and \(A \nsubseteq B\).
+\\
+\\
+Therefore, every element in \(A\) is also in \(B\). In other words, every \(x\in A\) is also in \(B\). Therefore, \(A \subseteq B\). But that contradicts our assumption that \(A \nsubseteq B\), Thus, our assumption must be wrong and the statement, if \(A - B = \emptyset\), then \(A \subseteq B\), is true. 
+\\
+\\
+Since we have proved both directions and \(x\) was arbitrary, we conclude
+\\
+\\
+\(A \subseteq B\) if and only if \(A - B = \emptyset\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 10}
+Let \(A\), \(B\), \(C\) and \(D\) be sets.
+\\
+\\
+If \(C\subseteq A\) and \(D\subseteq B\), then \(D - A\subseteq B - C\).
+\subsection*{Proof:}
+Suppose \(C\subseteq A\) and \(D\subseteq B\).
+\\
+\\
+Now, we want to proof \(D - A\subseteq B - C\).
+\\
+\\
+Let an arbitrary element \(x\), be in \(D - A\).
+\\
+\\
+Since \(D\subseteq B\), if \(x \in D - A\), then \(x \in B\).
+\\
+\\
+by assumption, \(C \subseteq A\) and \(x \in D - A\), Therefore, since \(x \notin A\), \(x \notin C\). Therefore, \(x \in B - C\).
+\\
+\\
+Therefore, if \(C\subseteq A\) and \(D\subseteq B\), then \(D - A\subseteq B - C\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 11}
+If \(A\cap C \subseteq B \cap C\), then \(A\subseteq B\).
+\subsection*{Proof:}
+We are going to proceed by a constructive proof.
+\\
+\\
+Suppose \(A = \{1, 2\}\), \(B = \{2, 3\}\) and \(C = \{2, 4\}\).
+\\
+\\
+Then \(A\cap C = \{2\} \subseteq B \cap C = \{2\}\).
+\\
+\\
+Therefore, the antecedent is true.
+\\
+\\
+However, the consequent is false since \(A = \{1, 2\} \nsubseteq B = \{2, 3\}\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 15. a}
+\(A \times (B \cap C) = (A \times B) \cap (A \times C)\)
+\subsection*{Proof:}
+We are going to proceed by a direct proof.
+\\
+\\
+Let \(x\) and \(y\) be arbitrary elements.
+\\
+\\
+Suppose \((x, y) \in A \times (B \cap C)\).
+\\
+\\
+If and only if \(x \in A\) and \(y \in (B \cap C)\).
+\\
+\\
+If and only if \(x \in A\) and \(y \in B\) and \(y \in C\).
+\\
+\\
+If and only if (\(x \in A\) and \(y \in B\)) and (\(x \in A\) and \(y \in C\))
+\\
+\\
+If and only if \((x, y) \in (A \times B)\) and \((x, y) \in (A \times C)\)
+\\
+\\
+If and only if \((x, y) \in (A \times B) \cap (A \times C)\).
+\\
+\\
+Therefore, since \(x\) and \(y\) were arbitrary elements, \(A \times (B \cap C) = (A \times B) \cap (A \times C)\). \(\blacksquare\)
+
+\newpage
+\section{\textit{Section 2.3}}
+\subsection*{Problem 1. g}
+\(A_n = (0, 1/n)\) and \(\mathbb{A} = \{A_n : n \in \mathbb{N}\}\).
+\\
+\\
+Suppose any element \(x > 0\) in the interception \(\bigcap_{n \in \mathbb{A}} A_n\). Now, There is an \(n\) such that \(x > \frac{1}{n}\), but then \(x \notin A_n\) and that contradicts our assumption that \(x > 0\) is in the interception. Therefore, no element \(x \in \mathbb{A}\) is in the intersection and hence the intersection is empty.
+\\
+\\
+\(\bigcap_{n \in \mathbb{A}} A_n = \emptyset\)
+
+\newpage
+\subsection*{Problem 3. b}
+Let \(\mathscr{A}\) be a nonempty family of sets and let \(B\) a set. If \(A \subseteq B\) for all \(A \in \mathscr{A}\), then \(\bigcup_{A \in \mathscr{A}}A \subseteq B\)
+\subsection*{Proof:}
+Assume \(A \subseteq B\) for all \(A \in \mathscr{A}\). 
+\\
+\\
+Suppose, \(x \in \bigcup_{A \in \mathscr{A}}A\).
+\\
+\\
+Since for all \(A\in \mathscr{A}\), \(A \subseteq B\), then \(x \in B\). 
+\\
+\\
+Therefore, for any \(x\), if \(x\) is in \(\bigcup_{A \in \mathscr{A}}A\), then \(x\) is in \(B\). 
+\\
+\\
+\(\bigcup_{A \in \mathscr{A}}A \subseteq B\)             \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 5. b}
+Let \(\mathbb{R}\) be the universe and let \(\mathscr{A}\) be the empty family of subsets of \(\mathbb{R}\).
+\\
+\\
+Prove \(\bigcap_{A \in \mathscr{A}}A \subseteq \bigcup_{A \in \mathscr{A}}A\) is false in the case \(\bigcup_{A \in \mathscr{A}}A = \emptyset\).
+\subsection*{Proof:}
+Suppose \(x \in \bigcup_{A \in \mathscr{A}}A\).
+\\
+\\
+if and only if \(x \in A\) for some \(A \in \mathscr{A}\).
+\\
+\\
+But that is false, because there does not exist such \(x\) in \(A \in \mathscr{A}\).
+\\
+\\
+Hence there is no \(x\) in the union and hence it is the emptyset.
+\\
+\\
+Therefore, \(\bigcap_{A \in \mathscr{A}}A \subseteq \bigcup_{A \in \mathscr{A}}A\) is false (by Theorem 2.3.1). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 17}
+Suppose \(\mathscr{A} = \{A_i: i \in \mathbb{N}\}\) is a family of sets such that for all \(i, j \in \mathbb{N}\),
+if \(i \leq j\), then \(A_j \subseteq A_i\).
+\\
+\\
+Prove that for every \(k \in \mathbb{N}\), \(\bigcap^k_{i=1}A_i=A_k\).
+\subsection*{Proof:}
+(i) First, we are going to prove 
+\\
+\\
+\( \bigcap^k_{i=1}A_i \subseteq A_k\)
+\\
+\\
+Suppose an arbitrary \(x \in \bigcap^k_{i=1}A_i\)
+\\
+\\
+Then \(x \in \bigcap_{i \in \triangle}A_i\) with \(\triangle = \{1, \ldots ,k\}\)
+\\
+\\
+Therefore, \(x\)\ is in every \(A_i \in \mathscr{A}\) with \(i \in \{1, \ldots ,k\}\)
+\\ 
+\\
+Thus, \(x\) would be in \(A_k\)
+\\
+\\
+Hence, \( \bigcap^k_{i=1}A_i \subseteq A_k\)
+\\
+\\
+\\
+\\
+(ii)Now, we want to proof \(A_k \subseteq \bigcap^k_{i=1}A_i\)
+\\
+\\
+Suppose \(x \in A_k\) for a \(k \in \mathbb{N}\).
+\\
+\\
+Since \(k \geq i\), \(A_k\) is a subset of every \(A_i\).
+\\
+\\
+So \(x \in A_i\) for all \(i \in \{1, ..., k\}\)
+\\
+\\
+Thus, \(A_k \subseteq \bigcap^k_{i=1}A_i\)
+\(\blacksquare\)
+\end{document}

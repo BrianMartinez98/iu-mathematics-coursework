@@ -1,0 +1,41 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}
+
+\title{D2}
+\author{Brian Martínez}
+\date{January 2026}
+
+\begin{document}
+
+\maketitle
+
+Let $M$ be a non-empty set, and let $\delta: M \times M \rightarrow \mathbb{R}$ be the function defined by
+\[
+\delta(a, b) = \begin{cases}
+0 & \text{if } a = b, \\
+1 & \text{if } a \neq b.
+\end{cases}
+\]
+
+Prove that $\delta$ is a metric on $M$. This metric is called the \textbf{discrete metric}.
+
+\newpage
+Direction: If \(\mathcal{T}\) is the discrete topology, then \(\{x\} \in \mathcal{T}\) for all \(x \in X\).
+
+
+Proof:
+
+Recall that the discrete topology on a set \(X\) is defined as \(\mathcal{T} = \mathcal{P}(X)\), the power set of \(X\), which means it contains all subsets of \(X\).  
+
+A singleton \(\{x\}\) is, by definition, a subset of \(X\). Since \(\mathcal{T}\) contains every subset, it must include \(\{x\}\) for each \(x \in X\).  
+
+Therefore, every singleton is an open set in the discrete topology. \(\square\)
+
+\end{document}

@@ -1,0 +1,230 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{mathrsfs}
+
+\title{HW10}
+\author{Brian Martínez}
+
+\begin{document}
+
+\maketitle
+
+\section{Section 6.1}
+
+\subsection*{Problem 6.1.6}
+Let $f (x) = x^2 sin (1/x)$ for $x \not= 0$ and $f (0) = 0$.
+\\
+\\
+(a) Use the chain rule and the product rule to show that $f$ is differentiable at each $c \not= 0$ and find $f'(c)$. (You may assume that the derivative of $sin x$ is $cos x$ for all $x \in R$.)
+\\
+\\
+(b) Use Definition 6.1.1 to show that $f$ is differentiable at $x = 0$ and find $f'(0)$.
+\\
+\\
+(c) Show that $f'$ is not continuous at $x = 0$.
+\\
+\\
+(d) Let $g(x) = x^2$ if $x \leq 0$ and $g(x) = x2 sin (1/x)$ if $x > 0$. Determine whether or not $g$ is differentiable at $x = 0$. If it is, find $g'(0)$.
+\subsection*{Proof}
+\subsection*{(a)}
+We use the product and chain rules to differentiate $f(x)$ for $x \neq 0$. Writing $f(x)$ as a product
+\[
+f(x) = x^2 \sin(1/x),
+\]
+we differentiate using the product rule
+\[
+f'(x) = 2x \sin(1/x) + x^2 \cos(1/x) \cdot (-1/x^2).
+\]
+Simplifying,
+\[
+f'(x) = 2x \sin(1/x) - \cos(1/x).
+\]
+Thus, for $c \neq 0$, we have
+\[
+f'(c) = 2c \sin(1/c) - \cos(1/c).
+\]
+\subsection*{(b)}
+We use Definition 6.1.1, which states that $f$ is differentiable at $x = 0$ if the limit
+\[
+\lim_{x \to 0} \frac{f(x) - f(0)}{x - 0}
+\]
+exists. Since $f(0) = 0$, this simplifies to
+\[
+\lim_{x \to 0} \frac{x^2 \sin(1/x)}{x} = \lim_{x \to 0} x \sin(1/x).
+\]
+Since $|\sin(1/x)| \leq 1$, we have
+\[
+- |x| \leq x \sin(1/x) \leq |x|.
+\]
+Taking the limit as $x \to 0$, we obtain
+\[
+\lim_{x \to 0} x \sin(1/x) = 0.
+\]
+Thus, $f'(0) = 0$, proving differentiability at $x = 0$.
+\subsection*{(c)}
+To check continuity of $f'(x)$ at $x = 0$, we compute
+\[
+\lim_{x \to 0} f'(x) = \lim_{x \to 0} \left( 2x \sin(1/x) - \cos(1/x) \right).
+\]
+The first term $2x \sin(1/x)$ tends to $0$, but $\cos(1/x)$ oscillates between $-1$ and $1$, so the limit does not exist. Since $\lim_{x \to 0} f'(x)$ does not equal $f'(0) = 0$, $f'(x)$ is not continuous at $x = 0$.
+\subsection*{(d)}
+Define
+\[
+g(x) = \begin{cases} x^2, & x \leq 0, \\ x^2 \sin(1/x), & x > 0. \end{cases}
+\]
+For $x \leq 0$, differentiating $g(x) = x^2$ gives $g'(x) = 2x$, so $g'(0) = 0$. For $x > 0$, we have already computed
+\[
+f'(x) = 2x \sin(1/x) - \cos(1/x).
+\]
+Taking the limit
+\[
+\lim_{x \to 0^+} g'(x) = \lim_{x \to 0^+} (2x \sin(1/x) - \cos(1/x)).
+\]
+Since $\cos(1/x)$ oscillates, this limit does not exist. Therefore, $g'(x)$ is not defined at $ x = 0 $, so $ g(x) $ is not differentiable at $x = 0$. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 6.1.10}
+Suppose that $f: I \to \mathbb{R}$ and $g: I \to \mathbb{R}$ are differentiable at $ c \in I $. We prove the following properties of differentiation.
+\subsection*{Proof}
+\subsection*{(a)}
+By the definition of differentiability, we consider the limit
+\[
+(kf)'(c) =\lim_{x \to c} \frac{kf(x) - kf(c)}{x - c}.
+\]
+Factoring out the constant $k$, we get
+\[
+k \lim_{x \to c} \frac{f(x) - f(c)}{x - c}.
+\]
+Since $f$ is differentiable at $c$, the limit on the right-hand side exists and is equal to $f'(c)$. Thus, we obtain
+\[
+(kf)'(c) = k f'(c),
+\]
+which proves the result. \(\blacksquare\)
+
+\subsection*{(b)}
+By the definition of differentiability, we consider the limit
+\[
+(f + g)'(c) = \lim_{x \to c} \frac{(f+g)(x) - (f+g)(c)}{x - c}.
+\]
+Expanding the expression,
+\[
+\lim_{x \to c} \frac{f(x) + g(x) - (f(c) + g(c))}{x - c}.
+\]
+This can be rewritten as:
+\[
+\lim_{x \to c} \left( \frac{f(x) - f(c)}{x - c} + \frac{g(x) - g(c)}{x - c} \right).
+\]
+By the properties of limits,
+\[
+\lim_{x \to c} \frac{f(x) - f(c)}{x - c} + \lim_{x \to c} \frac{g(x) - g(c)}{x - c} = f'(c) + g'(c).
+\]
+Thus, we conclude that
+\[
+(f+g)'(c) = f'(c) + g'(c),
+\]
+which proves the result. \(\blacksquare\)
+
+\newpage
+\section{Section 6.2}
+\subsection*{Problem 6.2.5 (a)}
+Use the mean value theorem to establish the following inequalities.
+\\
+\\
+(a) $e^x > 1 + x$ for $x > 0$
+\subsection*{Proof}
+To prove this inequality using the Mean Value Theorem
+\[
+f'(c) = \frac{f(b) - f(a)}{b - a}.
+\]
+Let's define the function \(f(x) = e^x\) and consider the interval \([0, x]\) with \(x > 0\). By the MVT, there exists some \(c \in (0, x)\) such that
+\[
+f'(c) = \frac{f(x) - f(0)}{x - 0}.
+\]
+Substituting \(f(x) = e^x\) and \(f(0) = e^0 = 1\), we get
+\[
+f'(c) = \frac{e^x - 1}{x}.
+\]
+Since \(f'(x) = e^x\), we have
+\[
+e^c = \frac{e^x - 1}{x}.
+\]
+Now, note that for \(c \in (0, x)\), we know that \(e^c < e^x\), since the exponential function is increasing. Therefore
+\[
+e^x > \frac{e^x - 1}{x}.
+\]
+Multiplying both sides by \(x\) (which is positive for \(x > 0\))
+\[
+x e^x > e^x - 1.
+\]
+Rearranging
+\[
+e^x > 1 + x.
+\]
+Thus, we have proven that \(e^x > 1 + x\) for \(x > 0\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 6.2.9}
+Show that the converses of parts (a) and (b) of Theorem 6.2.8 are false by finding counterexamples.
+\subsection*{Proof}
+To show that the converses of parts (a) and (b) of Theorem 6.2.8 are false, we provide counterexamples where a function is strictly increasing or strictly decreasing, but its derivative is not always positive or negative, respectively.
+
+\subsection*{(a)} Consider the function
+\[
+f(x) = x^3
+\]
+on the interval $I = \mathbb{R}$. We compute its derivative
+\[
+f'(x) = 3x^2.
+\]
+Clearly, $f'(x) \geq 0$ for all $x \in \mathbb{R}$, and specifically, $f'(0) = 0$. However, $f(x) = x^3$ is strictly increasing on $\mathbb{R}$, because for any $x_1 < x_2$,
+\[
+f(x_1) = x_1^3 < x_2^3 = f(x_2).
+\]
+This shows that a function can be strictly increasing even if its derivative is zero at some points, proving that the converse of part $(a)$ is false.
+
+\subsection*{(b)} Consider the function
+\[
+g(x) = -x^3
+\]
+on the interval $I = \mathbb{R}$. We compute its derivative
+\[
+g'(x) = -3x^2.
+\]
+Again, we see that $g'(x) \leq 0$ for all $x \in \mathbb{R}$, with $g'(0) = 0$. However, $g(x) = -x^3$ is strictly decreasing because for any $x_1 < x_2$,
+\[
+g(x_1) = -x_1^3 > -x_2^3 = g(x_2).
+\]
+This shows that a function can be strictly decreasing even if its derivative is zero at some points, proving that the converse of part $(b)$ is false. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 6.2.11}
+Let \(f\) be a differentiable function on \([a, b]\) such that \(f'(x) > 0\) for all \(x \in [a, b]\), and suppose \(f'\) is not identically zero on any subinterval of \([a, b]\). We want to prove that \(f\) is strictly increasing on \([a, b]\).
+\subsection*{Proof}
+Since \(f\) is differentiable on \([a, b]\), it is also continuous on \([a, b]\). By the Mean Value Theorem, for any \(x_1, x_2\) with \(a \leq x_1 < x_2 \leq b\), there exists some \(c \in (x_1, x_2)\) such that
+\[
+f'(c) = \frac{f(x_2) - f(x_1)}{x_2 - x_1}.
+\]
+From the hypothesis, we have \(f'(x) > 0\) for all \(x \in [a, b]\). In particular, at the point \(c\), we get
+\[
+f'(c) > 0.
+\]
+Thus, from the Mean Value Theorem equation,
+\[
+\frac{f(x_2) - f(x_1)}{x_2 - x_1} > 0.
+\]
+Since \(x_2 - x_1 > 0\), it follows that
+\[
+f(x_2) - f(x_1) > 0.
+\]
+Therefore,
+\[
+f(x_2) > f(x_1).
+\]
+Since we have shown that \(f(x_2) > f(x_1)\) for any \(x_1 < x_2\) in \([a, b]\), we conclude that \(f\) is strictly increasing on \([a, b]\). \(\blacksquare\)
+
+\end{document}

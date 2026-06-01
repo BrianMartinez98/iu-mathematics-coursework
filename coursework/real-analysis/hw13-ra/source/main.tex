@@ -1,0 +1,251 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{mathrsfs}
+
+\title{HW13}
+\author{Brian Martínez}
+\date{April 2025}
+
+\begin{document}
+
+\maketitle
+
+\section{Section 7.1}
+
+\subsection*{Problem 7.1.3}
+Let \(f(x) = x^2\) on \([0.5, 3]\).
+\\
+\\
+(a) Find \(L( f, P)\) and \(U( f, P)\) when \(P = \{0.5, 1, 2, 3\}\).
+\\
+\\
+(b) Find \(vL( f, P)\) and \(U( f, P)\) when \(P = \{0.5, 1, 1.5, 2, 2.5, 3\}\).
+\\
+\\
+(c) Use calculus to evaluate \(\int^3_0.5 x^2 dx\)
+\subsection*{Solution}
+\textbf{(a)}
+The subintervals are:
+\\
+\\
+\([0.5, 1]\)
+\\
+\\
+\([1, 2]\)
+\\
+\\
+\([2, 3]\)
+\\
+\\
+\textbf{Lower Sum \(L(f, P)\):}
+For each subinterval, we take the infimum of \(f(x)\)
+\\
+\\
+On \([0.5, 1]\): \(\inf f(x) = f(0.5) = (0.5)^2 = 0.25\)
+\\
+\\
+On \([1, 2]\): \(\inf f(x) = f(1) = 1^2 = 1\)
+\\
+\\
+On \([2, 3]\): \(\inf f(x) = f(2) = 2^2 = 4\)
+\\
+\\
+Now, multiply each infimum by the length of the subinterval and sum:
+\[
+L(f, P) = 0.25 \times (1 - 0.5) + 1 \times (2 - 1) + 4 \times (3 - 2) = 0.25 \times 0.5 + 1 \times 1 + 4 \times 1 = 0.125 + 1 + 4 = 5.125
+\]
+\textbf{Upper Sum \(U(f, P)\):}
+For each subinterval, we take the supremum of \(f(x)\):
+\\
+\\
+On \([0.5, 1]\): \(\sup f(x) = f(1) = 1^2 = 1\)
+\\
+\\
+On \([1, 2]\): \(\sup f(x) = f(2) = 2^2 = 4\)
+\\
+\\
+On \([2, 3]\): \(\sup f(x) = f(3) = 3^2 = 9\)
+\\
+\\
+Now, multiply each supremum by the length of the subinterval and sum:
+\[
+U(f, P) = 1 \times 0.5 + 4 \times 1 + 9 \times 1 = 0.5 + 4 + 9 = 13.5
+\]
+\[
+\boxed{L(f, P) = 5.125} \quad \text{and} \quad \boxed{U(f, P) = 13.5}
+\]
+
+\textbf{(b)}
+The subintervals are:
+\\
+\\
+\([0.5, 1]\)
+\\
+\\
+\([1, 1.5]\)
+\\
+\\
+\([1.5, 2]\)
+\\
+\\
+\([2, 2.5]\)
+\\
+\\
+\([2.5, 3]\)
+\\
+\\
+\textbf{Lower Sum \(L(f, P)\):}
+For each subinterval, we take the infimum of \(f(x)\):
+\\
+\\
+On \([0.5, 1]\): \(\inf f(x) = f(0.5) = 0.25\)
+\\
+\\
+On \([1, 1.5]\): \(\inf f(x) = f(1) = 1\)
+\\
+\\
+On \([1.5, 2]\): \(\inf f(x) = f(1.5) = 2.25\)
+\\
+\\
+On \([2, 2.5]\): \(\inf f(x) = f(2) = 4\)
+\\
+\\
+On \([2.5, 3]\): \(\inf f(x) = f(2.5) = 6.25\)
+\\
+\\
+Now, multiply each infimum by the length of the subinterval and sum:
+\[
+L(f, P) = 0.25 \times 0.5 + 1 \times 0.5 + 2.25 \times 0.5 + 4 \times 0.5 + 6.25 \times 0.5
+\]
+\[
+= (0.25 + 1 + 2.25 + 4 + 6.25) \times 0.5 = 13.75 \times 0.5 = 6.875
+\]
+\textbf{Upper Sum \(U(f, P)\):}
+For each subinterval, we take the supremum of \(f(x)\):
+\\
+\\
+On \([0.5, 1]\): \(\sup f(x) = f(1) = 1\)
+\\
+\\
+On \([1, 1.5]\): \(\sup f(x) = f(1.5) = 2.25\)
+\\
+\\
+On \([1.5, 2]\): \(\sup f(x) = f(2) = 4\)
+\\
+\\
+On \([2, 2.5]\): \(\sup f(x) = f(2.5) = 6.25\)
+\\
+\\
+On \([2.5, 3]\): \(\sup f(x) = f(3) = 9\)
+\\
+\\
+Now, multiply each supremum by the length of the subinterval and sum:
+\[
+U(f, P) = 1 \times 0.5 + 2.25 \times 0.5 + 4 \times 0.5 + 6.25 \times 0.5 + 9 \times 0.5
+\]
+\[
+= (1 + 2.25 + 4 + 6.25 + 9) \times 0.5 = 22.5 \times 0.5 = 11.25
+\]
+\[
+\boxed{L(f, P) = 6.875} \quad \text{and} \quad \boxed{U(f, P) = 11.25}
+\]
+\textbf{(c)} apply the Fundamental Theorem of Calculus.
+\[
+\int x^2 \, dx = \frac{x^3}{3} + C
+\]
+Evaluate from \(0.5\) to \(3\):
+\[
+\int_{0.5}^3 x^2 \, dx = \left[ \frac{x^3}{3} \right]_{0.5}^3 = \frac{3^3}{3} - \frac{(0.5)^3}{3} = \frac{27}{3} - \frac{0.125}{3} = 9 - 0.041\overline{6} = 8.958\overline{3}
+\]
+
+\newpage
+\subsection*{Problem 7.1.9}
+Prove or give a counterexample: If $f$ and $g$ are integrable on $[a, b]$ and $h$ is a function such that \(f(x) \leq h(x) \leq g(x)\) for all \(x \in [a, b]\), then $h$ is integrable on \([a, b]\).
+\subsection*{Solution}
+We will show that \(h\) is integrable on \([a, b]\) using Theorem 7.1.9
+\\
+\\
+\(f\) and \(g\) are integrable on \([a, b]\)
+\\
+\\
+\(f(x) \leq h(x) \leq g(x) \) for all \( x \in [a, b]\)
+\\
+\\
+For \(\varepsilon > 0\), exists partition \(P_1\) with \(U(f, P_1) - L(f, P_1) < \varepsilon/2\)
+\\
+\\
+Exists partition \(P_2\) with \(U(g, P_2) - L(g, P_2) < \varepsilon/2\)
+\\
+\\
+Taking a common refinement \(P = P_1 \cup P_2\)
+\\
+\\
+\(U(f, P) - L(f, P) \leq U(f, P_1) - L(f, P_1) < \varepsilon/2\)
+\\
+\\
+\(U(g, P) - L(g, P) \leq U(g, P_2) - L(g, P_2) < \varepsilon/2\)
+\\
+\\
+\(\inf f \leq \inf h\) and \(\sup h \leq \sup g\)
+Thus \(L(f, P) \leq L(h, P)\) and \(U(h, P) \leq U(g, P)\)
+\begin{align*}
+    U(h, P) - L(h, P) &\leq U(g, P) - L(f, P) \\
+    &\leq (U(g, P) - L(g, P)) + (U(f, P) - L(f, P)) \\
+    &< \varepsilon/2 + \varepsilon/2 = \varepsilon
+\end{align*}
+since \(L(g, P) \geq L(f, P)\) from \(f \leq g\).
+\\
+\\
+By Theorem 7.1.9, \(h\) is integrable on \([a, b]\).
+\[
+\boxed{h \text{ is integrable on } [a, b].}
+\]
+
+\newpage
+\subsection*{Problem 7.1.16}
+Let \(S = \{s_1, s_2, … , s_k\}\) be a finite subset of \([a, b]\). Suppose that $f$ is a bounded function on \([a, b]\) such that \(f(x) = 0\) if \(x \notin S\). Show that $f$ is integrable and that \(\int_a^b f = 0\).
+\subsection*{Solution}
+\textbf{Integrability of \(f\):}
+\\
+\\
+For any \(\varepsilon > 0\), we construct a partition \(P\) of \([a, b]\) as follows
+\\
+\\
+For each \(s_i \in S\), choose intervals \([x_{i-1}, x_i]\) containing \(s_i\) with length less than \(\frac{\varepsilon}{kM}\), where \(M = \sup_{x \in [a, b]} |f(x)|\).
+\\
+\\
+The remaining intervals of \(P\) can be arbitrary since \(f(x) = 0\) outside \(S\).
+\\
+\\
+Then, by theorem 7.1.9,
+\begin{align*}
+    U(f, P) - L(f, P) &= \sum_{i=1}^n (M_i - m_i) \Delta x_i \\
+    &\leq \sum_{s_i \in S} (M_i - m_i) \Delta x_i \quad \text{(since \( M_i = m_i = 0 \) elsewhere)} \\
+    &\leq \sum_{s_i \in S} 2M \cdot \frac{\varepsilon}{kM} \\
+    &= 2kM \cdot \frac{\varepsilon}{kM} = 2\varepsilon
+\end{align*}
+Since \(\varepsilon > 0\) was arbitrary, by the Riemann integrability criterion, \(f\) is integrable.
+\\
+\\
+\textbf{Value of the integral:}
+\\
+\\
+For any partition \(P\), the lower sum \(L(f, P)\) satisfies
+\[
+L(f, P) \leq \int_a^b f \leq U(f, P)
+\]
+Consider the partition \(P\) constructed above. Then
+\[
+|U(f, P)| \leq \sum_{s_i \in S} M \cdot \frac{\varepsilon}{kM} = \varepsilon
+\]
+and similarly \(|L(f, P)| \leq \varepsilon\). Since \(\varepsilon\) is arbitrary, we conclude
+\[
+\boxed{f \text{ is integrable on } [a, b] \text{ and } \int_a^b f = 0.}
+\]
+
+\end{document}

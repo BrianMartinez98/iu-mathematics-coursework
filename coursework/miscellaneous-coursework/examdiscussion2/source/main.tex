@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+\begin{document}
+
+In the page 126, there is an example that is has the same solution for 3.1-9 part b. I put it here if someone need it.
+
+\(x^2 + y^2 + z^2 = 1\)
+
+\(x y z = 1\)
+
+A Gröbner basis for \(I = \langle x^2 + y^2 + z^2 - 1, x y z - 1 \rangle\) with respect to lex order is
+\[
+\begin{aligned}
+    g_1 &= y^4 z^2 + y^2 z^4 - y^2 z^2 + 1, \\
+    g_2 &= x + y^3 z + y z^3 - y z.
+\end{aligned}
+\]
+
+By the Elimination Theorem, we obtain
+\[
+\begin{aligned}
+    I_1 &= I \cap \mathbb{C}[y, z] = \langle g_1 \rangle, \\
+    I_2 &= I \cap \mathbb{C}[z] = \{0\}.
+\end{aligned}
+\]
+
+Since \(I_2 = \{0\}\), we have \(\mathbf{V}(I_2) = \mathbb{C}\) and, thus, every \(c \in \mathbb{C}\) is a partial solution. So we ask:
+
+Which partial solutions \(c \in \mathbf{V}(I_2)\) extend to \((a, b, c) \in \mathbf{V}(I)\)?
+
+To start, we apply the Extension Theorem to go from \( I_2 \) to \( I_1 = \langle g_1 \rangle \). The coefficient of \( y^4 \) in \( g_1 \) is \( z^2 \), so that \( c \in \mathbf{V}(I_2) \) extends to \( (b, c) \) whenever \( c \neq 0 \). The next step is to go from \( I_1 \) to \( I \); that is, to find \( a \) so that \( (a, b, c) \in \mathbf{V}(I) \). If we substitute \( (y, z) = (b, c) \) into, we get two equations in \( x \), and it is not obvious that there is a common solution \( x = a \). The leading coefficients of \( x \) in \( x^2 + y^2 + z^2 - 1 \) and \( x y z - 1 \) are 1 and \( y z \), respectively. Since 1 never vanishes, the Extension Theorem guarantees that \( a \) always exists.
+
+\end{document}

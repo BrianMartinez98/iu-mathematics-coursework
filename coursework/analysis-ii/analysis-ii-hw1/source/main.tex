@@ -1,0 +1,481 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{HW1}
+\author{Brian Martínez}
+\date{January 2026}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Show that the series
+\(
+\sum (-1)^n
+\)
+is divergent.
+\subsection*{Solution}
+Let
+\[
+a_n = (-1)^n.
+\]
+A necessary condition for the convergence of an infinite series is that
+\[
+\lim_{n \to \infty} a_n = 0.
+\]
+Compute the limit of the sequence of terms:
+\[
+\lim_{n \to \infty} a_n = \lim_{n \to \infty} (-1)^n.
+\]
+However, the sequence \((-1)^n\) oscillates between \(1\) and \(-1\) and does not approach a single value. Therefore,
+\[
+\lim_{n \to \infty} a_n \text{ does not exist.}
+\]
+Since the terms do not approach zero, the series
+\[
+\sum (-1)^n
+\]
+diverges by the Test for Divergence. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2}
+Show that the series
+\(
+\sum \frac{n}{\sqrt{n^2+1}}
+\)
+is divergent.
+\subsection*{Solution}
+Let
+\[
+a_n = \frac{n}{\sqrt{n^2+1}}.
+\]
+A necessary condition for convergence of a series is that
+\[
+\lim_{n \to \infty} a_n = 0.
+\]
+Compute the limit
+\[
+\lim_{n \to \infty} a_n
+= \lim_{n \to \infty} \frac{n}{\sqrt{n^2+1}}
+= \lim_{n \to \infty} \frac{1}{\sqrt{1+\frac{1}{n^2}}}
+= 1 \neq 0.
+\]
+Since the terms of the series do not approach zero, the series
+\[
+\sum \frac{n}{\sqrt{n^2+1}}
+\]
+diverges by the Test for Divergence. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3}
+Find the sum of the series
+\[
+\sum_{n=1}^{\infty} \left(\frac{1}{3}\right)^n.
+\]
+\subsection*{Solution}
+This is a geometric series with first term
+\[
+a = \frac{1}{3}
+\]
+and common ratio
+\[
+r = \frac{1}{3}.
+\]
+A geometric series
+\[
+\sum_{n=1}^{\infty} ar^{n-1}
+\]
+converges if \(|r| < 1\), and its sum is
+\[
+\frac{a}{1-r}.
+\]
+Since \(0 < r = \frac{1}{3} < 1\), the series converges.  
+Notice that our series starts at \(n=1\), so we can rewrite it as
+\[
+\sum_{n=1}^{\infty} \left(\frac{1}{3}\right)^n
+= \frac{1}{3} + \frac{1}{3^2} + \frac{1}{3^3} + \cdots
+= \frac{a}{1-r} - a^0
+\]
+A geometric series starting at \(n=1\) has sum
+\[
+\sum_{n=1}^{\infty} r^n = \frac{r}{1-r}, \quad |r|<1.
+\]
+Hence,
+\[
+\sum_{n=1}^{\infty} \left(\frac{1}{3}\right)^n = \frac{\frac{1}{3}}{1 - \frac{1}{3}} = \frac{1/3}{2/3} = \frac{1}{2} \text{ } \blacksquare
+\]
+
+\newpage
+\subsection*{Problem 4}
+Find the sum of the series
+\[
+\sum_{n=0}^{\infty} 2 \left(-\frac{1}{2}\right)^n.
+\]
+\subsection*{Solution}
+This is a geometric series with first term
+\[
+a = 2
+\]
+and common ratio
+\[
+r = -\frac{1}{2}.
+\]
+A geometric series
+\[
+\sum_{n=0}^{\infty} ar^n
+\]
+converges if \(|r| < 1\), and its sum is
+\[
+\frac{a}{1-r}.
+\]
+Here, \(|r| = \frac{1}{2} < 1\), so the series converges.  
+\\
+The sum is
+\[
+\sum_{n=0}^{\infty} 2 \left(-\frac{1}{2}\right)^n
+= \frac{2}{1 - \left(-\frac{1}{2}\right)}
+= \frac{2}{1 + \frac{1}{2}}
+= \frac{2}{\frac{3}{2}}
+= \frac{4}{3}. \text{ } \blacksquare
+\]
+
+\newpage
+\subsection*{Problem 5}
+Suppose that \(\sum a_n = s\) and \(\sum b_n = t\). Then
+\(\sum (a_n + b_n) = s + t\) and \(\sum (k a_n) = k s\), for every real number \(k\).
+\subsection*{Solution}
+Let
+\(
+S_N = \sum_{n=1}^{N} a_n
+\)
+and
+\(
+T_N = \sum_{n=1}^{N} b_n
+\)
+be the \(N\)-th partial sums of the series \(\sum a_n\) and \(\sum b_n\), respectively.
+\\
+\\
+\textbf{(a.)} The \(N\)-th partial sum of \(\sum (a_n + b_n)\) is
+\[
+\sum_{n=1}^{N} (a_n + b_n) = \sum_{n=1}^{N} a_n + \sum_{n=1}^{N} b_n = S_N + T_N.
+\]
+Taking the limit as \(N \to \infty\), we get
+\[
+\sum (a_n + b_n) = \lim_{N \to \infty} (S_N + T_N) = \lim_{N \to \infty} S_N + \lim_{N \to \infty} T_N = s + t.
+\]
+\\
+\\
+\textbf{(b.)} The \(N\)-th partial sum of \(\sum k a_n\) is
+\[
+\sum_{n=1}^{N} k a_n = k \sum_{n=1}^{N} a_n = k S_N.
+\]
+Taking the limit as \(N \to \infty\), we obtain
+\[
+\sum k a_n = \lim_{N \to \infty} k S_N = k \lim_{N \to \infty} S_N = k s.
+\]
+This completes the proof. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 6(b)}
+Determine whether the series
+\(
+\sum_{n=1}^{\infty} \frac{3^n}{n!}
+\)
+converges or diverges.
+\subsection*{Solution}
+Let
+\[
+a_n = \frac{3^n}{n!}.
+\]
+We apply the Ratio Test. Compute:
+\[
+\frac{a_{n+1}}{a_n} = \frac{3^{n+1}/(n+1)!}{3^n/n!} = \frac{3^{n+1}}{3^n} \cdot \frac{n!}{(n+1)!} = \frac{3}{n+1}.
+\]
+Take the limit as \(n \to \infty\):
+\[
+\lim_{n \to \infty} \frac{a_{n+1}}{a_n} = \lim_{n \to \infty} \frac{3}{n+1} = 0 < 1.
+\]
+Since the limit is less than 1, the series converges by the Ratio Test. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 6(d)}
+Determine whether the series
+\(
+\sum_{n=1}^{\infty} \frac{n!}{(2^n)^3}
+\)
+converges or diverges.
+\subsection*{Solution}
+Let
+\[
+a_n = \frac{n!}{8^n}.
+\]
+We apply the Ratio Test. Compute:
+\[
+\frac{a_{n+1}}{a_n} 
+= \frac{(n+1)! / 8^{n+1}}{n! / 8^n} 
+= \frac{(n+1) \cdot n!}{n!} \cdot \frac{1}{8} 
+= \frac{n+1}{8}.
+\]
+Take the limit as \(n \to \infty\):
+\[
+\lim_{n \to \infty} \frac{a_{n+1}}{a_n} = \lim_{n \to \infty} \frac{n+1}{8} = \infty > 1.
+\]
+Since the limit is greater than 1, the series diverges by the Ratio Test. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 6(e)}
+\(
+\sum \frac{n!}{n^n}
+\)
+\subsection*{Solution}
+Let
+\(
+a_n = \frac{n!}{n^n}.
+\)
+We apply the Root Test.
+\\
+\\
+We compute
+\[
+\sqrt[n]{a_n}
+= \frac{\sqrt[n]{n!}}{n}.
+\]
+To estimate \(\sqrt[n]{n!}\), write
+\[
+n! = 1 \cdot 2 \cdot 3 \cdots n.
+\]
+Among these \(n\) factors, at least \(n/2\) of them are less than or equal to
+\(n/2\), and the remaining factors are less than or equal to \(n\).
+Therefore,
+\[
+n! \le \left( \frac{n}{2} \right)^{n/2} \cdot n^{n/2}
+= \frac{n^n}{2^{n/2}}.
+\]
+Taking the \(n\)-th root, we obtain
+\[
+\sqrt[n]{n!} \le \frac{n}{2^{1/2}}.
+\]
+Hence,
+\[
+\sqrt[n]{a_n}
+= \frac{\sqrt[n]{n!}}{n}
+\le \frac{1}{\sqrt{2}}.
+\]
+Since
+\(
+\frac{1}{\sqrt{2}} < 1,
+\)
+the Root Test implies that the series converges. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 6(f)}
+Determine whether the series
+\(
+\sum \frac{1}{\sqrt{n}}
+\)
+converges or diverges.
+\subsection*{Solution}
+Let
+\[
+a_n = \frac{1}{\sqrt{n}}.
+\]
+We apply the Integral Test. Consider the function
+\[
+f(x) = \frac{1}{\sqrt{x}}, \quad x \ge 1.
+\]
+The function \(f(x)\) is continuous, positive, and decreasing for \(x \ge 1\), so the Integral Test applies. Compute the improper integral:
+\[
+\int_1^\infty \frac{1}{\sqrt{x}} \, dx
+= \lim_{t \to \infty} \int_1^t x^{-1/2} \, dx
+= \lim_{t \to \infty} \left. 2 \sqrt{x} \right|_1^t
+= \lim_{t \to \infty} (2\sqrt{t} - 2) = \infty.
+\]
+Since the integral diverges, the Integral Test implies that the series
+\[
+\sum \frac{1}{\sqrt{n}}
+\]
+also diverges. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 6(l)}
+Determine whether the series
+\(
+\sum \frac{\sin^2 n}{n^2}
+\)
+converges or diverges.
+\subsection*{Solution}
+Let
+\(
+a_n = \frac{\sin^2 n}{n^2}.
+\)
+We use the Comparison Test. For all real numbers \(x\), we have
+\[
+0 \le \sin^2 x \le 1.
+\]
+In particular, for all integers \(n \ge 1\),
+\[
+0 \le \frac{\sin^2 n}{n^2} \le \frac{1}{n^2}.
+\]
+We now show that the series
+\[
+\sum \frac{1}{n^2}
+\]
+converges. Consider the function
+\[
+f(x) = \frac{1}{x^2}, \quad x \ge 1.
+\]
+This function is continuous, positive, and decreasing on \([1,\infty)\).
+Moreover,
+\[
+\int_1^\infty \frac{1}{x^2} \, dx
+= \lim_{t \to \infty} \int_1^t x^{-2} \, dx
+= \lim_{t \to \infty} \left. -\frac{1}{x} \right|_1^t
+= \lim_{t \to \infty} \left(1 - \frac{1}{t}\right)
+= 1.
+\]
+By the Integral Test, the series
+\[
+\sum \frac{1}{n^2}
+\]
+converges.
+\\
+\\
+Since
+\(
+0 \le a_n \le \frac{1}{n^2}
+\)
+and the comparison series converges, the Comparison Test implies that the series
+\[
+\sum \frac{\sin^2 n}{n^2}
+\]
+also converges. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 6(m)}
+Determine whether the series
+\(
+\sum 2^n e^{-n}
+\)
+converges or diverges.
+\subsection*{Solution}
+Let
+\[
+a_n = 2^n e^{-n}
+\]
+We apply the Ratio Test. Compute:
+\[
+\frac{a_{n+1}}{a_n}
+= \frac{2^{n+1} e^{-(n+1)}}{2^n e^{-n}}
+= \frac{2^{n+1}}{2^n} \cdot \frac{e^{-n-1}}{e^{-n}}
+= 2 \cdot \frac{1}{e}
+= \frac{2}{e}.
+\]
+Therefore,
+\[
+\lim_{n \to \infty} \left| \frac{a_{n+1}}{a_n} \right|
+= \frac{2}{e}.
+\]
+Since
+\(
+\frac{2}{e} < 1,
+\)
+the Ratio Test implies that the series
+\[
+\sum 2^n e^{-n}
+\]
+converges. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 6(n)}
+Determine whether the series
+\(
+\sum 3^n e^{-n}
+\)
+converges or diverges.
+\subsection*{Solution}
+Let
+\[
+a_n = 3^n e^{-n}
+\]
+We apply the Ratio Test. Compute:
+\[
+\frac{a_{n+1}}{a_n}
+= \frac{3^{n+1} e^{-(n+1)}}{3^n e^{-n}}
+= \frac{3^{n+1}}{3^n} \cdot \frac{e^{-n-1}}{e^{-n}}
+= 3 \cdot \frac{1}{e}
+= \frac{3}{e}.
+\]
+Therefore,
+\[
+\lim_{n \to \infty} \left| \frac{a_{n+1}}{a_n} \right|
+= \frac{3}{e}
+\]
+Since
+\(
+\frac{3}{e} > 1,
+\)
+the Ratio Test implies that the series
+\[
+\sum 3^n e^{-n}
+\]
+diverges. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 7}
+Determine the values of \(p\) for which the series
+\(
+\sum_{n=2}^{\infty} \frac{1}{n(\ln n)^p}
+\)
+converges.
+\subsection*{Proof}
+We apply the Integral Test. Consider the function
+\[
+f(x) = \frac{1}{x(\ln x)^p}, \quad x \ge 2.
+\]
+The function \(f(x)\) is continuous, positive, and decreasing for \(x \ge 2\),
+so the Integral Test applies. We compute the improper integral:
+\[
+\int_2^\infty \frac{1}{x(\ln x)^p} \, dx.
+\]
+Make the substitution
+\(
+u = \ln x,
+\)
+so that
+\(
+du = \frac{1}{x} dx.
+\)
+Then the integral becomes
+\[
+\int_{\ln 2}^{\infty} \frac{1}{u^p} \, du.
+\]
+We now analyze convergence:
+\begin{itemize}
+\item If \(p > 1\), then
+\[
+\int_{\ln 2}^{\infty} \frac{1}{u^p} \, du
+\]
+converges.
+\item If \(p \le 1\), then
+\[
+\int_{\ln 2}^{\infty} \frac{1}{u^p} \, du
+\]
+diverges.
+\end{itemize}
+\\
+\\
+By the Integral Test, the series
+\[
+\sum_{n=2}^{\infty} \frac{1}{n(\ln n)^p}
+\]
+converges if and only if \(p > 1\). \(\blacksquare\)
+
+\end{document}

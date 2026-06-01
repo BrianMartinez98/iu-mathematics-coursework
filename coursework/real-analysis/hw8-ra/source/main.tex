@@ -1,0 +1,295 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{mathrsfs}
+
+\title{HW8}
+\author{Brian Martínez}
+\date{Feb 2025}
+
+\begin{document}
+
+\maketitle
+
+\section{Section 5.2}
+\subsection*{Problem 5.2.3}
+Let $f(x) = (x^2 + 4x - 21)/(x - 3)$ for $x \not= 3$. How should $f(3)$ be defined so that $f$ will be continuous at $3$?
+\subsection*{Proof}
+To ensure the function \(f(x)\) is continuous at \(x = 3\), we require
+\[
+\lim_{x \to 3} f(x) = f(3).
+\]
+Since \(f(x)\) is not defined at \(x = 3\), we first determine the limit as \(x \to 3\).
+\\
+\\
+Factorizing the numerator. 
+The given function is
+\[
+f(x) = \frac{x^2 + 4x - 21}{x - 3}, \quad x \neq 3.
+\]
+We factor the numerator using the Ruffini's method.
+\[
+\begin{array}{r|rrr}
+3 & 1 & 4 & -21 \\
+  &   & 3 & 21  \\
+\hline
+  & 1 & 7 & 0
+\end{array}
+\]
+Therefore, 
+\[
+x^2 + 4x - 21 = (x + 7)(x - 3).
+\]
+\\
+and we have that
+\\
+\[
+f(x) = \frac{(x + 7)(x - 3)}{x - 3} = x + 7.
+\]
+Taking the limit as \(x \to 3\):
+\[
+\lim_{x \to 3} f(x) = \lim_{x \to 3} (x + 7) = 3 + 7 = 10.
+\]
+Defining \( f(3) \)
+To make \(f(x)\) continuous at \(x = 3\), we define
+\[
+f(3) = 10.
+\]
+The function \(f(x)\) should be defined as \(f(3) = 10\) to ensure continuity at \(x = 3.  \blacksquare\)
+
+\newpage
+\subsection*{Problem 5.2.10 (a)}
+Let $f : D \to \mathbb{R}$ and define $|f| : D \to \mathbb{R}$ by $|f|(x) = |f(x)|$. Suppose that $f$ is continuous at $c \in D$. Prove that $|f|$ is continuous at $c$.
+\subsection*{Proof}
+We need to show that if \( f \) is continuous at \( c \), then \( |f| \) is also continuous at \( c \), 
+\[
+\lim_{x \to c} |f(x)| = |f(c)|.
+\]
+Since \( f \) is continuous at \( c \), we have:
+\[
+\lim_{x \to c} f(x) = f(c).
+\]
+Using the property of absolute values,
+\[
+\left| |f(x)| - |f(c)| \right| \leq |f(x) - f(c)|.
+\]
+Taking the limit on both sides,
+\[
+\lim_{x \to c} \left| |f(x)| - |f(c)| \right| \leq \lim_{x \to c} |f(x) - f(c)| = 0.
+\]
+Thus, by the squeeze theorem,
+\[
+\lim_{x \to c} |f(x)| = |f(c)|.
+\]
+Therefore, \( |f| \) is continuous at \( c \). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 5.2.10 (b)}
+If $|f|$ is continuous at $c$, does it follow that f is continuous at $c$? Justify your answer.
+\subsection*{Proof}
+We are going to proceed by counterexample. Consider the function
+\[
+f(x) =
+\begin{cases} 
+-1, & x < 0, \\
+1, & x \geq 0.
+\end{cases}
+\]
+We analyze the continuity of \(|f|\) and \(f\) at \(c = 0\).
+\[
+|f(x)| =
+\begin{cases} 
+1, & x < 0, \\
+1, & x \geq 0.
+\end{cases}
+\]
+Since \(|f(x)|\) is constantly $1$, we have
+\[
+\lim_{x \to 0} |f(x)| = 1 = |f(0)|.
+\]
+Thus, \(|f|\) is continuous at \(x = 0\).
+\\
+\\
+Computing the left-hand and right-hand limits of \(f(x)\)
+\[
+\lim_{x \to 0^-} f(x) = -1, \quad \lim_{x \to 0^+} f(x) = 1.
+\]
+Since these two limits are not equal, the two-sided limit \(\lim_{x \to 0} f(x)\) does not exist, meaning \(f(x)\) is not continuous at \(x = 0. \blacksquare\)
+
+\newpage
+\subsection*{Problem 5.2.13}
+Let $f : D \to \mathbb{R}$ be continuous at $c \in D$ and suppose that $f(c) > 0$. Prove that there exists an $\alpha >  0$ and a neighborhood $U$ of $c$ such that $f(x) > \alpha$ for all $x \in U \cap D$
+\subsection*{Proof}
+Since \( f \) is continuous at \(c\), we have:
+\[
+\lim_{x \to c} f(x) = f(c).
+\]
+Given that \(f(c) > 0\), we aim to show that there exists an \(\alpha > 0\) and a neighborhood \(U\) of \(c\) such that \(f(x) > \alpha\) for all \(x \in U \cap D\).
+Choose \(\epsilon\)
+By the definition of continuity, for any \(\epsilon > 0\), there exists \(\delta > 0\) such that if \(|x - c| < \delta\) and \(x \in D\), then
+\[
+|f(x) - f(c)| < \epsilon.
+\]
+We choose
+\[
+\epsilon = \frac{f(c)}{2}.
+\]
+Apply the continuity condition. For this choice of \(\epsilon\), there exists a corresponding \(\delta > 0\) such that for all \(x \in D\) with \(|x - c| < \delta\), we have
+\[
+|f(x) - f(c)| < \frac{f(c)}{2}.
+\]
+Rewriting this inequality,
+\[
+-\frac{f(c)}{2} < f(x) - f(c) < \frac{f(c)}{2}.
+\]
+Adding \(f(c)\) to all terms,
+\[
+f(c) - \frac{f(c)}{2} < f(x) < f(c) + \frac{f(c)}{2}.
+\]
+This simplifies to
+\[
+\frac{f(c)}{2} < f(x).
+\]
+Define \(\alpha\) and the neighborhood \(U\), let
+\[
+\alpha = \frac{f(c)}{2}.
+\]
+Since \(f(x) > \alpha\) whenever \(|x - c| < \delta\), we define \(U\) as the interval:
+\[
+U = (c - \delta, c + \delta).
+\]
+Thus, for all \(x \in U \cap D\), we have \(f(x) > \alpha\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 5.2.14}
+Let $f : D \to \mathbb{R}$ be continuous at $c \in D$. Prove that there exists an $M > 0$ and a neighborhood $U$ of $c$ such that $|f(x)| \leq M$ for all $x \in U \cap D$.
+\subsection*{Proof}
+Since \( f \) is continuous at \( c \), we have
+\[
+\lim_{x \to c} f(x) = f(c).
+\]
+This means that for any \( \epsilon > 0 \), there exists \( \delta > 0 \) such that if \( |x - c| < \delta \) and \( x \in D \), then
+\[
+|f(x) - f(c)| < \epsilon.
+\]
+To establish a bound for \( |f(x)| \), we choose
+\[
+\epsilon = 1.
+\]
+By continuity, there exists \( \delta > 0 \) such that for all \( x \in D \) with \( |x - c| < \delta \), we have
+\[
+|f(x) - f(c)| < 1.
+\]
+Rewriting this inequality,
+\[
+-1 < f(x) - f(c) < 1.
+\]
+Adding \( f(c) \) to all terms,
+\[
+f(c) - 1 < f(x) < f(c) + 1.
+\]
+Define \( M \) and the neighborhood \( U \)
+\[
+M = \max \{|f(c) - 1|, |f(c) + 1|\}.
+\]
+Since \( |f(x)| \leq M \) for all \( x \) in the neighborhood \( U = (c - \delta, c + \delta) \), we have the required bound. \(\blacksquare\)
+
+\newpage
+\section{Section 5.3}
+\subsection*{Problem 5.3.5}
+Show that the equation $5^x = x^4$ has at least one real solution.
+\subsection*{Proof}
+\[
+g(x) = 5^x - x^4.
+\]
+We seek to show that \(g(x) = 0\) has at least one real solution.
+\\
+\\
+The function \(g(x)\) is composed of \(5^x\) and \(x^4\), both of which are continuous for all \(x \in \mathbb{R}\). Since the difference of continuous functions is also continuous, \(g(x)\) is continuous on \(\mathbb{R}\).
+\\
+\\
+To apply the Intermediate Value Theorem, we look for two points \(a\) and \(b\) such that
+\[
+g(a) < 0 \quad \text{and} \quad g(b) > 0.
+\]
+Evaluating at \(x = 0\)
+\[
+g(0) = 5^0 - 0^4 = 1 - 0 = 1 > 0.
+\]
+Evaluating at \(x = 2\)
+\[
+g(2) = 5^2 - 2^4 = 25 - 16 = 9 > 0.
+\]
+Evaluating at \(x = -1\)
+\[
+g(-1) = 5^{-1} - (-1)^4 = \frac{1}{5} - 1 = -\frac{4}{5} < 0.
+\]
+Since \(g(-1) < 0\) and \(g(0) > 0\), there is a sign change in the interval \((-1, 0)\).
+\\
+\\
+Since \( g(x) \) is continuous on \([-1,0]\) and changes sign, the Intermediate Value Theorem guarantees that there exists some \( c \in (-1,0) \) such that
+\[
+g(c) = 0.
+\]
+\\
+Thus, we have shown that the equation \(5^x = x^4\) has at least one real solution. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 5.3.13 (a)}
+Let $f$ be a function defined on an interval $I$. We say that f is \textbf{strictly increasing} if $x1 < x2$ in $I$ implies that $f(x1) < f(x2)$. Similarly, $f$ is \textbf{strictly decreasing} if $x1 < x2$ in $I$ implies that $f(x1) > f (x2)$. Prove the following.
+\\
+\\
+If $f$ is continuous and injective on $I$, then $f$ is strictly increasing or strictly decreasing.
+\subsection*{Proof}
+We want to prove that if \(f\) is a continuous and injective function on an interval \(I\), then \(f\) must be either strictly increasing or strictly decreasing on \(I\).
+\\
+Suppose, for contradiction, that \(f\) is neither strictly increasing nor strictly decreasing on \(I\). This means there exist points \(x_1 < x_2 < x_3\) in \(I\) such that
+\[
+f(x_1) < f(x_2) \quad \text{and} \quad f(x_2) > f(x_3).
+\]
+This implies that \(f(x)\) increases from \(x_1\) to \(x_2\) and then decreases from \(x_2\) to \(x_3\), meaning that \(f\) is not monotonic.
+\\
+Since \(f\) is continuous on the interval \(I\), the Intermediate Value Theorem guarantees that \(f\) attains all values between \(f(x_1)\) and \(f(x_2)\), as well as all values between \(f(x_2)\) and \(f(x_3)\).
+\\
+Thus, there must exist some point \(c\) in \((x_1, x_2)\) and some point \(d\) in \((x_2, x_3)\) such that
+\[
+f(c) = f(d).
+\]
+However, this contradicts the assumption that \(f\) is injective, which requires that \(f(x)\) never takes the same value at different points.
+\\
+Since our assumption led to a contradiction, it must be false. Therefore, \(f\) must be either strictly increasing or strictly decreasing on \(I\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 5.3.13 (b)}
+Let $f$ be a function defined on an interval $I$. We say that f is \textbf{strictly increasing} if $x1 < x2$ in $I$ implies that $f(x1) < f(x2)$. Similarly, $f$ is \textbf{strictly decreasing} if $x1 < x2$ in $I$ implies that $f(x1) > f (x2)$. Prove the following.
+\\
+\\
+If $f$ is strictly increasing and if $f(I)$ is an interval, then $f$ is continuous. Furthermore, $f^{–1}$ is a strictly increasing continuous function on $f(I)$.
+\subsection*{Proof}
+We are given that \(f\) is strictly increasing and that \(f(I)\) is an interval. We aim to prove that \(f\) is continuous on \(I\) and that \(f^{-1}\) is a strictly increasing continuous function on \(f(I)\).
+\\
+To prove that \(f\) is continuous on \(I\), we assume for contradiction that \(f\) is not continuous at some \(c \in I\). This means there exists \(\epsilon > 0\) such that for every \(\delta > 0\), there exists \(x \in I\) satisfying
+\[
+|x - c| < \delta \quad \text{but} \quad |f(x) - f(c)| \geq \epsilon.
+\]
+Since \(f\) is strictly increasing, we know that for any two points \(x_1 < x_2\), we have \(f(x_1) < f(x_2)\). Because \(f(I)\) is an interval, it contains all values between \(f(x)\) and \(f(c)\), contradicting the assumption that \(f\) has a jump discontinuity. Thus, \(f\) must be continuous.
+\\
+Since \(f\) is strictly increasing, for any \(y_1, y_2 \in f(I)\) with \(y_1 < y_2\), we have
+\[
+f^{-1}(y_1) < f^{-1}(y_2).
+\]
+Thus, \(f^{-1}\) is also strictly increasing.
+\\
+To show that \(f^{-1}\) is continuous on \(f(I)\), let \(y_n \to y\) in \(f(I)\). Since \(f\) is continuous and strictly increasing, we have
+\[
+f^{-1}(y_n) \to f^{-1}(y).
+\]
+This follows from the definition of limits and the fact that \(f\) maps intervals to intervals.
+\\
+Since \(f\) is strictly increasing and maps an interval to an interval, it must be continuous. Furthermore, its inverse function \(f^{-1}\) is also strictly increasing and continuous on \(f(I)\). \(\blacksquare\)
+
+\end{document}

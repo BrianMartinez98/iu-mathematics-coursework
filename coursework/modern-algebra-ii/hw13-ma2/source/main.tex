@@ -1,0 +1,87 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+\title{HW13}
+\author{Brian Martínez}
+\date{April 2025}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Find an $\alpha$ such that \(\mathbb{Q}(\sqrt[4]{2}, \sqrt[6]{2}) = \mathbb{Q}(\alpha)\). Show that your $\alpha$ is indeed in the given field. Verify by direct computation that \(\sqrt[4]{2}\) and \(\sqrt[6]{2}\) can be expressed as formal polynomials in your $\alpha$ with coefficients in \(\mathbb{Q}\).
+\subsection*{Proof}
+We are given two field extensions of \(\mathbb{Q}\).
+\\
+\\
+For \(\mathbb{Q}(\sqrt[4]{2})\) The minimal polynomial of \(\sqrt[4]{2}\) is \(x^4 - 2\), which is irreducible over \(\mathbb{Q}\) by Eisenstein's criterion with prime \(2\). Thus, \([\mathbb{Q}(\sqrt[4]{2}) : \mathbb{Q}] = 4\).
+\\
+\\
+On the other hand, for \(\mathbb{Q}(\sqrt[6]{2})\) The minimal polynomial of \(\sqrt[6]{2}\) is \(x^6 - 2\), also irreducible by Eisenstein's criterion. Thus, \([\mathbb{Q}(\sqrt[6]{2}) : \mathbb{Q}] = 6\).
+\\
+\\
+The composite field \(\mathbb{Q}(\sqrt[4]{2}, \sqrt[6]{2})\) is the smallest field containing both \(\mathbb{Q}(\sqrt[4]{2})\) and \(\mathbb{Q}(\sqrt[6]{2})\). To find its degree over \(\mathbb{Q}\), we note that the least common multiple of \(4\) and \(6\) is \(12\). 
+\\
+\\
+Since \(\sqrt[4]{2} = 2^{1/4}\) and \(\sqrt[6]{2} = 2^{1/6}\), we can express both in terms of \(2^{1/12}\):
+\[
+\sqrt[4]{2} = (2^{1/12})^3 = \alpha^3, \quad \sqrt[6]{2} = (2^{1/12})^2 = \alpha^2,
+\]
+where \(\alpha = 2^{1/12} = \sqrt[12]{2}\).
+\\
+\\
+By Theorem 45.13, since \(\mathbb{Q}\) has characteristic zero, the extension \(\mathbb{Q}(\sqrt[4]{2}, \sqrt[6]{2})\) is simple. We propose \(\alpha = \sqrt[12]{2}\) as a primitive element.
+\\
+\\
+\(\mathbb{Q}(\alpha) \subseteq \mathbb{Q}(\sqrt[4]{2}, \sqrt[6]{2})\)
+\[
+\alpha = \sqrt[12]{2} = (\sqrt[6]{2})^{1/2} \in \mathbb{Q}(\sqrt[6]{2}) \subseteq \mathbb{Q}(\sqrt[4]{2}, \sqrt[6]{2}).
+\]
+\(\mathbb{Q}(\sqrt[4]{2}, \sqrt[6]{2}) \subseteq \mathbb{Q}(\alpha)\)
+\[
+\sqrt[4]{2} = \alpha^3 \quad \text{and} \quad \sqrt[6]{2} = \alpha^2,
+\]
+so both generators are in \(\mathbb{Q}(\alpha)\).
+\\
+\\
+Thus, \(\mathbb{Q}(\alpha) = \mathbb{Q}(\sqrt[4]{2}, \sqrt[6]{2})\).
+\\
+\\
+The minimal polynomial of \(\alpha = \sqrt[12]{2}\) over \(\mathbb{Q}\) is \(x^{12} - 2\), which is irreducible by Eisenstein's criterion with prime \(2\). The degree of the extension \(\mathbb{Q}(\alpha)\) over \(\mathbb{Q}\) is \(12\), matching the LCM of the degrees of \(\mathbb{Q}(\sqrt[4]{2})\) and \(\mathbb{Q}(\sqrt[6]{2})\).
+\\
+\\
+Given \(\alpha = \sqrt[12]{2}\), we have
+\[
+\sqrt[4]{2} = \alpha^3, \quad \sqrt[6]{2} = \alpha^2.
+\]
+Both are monomials in \(\alpha\) with coefficients in \(\mathbb{Q}\).
+\\
+\\
+The element \(\alpha = \sqrt[12]{2}\) is a primitive element for the field \(\mathbb{Q}(\sqrt[4]{2}, \sqrt[6]{2}). \blacksquare\)
+
+\newpage
+\subsection*{Problem 2}
+If \( E \) is an algebraic extension of a perfect field \( F \), then \( E \) is perfect.
+
+\section*{Proof}
+We will show that if \( E \) is an algebraic extension of a perfect field \( F \), then \( E \) is perfect.
+\\
+\\
+Given that \( F \) is perfect (by hypothesis) and \( E \) is an algebraic extension of \( F \), let \( K \) be a finite extension of \( E \). 
+\\
+\\
+Since \( E \) is algebraic over \( F \), \( K \) is also algebraic over \( F \) (by transitivity of algebraic extensions). 
+\\
+\\
+Because \( F \) is perfect, every finite extension of \( F \) is separable by Definition 45.6, so \( K/F \) is separable. 
+\\
+\\
+Since \( K/E \) is an intermediate extension of the separable extension \( K/F \), it follows that \( K/E \) is separable by Theorem 45.8. Therefore, \( E \) is perfect. \(\blacksquare\)
+
+\end{document}

@@ -1,0 +1,311 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+
+\title{Exam}
+\author{Brian Martínez}
+\date{October 2023}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+(\(\textbf{a}\)) For propositions \(P\) and \(Q\), the conditional sentence \(P \rightarrow Q\) is the proposition "If \(P\), then \(Q\)."  \(P\) is known as the \textbf{antecedent} and  \(Q\) as the \textbf{consequent}. The conditional \(P \rightarrow Q\) is false if and only if \(P\) is true and \(Q\) is false. If \(P\) is false or \(Q\) is true, the conditional is true.
+\\
+\\
+(\(\textbf{b}\))
+\begin{table}[h]
+    \centering
+    \begin{tabular}{c|c|c|c|c}
+        $P$ & $Q$ & $\neg P$ & $(\neg P) \land Q$ & $Q \rightarrow \neg P$ \\ \hline
+        T & T & F & F & F\\
+        T & F & F & F & T\\    
+        F & T & T & T & T\\
+        F & F & T & F & T\\
+    \end{tabular}
+\end{table}
+\\
+\\
+Since the truth value are different, the statements are not equivalent.
+\newpage
+\subsection*{Problem 2}
+Let \(a\), \(b\) and \(c\) be integers.
+\\
+\\
+(\(\textbf{a}\)) Prove that if \(a\) divides \(b - 1\) and \(c + 1\), then \(a\) divides \(bc + 1\).
+\subsection*{Proof}
+We are going to proceed by direct proof.
+\\
+\\
+Assume \(a\) divides \(b - 1\) and \(c + 1\).
+\\
+\\
+Therefore, there are \(x, y \in \mathbb{Z}\) such that
+\\
+\\
+\(ax = b - 1\)
+\\
+\\
+\(ay = c + 1\)
+\\
+\\
+Now, consider \(bc + 1 = (ax + 1)(ay - 1) + 1\)
+\\
+\\
+\(= (ax + 1)(ay - 1) + 1 = a^2xy - ax + ay - 1 + 1\)
+\\
+\\
+\(= a(axy - x + y)\)
+\\
+\\
+By closure of \(\mathbb{Z}\) under addition, \(axy - x + y\) is an integer, call it \(l\). 
+\\
+\\
+Finally,
+\\
+\\
+\(bc + 1 = al\)
+\\
+\\
+Therefore, \(a\) divides \(bc + 1\) and we are done. \(\blacksquare\)
+\\
+\\
+(\(\textbf{b}\)) Consider \(9\) and \(18\).
+\\
+\\
+\(9\) divides \(18\), but \(9\) does not divide \(3\) or \(6\).
+\\
+\\
+Therefore, we have found a counter example. \(\blacksquare\)
+\\
+\\
+
+\newpage
+\subsection*{Problem 3}
+Suppose \(x\) and \(y\) are integers. Prove that if \(xy\) is even, then either \(x\) or \(y\) is even.
+\subsection*{Proof}
+We are going to proceed by contrapositive.
+\\
+\\
+Therefore, the statement to prove is 
+\\
+\\
+If \(x\) and \(y\) are odd, then \(xy\) is odd.
+\\
+\\
+Assume that \(x\) and \(y\) are odd.
+\\
+\\
+Therefore, \(x = 2n + 1\) and \(y = 2m + 1\) for some \(n, m \in \mathbb{Z}\).
+\\
+\\
+Hence, \(xy = (2n + 1)(2m + 1)\)
+\\
+\\
+            \(= 4nm + 2n + 2m + 1\)
+\\
+\\
+            \(= 2(2nm + n + m) + 1\)
+\\
+\\
+By closure of \(\mathbb{Z}\) under addition, \(2nm + n + m\) is an integer, call it \(l\). Finally,
+\\
+\\
+            \(xy = 2l + 1\)          for some \(l \in \mathbb{Z}\)
+\\
+\\
+Therefore, \(xy\) is an odd number and the statement is true. Since the contrapositive has the same truth values as the original statement, we are done.      \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 4}
+(\(\textbf{a}\)) The set \(A \times B\) is the set of all ordered pairs having first coordinate in \(A\) and second in \(B\). The formal definition is the next one.
+\\
+\\
+Let \(A\) and \(B\) be sets. The product (or cross product) of \(A\) and \(B\) is 
+\\
+\\
+\begin{center}
+\(A \times B = \{(a, b): a\in A\) and \(b\in B\}\)
+\end{center}
+A simple example would be 
+\\
+\\
+\(A = \{1, 2\}\)
+\\
+\\
+\(B = \{2, 3, 4\}\)
+\\
+\\
+Therefore, \(A \times B = \{(1, 2), (1, 3), (1, 4), (2, 2), (2, 3), (2, 4\}\)
+\\
+\\
+(\(\textbf{b}\)) Let \(P\), \(Q\) and \(R\) be sets. Prove that \(P \times (Q \cap R) = (P \times Q)\cap(P \times R)\).
+\subsection*{Proof}
+We are going to proceed by a direct proof.
+\\
+\\
+Let \(x\) and \(y\) be arbitrary elements.
+\\
+\\
+Suppose \((x, y) \in (P \times Q) \cap (P \times R)\).
+\\
+\\
+If and only if \((x, y) \in (P \times Q)\) and \((x, y) \in (P \times R)\)
+\\
+\\
+If and only if \(x \in P\) and \(y \in Q\) and \(x \in P\) and \(y \in R\)
+\\
+\\
+If and only if \(x \in P\) and \(y \in Q\) and \(y \in R\)
+\\
+\\
+If and only if \(x \in P\) and \(y \in (Q \cap R)\)
+\\
+\\
+If and only if \((x, y) \in P \times (Q \cap R)\).
+\\
+\\
+Therefore, since \(x\) and \(y\) were arbitrary elements, \(P \times (Q \cap R) = (P \times Q) \cap (P \times R)\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 5}
+(\(\textbf{a}\)) The intersection of an indexed family of sets is a set that contains all the elements that are common to all the sets in the family. It is denoted as follows:
+\\
+\\
+The intersection of the family \(\mathscr{A}\) is
+\\
+\\
+\begin{center}
+\(\bigcap_{A\in \mathscr{A}} A = \{x: x \in A\) for every \(A \in \mathscr{A}\}\)
+\end{center}
+(\(\textbf{b}\)) Let \(\mathscr{A} = \{a_i : i \in \mathbb{N}\}\) be an indexed family of sets with the property that \(\dots \subseteq A_i \subseteq \dots \subseteq A_2 \subseteq A_1\). Find \(\bigcap^{20}_{i=1} A_i\). Justify your answer giving a rigorous proof.
+\subsection*{Proof}
+Using the property, we can try to figure out what would be \(\bigcap^{k}_{i=1} A_i\) for some \(k \in \mathbb{N}\).
+\\
+\\
+We proceed by giving values to \(k\).
+\\
+\\
+For \(k = 1\), \(\bigcap^{1}_{i=1} A_i = A_1\)
+\\
+\\
+For \(k = 2\), \(\bigcap^{2}_{i=1} A_i = A_1 \cap A_2\), since \(A_2 \subseteq A_1\), thus \(A_1 \cap A_2 = A_2\) (by theorem 2.2.1 part q)
+\\
+\\
+For \(k = 3\), \(\bigcap^{3}_{i=1} A_i = A_1 \cap A_2 \cap A_3\), since \(A_3 \subseteq A_2 \subseteq A_1\), thus \(A_1 \cap A_2 \cap A_3 = A_3\)
+\\
+\\
+Therefore, we can suppose that \(\bigcap^k_{i=1}A_i=A_k\).
+\\
+\\
+On the other hand, we can simplify the property of this family with the next statement.
+\\
+\\
+Suppose \(\mathscr{A} = \{A_i: i \in \mathbb{N}\}\) is a family of sets such that for all \(i, j \in \mathbb{N}\),
+if \(i \leq j\), then \(A_j \subseteq A_i\).
+\\
+\\
+Now, we need to prove \(k \in \mathbb{N}\), \(\bigcap^k_{i=1}A_i=A_k\).
+\\
+\\
+(i) First, we are going to prove 
+\\
+\\
+\( \bigcap^k_{i=1}A_i \subseteq A_k\)
+\\
+\\
+Suppose an arbitrary \(x \in \bigcap^k_{i=1}A_i\)
+\\
+\\
+Then \(x \in \bigcap_{i \in \triangle}A_i\) with \(\triangle = \{1, \ldots ,k\}\)
+\\
+\\
+Therefore, \(x\)\ is in every \(A_i \in \mathscr{A}\) with \(i \in \{1, \ldots ,k\}\)
+\\ 
+\\
+Thus, \(x\) would be in \(A_k\)
+\\
+\\
+Hence, \( \bigcap^k_{i=1}A_i \subseteq A_k\)
+\\
+\\
+\\
+\\
+(ii)Now, we want to proof \(A_k \subseteq \bigcap^k_{i=1}A_i\)
+\\
+\\
+Suppose \(x \in A_k\) for a \(k \in \mathbb{N}\).
+\\
+\\
+Since \(k \geq i\), \(A_k\) is a subset of every \(A_i\).
+\\
+\\
+So \(x \in A_i\) for all \(i \in \{1, ..., k\}\)
+\\
+\\
+Thus, \(A_k \subseteq \bigcap^k_{i=1}A_i\) and we are done. \(\blacksquare\)
+\\
+\\
+With the previous result, we can conclude that 
+\\
+\\
+\(\bigcap^{20}_{i=1} A_i = A_{20}\)  
+
+\newpage
+\subsection*{Problem 6}
+(\(\textbf{a}\)) Principle of Mathematical Induction is a principle which says that for any statement \(P(n)\) if its true for any arbitrary value "\(a\)" if \(P(a)\) is true and if we take \(P(k)\) to be true then by proving \(P(k + 1)\) to be true we can prove that \(P(n)\) to be true for all \(n \geq a\), and \(n\) belonging to Natural numbers. 
+\\
+\\
+The formal definition is denoted as follows:
+\\
+\\
+Let \(S\) be a subset of \(\mathbb{N}\) with these two properties:
+\\
+\\
+(\(\textbf{i}\)) \(1 \in S\).
+\\
+\\
+(\(\textbf{ii}\)) for all \(n\in \mathbb{N}\), if \(n\in S\), then \(n + 1 \in S\).
+\\
+\\
+Then \(S = \mathbb{N}\).
+\\
+\\
+(\(\textbf{b}\)) Use the PMI to prove that \(2^{2n} - 1\) is divisible by \(3\) for all \(n \in \mathbb{N}\) .
+\subsection*{Proof}
+First, we need to prove that the property holds for the base case., \(n = 1\).
+\\
+\\
+\(a_1 = 2^{2} - 1 = 4 - 1 = 3\)
+\\
+\\
+Now, assume that the property holds for \(a_n = 2^{2n} - 1\)
+\\
+\\
+Consider \(n + 1\) case.
+\\
+\\
+\(a_{n + 1} = 2^{2(n + 1)} - 1\)
+\\
+\\
+If we have two different numbers that are divisible by \(3\), then any linear combination of them is divisible by \(3\) as well (Divisibility Properties of Integers).
+\\
+\\
+Therefore, \(a_{n + 1} - a_{n} = (2^{2(n + 1)} - 1) - (2^{2n} - 1)\)
+\\
+\\
+\(= 2^2 2^{2n} - 2^{2n}\)
+\\
+\\
+\(= 2^{2n}(2^2 - 1)\)
+\\
+\\
+\(= 3 (2^{2n})\) which is divisible by \(3\).
+\\
+\\
+Therefore, \(a_{n + 1}\) has to be divisible by \(3\) and, by the principle of mathematical induction, the property holds for all \(n \in \mathbf{N}\). \(\blacksquare\)
+
+\end{document}

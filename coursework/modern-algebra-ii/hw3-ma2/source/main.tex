@@ -1,0 +1,82 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+\title{HW3 Second Draft}
+\author{Brian Martínez}
+\date{Feb 2025}
+
+\begin{document}
+
+\maketitle
+\subsection*{Problem 1}
+A group \(G\) of order \(255 = (3)(5)(17)\) must have either \(1\) or \(85\) Sylow \(3-subgroups\) and either \(1\) or \(51\) Sylow \(5-subgroups\).
+\subsection*{Part One: Sylow \(3-subgroups\)}
+By the third Sylow theorem, we know that \(G\) is finite group and \(3\) divides \(G\), then the number of \(3-subgroups\) is congruent to \(1\) mod \(3\) and divides \(G\).
+\\
+\\
+Therefore, it is clear that \(1\) is one possibility. Now, the other option would come fro the divisors of \(255\). Thus,
+\\
+\\
+\(\{1, 3, 5, 15, 17, 51, 85, 255\}\)
+\\
+\\
+But the only one that is \(1\) mod \(3\) is \(85\).
+\\
+\\
+Therefore, \(G\) must have either \(1\) or \(85\) Sylow \(3-subgroups\).
+\subsection*{Part Two: Sylow \(5-subgroups\)}
+By the third Sylow theorem, we know that \(G\) is finite group and \(5\) divides \(G\), then the number of \(5-subgroups\) is congruent to \(1\) mod \(5\) and divides \(G\).
+\\
+\\
+Therefore, it is clear that \(1\) is one possibility. Now, the other option would come fro the divisors of \(255\). Thus,
+\\
+\\
+\(\{1, 3, 5, 15, 17, 51, 85, 255\}\)
+\\
+\\
+But the only one that is \(1\) mod \(5\) is \(51\).
+\\
+\\
+Therefore, \(G\) must have either \(1\) or \(51\) Sylow \(5-subgroups\).
+
+\newpage
+\subsection*{Problem 2}
+Show that every group of order \((35)^3\) has a normal subgroup of order \(125\).
+\subsection*{Proof:}
+Since \(|G| = (35)^3 = 5^3 7^3\), we consider the number of Sylow \(5\)-subgroups. By Sylow’s Third Theorem, the number of Sylow \(5\)-subgroups, denoted \(n_5\), must divide \(7^3 = 343\) and satisfy \(n_5 \equiv 1 \pmod{5}\). The divisors of \(343\) are \(\{1, 7, 49, 343\}\), and we check their congruence mod \(5\)
+
+\[1 \equiv 1 \pmod{5}\] 
+\[\quad 7 \equiv 2 \pmod{5}\] 
+\[\quad 49 \equiv 4 \pmod{5}\] 
+\[\quad 343 \equiv 3 \pmod{5}\]
+
+Since \(n_5 = 1\) is the only value satisfying \(n_5 \equiv 1 \pmod{5}\), there is exactly one Sylow \(5\)-subgroup of order \(125\).
+\\
+\\
+By the property that a unique Sylow \(p\)-subgroup is normal in \(G\), we conclude that this Sylow \(5\)-subgroup is normal.
+
+
+\newpage
+\subsection*{Problem 3}
+Prove that every group of order \((5)(7)(47)\) is abelian and cyclic.
+\subsection*{Proof:}
+By Theorem 17.7, a group \( G \) of order \(5 \cdot 7 \cdot 47 = 1645\) has a unique Sylow \(47\)-subgroup \( H \) of order \( 47 \), which must therefore be normal in \( G \). Since \( H \) has prime order, it is cyclic.
+\\
+\\
+Now, consider the quotient group \( G/H \), which has order \( 5 \cdot 7 = 35 \). By Theorem 17.10, every group of order \( 35 \) is abelian. By Theorem 13.22, the commutator subgroup \( C \) of \( G \) is contained in \( H \). Since \( H \) has order 47, \( C \) must have order either 1 or 47.
+\\
+\\
+By Theorem 17.7, \( G \) has either 1 or 235 subgroups of order 7, and either 1 or 329 subgroups of order 5. However, having 235 subgroups of order 7 would require 1645 elements of order 7, and having 329 subgroups of order 5 would require 1645 elements of order 5, which is impossible. Therefore, there must be a normal subgroup \( K \) of order either 5 or 7 in \( G \).
+\\
+\\
+Since \( G/K \) has order either \( 7 \cdot 47 \) or \( 5 \cdot 47 \), Theorem 17.10 implies that \( G/K \) is abelian, so \( C \leq K \), meaning \( C \) has order either 5, 7, or 1. But \( C \leq H \) also implies that \( C \) has order either 47 or 1. The only possibility is \( |C| = 1 \), so \( C = \{e\} \), meaning \( G \) is abelian.
+\\
+\\
+Finally, by the Fundamental Theorem 9.12, since \( G \) is abelian and its order is a product of distinct primes, it must be cyclic.
+
+\end{document}

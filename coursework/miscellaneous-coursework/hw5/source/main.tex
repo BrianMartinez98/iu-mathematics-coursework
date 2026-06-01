@@ -1,0 +1,194 @@
+\documentclass{article}
+\usepackage{amssymb}
+\usepackage{graphicx} % Required for inserting images
+
+\title{HW5}
+\author{Brian Martínez}
+\date{September 2023}
+
+\begin{document}
+
+\maketitle 
+\section{\textit{Section 2.1}}
+\subsection*{Problem 5. c}
+\(\{\emptyset\} \in \{\emptyset, \{\emptyset\}\}\)
+\\
+\\
+It is True.
+\\
+\\
+We only need to observe that \(\emptyset\) is an element of the set on the right. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 5. l}
+\(\{\{4\}\}\subseteq\{1, 2, 3, \{4\}\}\)
+\\
+\\
+It is true.
+\\
+\\
+Consider \(\{4\}\) that is the only element in \(\{\{4\}\}\), but \(\{4\}\) is an element of \(\{1, 2, 3, \{4\}\}\) as well. Therefore, by the subset definition, \(\{\{4\}\}\subseteq\{1, 2, 3, \{4\}\}\) and we are done. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 7}
+If \(x\notin B\) and \(A \subseteq B\), then \(x\notin A\)
+
+\subsection*{Proof:}
+Suppose If \(x\notin B\) and \(A \subseteq B\).
+\\
+\\
+We are going to proceed by contrapositive of \(A \subseteq B\).
+\\
+\\
+From \(A \subseteq B\) we know that, if \(x \in A\), then \(x \in B\). The contrapositive would be, if \(x \notin B\) implies \(x \notin A\).
+\\
+\\
+Therefore, we conclude that if \(A \subseteq B\) and \(x\notin B\) implies that \(x\) can not be in \(A\) and we are done. \(\blacksquare\)
+
+\newpage
+\section{\textit{Section 2.2}}
+\subsection*{Problem 7. e}
+\(A \cap A = A\)
+
+\subsection*{Proof:}
+We are going to proceed by direct proof.
+\\
+\\
+Suppose that \(A\) is a set.
+\\
+\\
+Let \(x\) be an arbitrary object.
+\\
+\\
+suppose \(x\in A \cap A\)
+\\
+\\
+if and only if \(x\in A \) and \(x\in A \).
+\\
+\\
+if and only if \(x\in A \).
+\\
+\\
+Therefore, for all \(x\in A \cap A \) if and only if \(x\in A\)
+\\
+\\
+Thus, \(A \cap A = A\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 7. o}
+\(A\subseteq B\iff A\cup B = B\)
+
+\subsection*{Proof:}
+First, we are going to prove the right implication.
+\\
+\\
+If \(A\subseteq B\), then \(A\cup B = B\)
+\\
+\\
+Assume that \(A\subseteq B\) and let \(x\) be arbitrary.
+\\
+\\
+Now, suppose \(x\in A \cup B\). It is clear that  \(B \subseteq B \cup A\) because every element of \(B\) is in \(B \cup A\)
+\\
+\\
+Now, consider \(x \in B \cup A\). Therefore, \(x \in B\) or \(x \in A\). If \(x \in A\), since \(A\subseteq B\) by assumption, then \(x \in B\). The other case is clear that if \(x \in B\), then \(x \in B\). Therefore, every \(x\) in \(A \cup B\), \(x\) is also in \(B\). And we get \(A\cup B\subseteq B\)
+\\
+\\
+Therefore, \(A\cup B = B\) and we have that if \(x\in A \subseteq B\), then \(x\in A\cup B = B\).
+\\
+\\
+\\
+\\
+Now, we are going to prove the other direction.
+\\
+\\
+We have to prove, if \(A\cup B = B\), then \(A\subseteq B\).
+\\
+\\
+Assume that \(A\cup B = B\).
+\\
+\\
+It is clear that \(A \subseteq A\cup B\), because every element of \(A\) is in \(A\cup B\). Now, with our assumption.
+\\
+\\
+\(A \subseteq A\cup B = B\)
+\\
+\\
+Therefore, \(A \subseteq B\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 7. r}
+if \(A \subseteq B\), then \(A \cap C \subseteq B \cap C \)
+
+\subsection*{Proof:}
+We are going to proceed by direct proof.
+\\
+\\
+Assume \(A \subseteq B\) as true.
+\\
+\\
+Now, let \(x\) be arbitrary and \(x\in A \cap C\).
+\\
+\\
+Therefore, \(x\in A\) and \(x\in C\).
+\\
+\\
+Now, using our assumption, since \(A \subseteq B\), \(x\in B\).
+\\
+\\
+Hence, \(x\in B\) and \(x\in C\).
+\\
+\\
+\(x\in B \cap C\)
+\\
+\\
+Finally, \(A \cap C\subseteq B \cap C\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 8. f}
+\(A\cap B = \emptyset \iff A\subseteq B^c\)
+
+\subsection*{Proof:}
+Assume that \(A\subseteq B^c\).
+\\
+\\
+Note that \(A\subseteq B^c\) 
+\\
+\\
+If and only if \(x\in A\) implies \(x\in B^c\) 
+\\
+\\
+If and only if \(x\in A\) implies \(x\notin B\) 
+\\
+\\
+If and only if \(A\cap B = \emptyset\) \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 8. h}
+\((A\cap B)^c = A^c \cup B^c\)
+
+\subsection*{Proof:}
+Let \(x\) be an arbitrary element.
+\\
+\\
+Note that \(x\in (A\cap B)^c\)
+\\
+\\
+If and only if \(x\in U\), and \(x\notin A\cap B\)
+\\
+\\
+If and only if \(x\notin A\) or \(x\notin B\)
+\\
+\\
+If and only if \(x\in A^c\) or \(x\in B^c\)
+\\
+\\
+If and only if \(x\in A^c\cup B^c\)
+\\
+\\
+Thus, for all \(x \in (A\cap B)^c\) if and only if \(x \in A^c \cup B^c\).
+\\
+\\
+Hence, \((A\cap B)^c = A^c \cup B^c\) \(\blacksquare\)
+
+\end{document}

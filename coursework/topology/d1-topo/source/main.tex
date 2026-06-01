@@ -1,0 +1,232 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+
+\begin{document}
+
+\textbf{Exercise.} Construct a truth table to show that
+\[
+\neg (P \rightarrow Q) \equiv P \land \neg Q.
+\]
+
+\bigskip
+
+\textbf{Solution.}
+
+To show that the statements $\neg (P \rightarrow Q)$ and $P \land \neg Q$ are logically equivalent, we construct a truth table and compare their truth values.
+
+\bigskip
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$P$ & $Q$ & $P \rightarrow Q$ & $\neg (P \rightarrow Q)$ & $P \land \neg Q$ \\
+\hline
+T & T & T & F & F \\
+T & F & F & T & T \\
+F & T & T & F & F \\
+F & F & T & F & F \\
+\hline
+\end{tabular}
+\end{center}
+
+\bigskip
+
+From the truth table, we observe that the columns for $\neg (P \rightarrow Q)$ and $P \land \neg Q$ have identical truth values in all possible cases. Therefore, we conclude that
+\[
+\neg (P \rightarrow Q) \equiv P \land \neg Q.
+\]
+
+\newpage
+
+Exercise. Give a direct proof that if \(x\) and \(y\) are odd integers, then \(xy\) is an odd integer.
+
+Proof.
+
+Assume that \(x\) and \(y\) are odd integers.  
+By definition of odd integers, there exist integers \(m\) and \(n\) such that  
+\(x = 2m + 1\) and \(y = 2n + 1\).
+
+Now consider the product:
+\[
+xy = (2m + 1)(2n + 1).
+\]
+
+Expanding the expression, we obtain:
+\[
+xy = 4mn + 2m + 2n + 1.
+\]
+
+Factor out 2 from the first three terms:
+\[
+xy = 2(2mn + m + n) + 1.
+\]
+
+Since \(2mn + m + n\) is an integer, it follows that \(xy\) is of the form \(2k + 1\) for some integer \(k\). Therefore, \(xy\) is an odd integer.
+
+\newpage
+Give a proof by contrapositive to show that if \(x\) and \(y\) are integers such that \(xy\) is even, then \(x\) or \(y\) is even.
+
+
+Proof.
+
+We prove the statement by contrapositive.  
+The contrapositive of the given statement is: if \(x\) and \(y\) are both odd integers, then \(xy\) is odd.
+
+Assume that \(x\) and \(y\) are odd integers.  
+By definition of odd integers, there exist integers \(m\) and \(n\) such that \(x = 2m + 1\) and \(y = 2n + 1\).
+
+Then their product is  
+\(xy = (2m + 1)(2n + 1) = 4mn + 2m + 2n + 1 = 2(2mn + m + n) + 1\).
+
+Since \(2mn + m + n\) is an integer, it follows that \(xy\) is odd.
+
+Therefore, the contrapositive statement is true, and hence the original statement is true: if \(xy\) is even, then \(x\) or \(y\) is even.
+
+\newpage
+
+\[
+\textbf{Proposition:}\quad
+\bigcap_{i \in I}(X_i \cup Y)
+=
+\left(\bigcap_{i \in I} X_i\right) \cup Y
+\]
+
+\textbf{Proof.}
+
+We prove the equality by showing both inclusions.
+
+\medskip
+
+\underline{(\(\subseteq\))}  
+Let $x \in \displaystyle \bigcap_{i \in I}(X_i \cup Y)$.  
+Then for every $i \in I$,
+\[
+x \in X_i \cup Y.
+\]
+
+This implies that for every $i \in I$, either
+\[
+x \in X_i \quad \text{or} \quad x \in Y.
+\]
+
+If $x \in Y$, then clearly
+\[
+x \in \left(\bigcap_{i \in I} X_i\right) \cup Y.
+\]
+
+If $x \notin Y$, then $x \in X_i$ for all $i \in I$, hence
+\[
+x \in \bigcap_{i \in I} X_i
+\subseteq
+\left(\bigcap_{i \in I} X_i\right) \cup Y.
+\]
+
+Thus, in both cases,
+\[
+x \in \left(\bigcap_{i \in I} X_i\right) \cup Y.
+\]
+
+\medskip
+
+\underline{(\(\supseteq\))}  
+Let $x \in \left(\bigcap_{i \in I} X_i\right) \cup Y$.  
+Then either
+\[
+x \in \bigcap_{i \in I} X_i
+\quad \text{or} \quad
+x \in Y.
+\]
+
+If $x \in \bigcap_{i \in I} X_i$, then for all $i \in I$,
+\[
+x \in X_i \subseteq X_i \cup Y,
+\]
+so
+\[
+x \in \bigcap_{i \in I}(X_i \cup Y).
+\]
+
+If $x \in Y$, then for all $i \in I$,
+\[
+x \in X_i \cup Y,
+\]
+hence
+\[
+x \in \bigcap_{i \in I}(X_i \cup Y).
+\]
+
+\medskip
+
+Since both inclusions hold, we conclude that
+\[
+\bigcap_{i \in I}(X_i \cup Y)
+=
+\left(\bigcap_{i \in I} X_i\right) \cup Y.
+\]
+
+ \newpage
+\newpage
+
+\textbf{Exercise.}
+
+Determine whether the following propositions are logically equivalent:
+\[
+P \to (Q \land R)
+\]
+and
+\[
+(P \to Q) \land (P \to R).
+\]
+
+That is, decide whether
+\[
+P \to (Q \land R) \equiv (P \to Q) \land (P \to R).
+\]
+
+\bigskip
+
+\textbf{Solution.}
+
+We use logical equivalences.
+
+Recall that the implication can be rewritten as:
+\[
+P \to Q \equiv \neg P \lor Q.
+\]
+
+Then:
+\[
+P \to (Q \land R)
+\equiv \neg P \lor (Q \land R).
+\]
+
+Using the distributive law, we obtain:
+\[
+\neg P \lor (Q \land R)
+\equiv (\neg P \lor Q) \land (\neg P \lor R).
+\]
+
+Now rewrite each disjunction as an implication:
+\[
+(\neg P \lor Q) \equiv (P \to Q),
+\quad
+(\neg P \lor R) \equiv (P \to R).
+\]
+
+Therefore:
+\[
+P \to (Q \land R)
+\equiv (P \to Q) \land (P \to R).
+\]
+
+\bigskip
+
+\textbf{Conclusion.}
+
+The two propositions are logically equivalent.
+\hfill$\Box$
+ 
+
+
+\end{document}

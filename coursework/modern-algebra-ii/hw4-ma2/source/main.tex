@@ -1,0 +1,289 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{mathrsfs}
+
+\title{HW4}
+\author{Brian Martínez}
+\date{Feb 2025}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Give and example to show that a factor ring of an integral domain may be a field.
+\subsection*{Proof:}
+Consider \(\mathbb{Q}[x]/x^2 + 1\). It is clear that \(\mathbb{Q}[x]\) is a commutative ring. Now, by Theorem 31.9, \(\mathbb{Q}[x]/x^2 + 1\) is a field if and only if \(x^2 + 1\) is a maximal ideal of \(\mathbb{Q}[x]\).
+\\
+\\
+\(x^2 + 1\) is a maximal ideal if and only if it is irreducible.
+\\
+\\
+Therefore, To be reducible, it would need to have a root in \(\mathbb{Q}\), meaning there exists some \(r \in \mathbb{Q}\) such that:
+\\
+\\
+\[r^2 + 1 = 0\rightarrow r^2 = -1\]
+\\
+\\
+However, \[\sqrt{-1} \notin \mathbb{Q}\]
+\\
+\\
+Since \(x^2 + 1\) is irreducible, \(x^2 + 1\) is a maximal of \(\mathbb{Q}[x]\). Therefore, \(\mathbb{Q}[x]/x^2 + 1\) is a field. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2}
+Show that each homomorphism from a field to a ring is either one-to-one or maps everything onto \(0\).
+\subsection*{Proof:}
+Without loss of generality, let \(F\) be a field. By Corollary 31.11, a field has no proper nontrivial ideals. This means that the only possible ideals \(H\) of \(F\) are either \(H = \{0\}\) or \(H = F\).
+\\
+\\
+Consider now a homomorphism \(\alpha: F \rightarrow R\) with \(R\) as a ring. Then, by theorem 30.15, the \(Ker(\alpha) = H\). Then, we have to cases:
+\\
+\\
+I) If \(Ker(\alpha) = \{0\}\), and, by Theorem 30.14, we have that \(\alpha\) is one-to-one.
+\\
+\\
+II) If \(Ker(\alpha) = F\), then, for every \(x \in F\), we have that \(\alpha(x) = 0 \in R\). Therefore, \(\alpha\) is onto \(\{0\}\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3}
+Show that if \(\phi: R \rightarrow R'\) and \(\alpha: R' \rightarrow R''\) are ring homomorphisms, then the composite function \(\alpha\phi: R \rightarrow R''\) is a homomorphisms.
+\subsection*{Proof:}
+By theorem 30.9, \(\alpha\phi\) has to satisfy
+\\
+\\
+I) \(\phi(a + b) = \phi(a) + \phi(b)\)
+\\
+\\
+II) \(\phi(ab) = \phi(a)\phi(b)\)
+\\
+\\
+Therefore, Let \(a, b \in R\) and . Then
+
+\(\alpha\phi(a + b) = \alpha(\phi(a + b))\), since \(\phi\) is a homomorphism
+
+\[\alpha(\phi(a + b)) = \alpha(\phi(a) + \phi(b))\]
+
+Since \(\alpha\) is a homomorphism
+
+\[\alpha(\phi(a) + \phi(b)) = \alpha(\phi(a)) + \alpha(\phi(b))\]
+
+Therefore, \(\alpha\phi(a + b) = \alpha(\phi(a)) + \alpha(\phi(b))\), and \(\alpha\phi\) satisfies (I).
+\\
+\\
+On the other hand, \(\alpha\phi(ab) = \alpha(\phi(ab))\), since \(\phi\) is a homomorphism
+
+\[\alpha(\phi(ab)) = \alpha(\phi(a)\phi(b))\]
+
+Since \(\alpha\) is a homomorphism
+
+\[\alpha(\phi(a)\phi(b)) = \alpha(\phi(a))\alpha(\phi(b))\]
+
+Therefore, \(\alpha\phi(ab) = \alpha(\phi(a))\alpha(\phi(b))\), and \(\alpha\phi\) satisfies (II).
+\\
+\\
+Since \(\alpha\phi\) satisfies (I) and (II), \(\alpha\phi\) is a homomorphism. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 4}
+Let \(\phi: R \rightarrow R'\) be a ring homomorphism and let \(N\) be an ideal of \(R\) and let \(N'\) be an ideal of \(R'\). Show that \(\phi^{-1}[N'])\) is an ideal of \(R\).
+\subsection*{Proof:}
+Let \( \phi: R \to R' \) be a ring homomorphism and let \( N' \) be an ideal of \( R' \). We want to show that the preimage
+
+\[\phi^{-1}[N'] = \{ r \in R \mid \phi(r) \in N' \}\]
+
+is an ideal of \(R\).
+\\
+\\
+First, we check that \(\phi^{-1}[N']\) is an additive subgroup of \(R\).
+\\
+\\
+Closure under addition: Suppose \(a, b \in \phi^{-1}[N']\). By definition, \(\phi(a), \phi(b) \in N'\). Since \(N'\) is an ideal of \(R'\), it is closed under addition, so
+
+\[\phi(a) + \phi(b) \in N'.\]
+
+Applying \(\phi^{-1}\), we get
+
+\[a + b \in \phi^{-1}[N'].\]
+
+Thus, \(\phi^{-1}[N']\) is closed under addition.
+\\
+\\
+2. Additive inverses: Since \(N'\) is an ideal, it is closed under additive inverses, meaning \(-\phi(a) \in N'\) for all \(a \in N'\). Thus, if \(a \in \phi^{-1}[N']\), then
+
+\[\phi(-a) = -\phi(a) \in N'.\]
+
+Hence, \( -a \in \phi^{-1}[N'] \), so \( \phi^{-1}[N'] \) contains additive inverses.
+\\
+\\
+Since \(\phi^{-1}[N']\) is closed under addition and additive inverses, it is an additive subgroup of \(R\).
+\\
+\\
+Next, we check that \(\phi^{-1}[N']\) is closed under multiplication by elements of \(R\).
+\\
+\\
+Take any \( r \in R \) and \( a \in \phi^{-1}[N'] \). Since \( a \in \phi^{-1}[N'] \), we know \( \phi(a) \in N' \). Because \( N' \) is an ideal of \( R' \), it must be closed under multiplication by elements of \( R' \), meaning
+
+\[\phi(r) \cdot \phi(a) \in N'.\]
+
+Since \( \phi \) is a ring homomorphism, we have
+
+\[\phi(r \cdot a) = \phi(r) \cdot \phi(a).\]
+
+Since \( \phi(r) \cdot \phi(a) \in N' \), it follows that
+
+\[r \cdot a \in \phi^{-1}[N'].\]
+
+Thus, \( \phi^{-1}[N'] \) is closed under multiplication by elements of \( R \).
+\\
+\\
+Since \( \phi^{-1}[N'] \) is an additive subgroup of \( R \) that is closed under multiplication by elements of \( R \), by theorem 30.6, we conclude that \( \phi^{-1}[N'] \) is an ideal of \( R \).
+
+\newpage
+\subsection*{Problem 5}
+Find all \(c \in \mathbb{Z}_3\) such that \(\mathbb{Z}_3[x]/\langle x^3 + x^2 + c \rangle\) is a field.
+\subsection*{Proof:}
+By theorem 31.9, \(\mathbb{Z}_3[x]/\langle x^3 + x^2 + c \rangle\) is a field if and only if \(\langle x^3 + x^2 + c \rangle\) is a maximal ideal.
+\\
+\\
+Therefore, we need to find the \(c\) where \(\langle x^3 + x^2 + c \rangle\) is irreducible.
+\\
+\\
+If \(c = 0\), \(f(x) = x^3 + x^2 = x^2(x + 1)\). That means, with \(c = 0\) \(\langle x^3 + x^2 + c \rangle\) is not a maximal ideal.
+\\
+\\
+If \(c = 1\), \(f(x) = x^3 + x^2 + 1 = (x - 1)(x^2 + 2x + 2)\) in \(\mathbb{Z}_3[x]\). That means, with \(c = 1\) \(\langle x^3 + x^2 + c \rangle\) is reducible and not a maximal ideal.
+\\
+\\
+Finally, if \(c = 2\), \(f(x) = x^3 + x^2 + 2\) we can check that has not zeros in \(\mathbb{Z}_3[x]\)
+\\
+\\
+\(f(0) = 0^3 + 0^2 + 2 = 2 \not= 0\)
+\\
+\\
+\(f(1) = 1^3 + 1^2 + 2 = 4 \equiv 1 \not= 0\) (mod 3)
+\\
+\\
+\(f(2) = 2^3 + 2^2 + 2 = 14 \equiv 2 \not= 0\) (mod 3)
+\\
+\\
+By theorem 28.11, \(\langle x^3 + x^2 + 2 \rangle\) is irreducible and a maximal ideal in \(\mathbb{Z}_3[x]\).
+\\
+\\
+Therefore, by theorem 31.9, \(\mathbb{Z}_3[x]/\langle x^3 + x^2 + 2 \rangle\) is a field. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 6}
+Find a prime ideal of \(\mathbb{Z}\) X \(\mathbb{Z}\) that is not maximal.
+\subsection*{Proof:}
+In the ring \( R = \mathbb{Z} \times \mathbb{Z} \), we seek a prime ideal that is not maximal.
+\\
+\\
+The ring \( R = \mathbb{Z} \times \mathbb{Z} \) consists of ordered pairs \( (a,b) \) where \( a, b \in \mathbb{Z} \), and operations are defined componentwise
+\\
+\\
+Addition: \( (a,b) + (c,d) = (a+c, b+d) \).
+\\
+\\
+Multiplication: \( (a,b) \cdot (c,d) = (ac, bd) \).
+\\
+\\
+An ideal \( P \subseteq R \) is \textbf{prime} if whenever \( (a,b)(c,d) \in P \), it follows that either \( (a,b) \in P \) or \( (c,d) \in P \).
+\\
+\\
+A natural candidate for a prime ideal is 
+
+\[P = \mathbb{Z} \times (p\mathbb{Z}) = \{ (a, pb) \mid a, b \in \mathbb{Z} \},\]
+
+where \( p \) is a prime number.
+\\
+\\
+Suppose \( (a, b)(c, d) = (ac, bd) \in P \), meaning \( bd \in p\mathbb{Z} \).
+\\
+\\
+This implies \( p \) divides \( bd \). Since \( p \) is prime, either \( p \) divides \( b \) or \( p \) divides \( d \).
+\\
+\\
+This means either \( (a, b) \in P \) or \( (c, d) \in P \), proving that \( P \) is a prime ideal.
+\\
+\\
+An ideal \( P \) is \textbf{maximal} if \( R/P \) is a field.
+\\
+\\
+The quotient ring \( R/P \) is
+
+\[R/P = (\mathbb{Z} \times \mathbb{Z}) / (\mathbb{Z} \times p\mathbb{Z}) \cong \mathbb{Z} / p\mathbb{Z} \times \mathbb{Z}.\]
+
+This is not a field because \( \mathbb{Z} / p\mathbb{Z} \times \mathbb{Z} \) is not an integral domain (it has zero divisors).
+\\
+\\
+Since maximal ideals correspond to quotient rings that are fields, \( P \) is not maximal.
+\\
+\\
+Thus, \( P = \mathbb{Z} \times (p\mathbb{Z}) \) is a prime ideal of \( R \) that is not maximal.
+
+\newpage
+\subsection*{Problem 7}
+Is \(\mathbb{Q}[x]/\langle x^2 - 6x + 6 \rangle\) a field? Why?
+\subsection*{Proof:}
+We want to determine whether the quotient ring
+
+\[
+R = \mathbb{Q}[x]/\langle x^2 - 6x + 6 \rangle
+\]
+
+is a field. This is true if and only if the ideal \( \langle x^2 - 6x + 6 \rangle \) is maximal in \( \mathbb{Q}[x] \), which happens if and only if the polynomial \( x^2 - 6x + 6 \) is \textbf{irreducible} over \( \mathbb{Q} \).
+
+\[f(x) = x^2 - 6x + 6.\]
+
+We check Eisenstein’s criterion with \( p = 2 \):
+\\
+\\
+The leading coefficient is \( 1 \), and \( 2 \) \textbf{does not divide} \( 1 \).
+\\
+\\
+The coefficient of \( x \) is \( -6 \), and \( 2 \) \textbf{divides} \( -6 \).
+\\
+\\
+The constant term is \( 6 \), and \( 2^2 = 4 \) \textbf{does not divide} \( 6 \), 
+\\
+\\
+Therefore, the conditions are satisfied.
+\\
+\\
+Since Eisenstein’s criterion holds with \( p = 2 \), the polynomial \( x^2 - 6x + 6 \) is \textbf{irreducible over} \( \mathbb{Q} \).
+\\
+\\
+Since \( x^2 - 6x + 6 \) is irreducible over \( \mathbb{Q} \), the ideal \( \langle x^2 - 6x + 6 \rangle \) is \textbf{maximal} in \( \mathbb{Q}[x] \), which means the quotient ring
+
+\[\mathbb{Q}[x]/\langle x^2 - 6x + 6 \rangle\]
+
+is a \textbf{field}. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 8}
+Let \(R\) be a finite commutative ring with unity. Show that every prime ideal in \(R\) is maximal.
+\subsection*{Proof:}
+Let \( P \) be a prime ideal in \( R \). We want to show that \( P \) is also a maximal ideal, meaning that the quotient ring \( R/P \) is a field.
+\\
+\\
+Since \( P \) is prime, by theorem 31.15, the quotient ring \( R/P \) is an \textbf{integral domain}.
+\\
+\\
+By theorem 23.11, \textbf{Every finite integral domain is a field.}
+\\
+\\
+Since \(R\) is a finite ring, \( R/P \) is a finite integral domain. Therefore, \( R/P \) is a \textbf{field}.
+\\
+\\
+Since \( R/P \) is a field, the ideal \( P \) is \textbf{maximal} by theorem 31.9.
+\\
+\\
+Thus, every prime ideal in a finite commutative ring with unity is maximal. \(\blacksquare\)
+
+\end{document}

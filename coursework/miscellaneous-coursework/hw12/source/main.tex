@@ -1,0 +1,136 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+
+\title{HW12}
+\author{Brian Martínez}
+\date{November 2023}
+
+\begin{document}
+
+\maketitle
+
+\section{\textit{section 4.3}}
+\subsection*{Problem 5}
+prove that if \(f : A \rightarrow B\) and \(g : B \rightarrow C\) are both onto, then \(g \circ f : A \rightarrow C\) is onto (Theorem 4.3.1).
+\subsection*{Proof:}
+We need to show \(C \subseteq rng(g\circ f)\).
+\\
+\\
+Then let \(z \in C\).
+\\
+\\
+Because \(g : B \rightarrow C\) is onto, we may choose \(y \in B\) such that \(g(y) = z\).
+\\
+\\
+Now, since \(f : A \rightarrow B\) is onto, choose \(x \in A\) such that \(f(x) = y\).
+\\
+\\
+Hence, \((g \circ f)(x) = g(f(x)) = g(y) = z\).
+\\
+\\
+Therefore, there exists \(x \in A\) so that \(z = (g \circ f)(x)\). Thus, \(z \in rng(g \circ f)\), and \(g \circ f\) is onto. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 7}
+Prove Theorem 4.3.5: if \(f : A \rightarrow B\) is one-to-one, then every restriction of \(f\) is one-to-one.
+\subsection*{Proof:}
+Let \(x, y \in D\) be arbitrary. 
+\\
+\\
+Assume that \(f|_D(x) = f|_D(y)\).
+\\
+\\
+Now recall the definition of restriction and observe that \(f|_D(x) = f(x)\) for all \(x \in D\) and \(f|_D(y) = f(y)\) for all \(y \in D\).
+\\
+\\
+Hence, \(f(x) = f(y)\) for all \(x, y \in D\), and since \(f\) is one-to-one
+\\
+\\
+\(x = y\)
+\\
+\\
+Because \(x, y\) were arbitrary, we showed for all \(x, y \in D\), if \(f|_D(x) = f|_D(y)\), then \(x = y\). Therefore, \(f|_D\) is one-to-one. \(\blacksquare\) 
+
+\newpage
+\subsection*{Problem 9. a}
+Find sets \(A, B\) and \(C\), and functions \(f : A \rightarrow B\) and \(g : B \rightarrow C\) such that
+\\
+\\
+\(f\) is onto \(B\), but \(g \circ f\) is not onto \(C\).
+\\ 
+\\
+Take \(f : \mathbb{N} \rightarrow \mathbb{N}\) and \(f = I_{\mathbb{N}}\) and \(g : \mathbb{N} \rightarrow \mathbb{Z}\) such that \(g = x + 1\).
+\\
+\\
+Therefore, \(f\) is clearly onto but \(g\) is not. For example, \(g\) does not match the negative numbers. So \(g \circ f\) is not onto. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 9. f}
+\(g \circ f\) is one-to-one but \(g\) is one not one-to-one.
+\\
+\\
+Take \(f : [-\infty, 0] \rightarrow \mathbb{R}\) and \(f = x\) and \(g : \mathbb{R} \rightarrow \mathbb{R}\) such that \(g = x^2\).
+\\
+\\
+If we take just \(g\), it would be clearly not one-to-one. In fact, it is a parabola.
+\\
+\\
+On the other hand, \(g \circ f\) is just the half of the parabola, and it clearly pass the horizontal line test.
+
+\newpage
+\subsection*{Problem 11}
+Prove that if the real-valued function \(f\) is decreasing on \(\mathbb{R}\), then \(f\) is one-to-one.
+\subsection*{Proof:}
+we are going to proceed by contradiction.
+\\
+\\
+Assume \(f\) is a decreasing function and for some \(x_1, x_2 \in \mathbb{R}\) such that \(x_1 > x_2\) and let \(f(x_1) = f(x_2)\) since \(f\) is not one-to-one.
+\\
+\\
+Since \(f\) is a decrease function, for every \(x, y \in \mathbb{R}\), if \(x > y\), then \(f(x) > f(y)\).
+\\
+\\
+Therefore, since \(x_1 > x_2\), then \(f(x_1) > f(x_2)\). But using our assumption, \(f(x_1) > f(x_2) = f(x_1)\) and that is a contradiction. Therefore, our assumption is wrong and, if \(f\) is a decrease function, then \(f\) is one-to-one. \(\blacksquare\)
+
+\newpage
+\section{\textit{section 4.4}}
+\subsection*{Problem}
+Prove Corollary \(4.4.3\): The inverse of a one-to-one correspondence is a one-to-one correspondence.
+\subsection*{Proof:}
+Suppose that \(f : A \rightarrow B\) is one-to-one and onto. Then \(Rng(f) = B\). 
+\\
+\\
+Because \(f : A \rightarrow B\) is one-to-one, we may apply part (a) of Theorem 4.4.2. Therefore, \(f^{-1}\) is a function from \(Rng(f)\) to \(A\).
+\\
+\\
+We now apply part (b) of Theorem 4.4.2 an conclude that \(f^{-1}\) is a one-to-one function.
+\\
+\\
+Now we need to prove that \(f^{-1}\) is onto \(A\).
+\\
+\\
+Since \(f\) is a function, every element of the domain has an image in the codomain. Therefore, \(f^{-1}\) is onto since every element of \(Rng(f)\) has a pre-image on \(A\). That means, \(Rng(f^{-1}) = Dom(f) = A\).
+\\
+\\
+Therefore, \(f^{-1} : B \rightarrow A\) is one-to-one and onto. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 6}
+Let \(f : A \rightarrow B\) and \(g : B \rightarrow A\) be functions. Prove that if \(g \circ f = I_A\) and \(f \circ g = I_B\), then both \(f\) and \(g\) are one-to-one and onto.
+\subsection*{Proof:}
+Assume \(g \circ f = I_A\) and \(f \circ g = I_B\).
+\\
+\\
+Since \(I_B\) is onto, If \(f \circ g = I_B\), then by Theorem 4.3.2 \(f\) is onto. On the other hand, since \(I_A\) is one-to-one, if \(g \circ f = I_A\), then by Theorem 4.3.4 \(f\) is one-to-one.
+\\
+\\
+Therefore, \(f\) is a one-to-one correspondence. Now, by corollary 4.4.3, \(f^{-1}\) is a one-to-one correspondence as well. Finally, By Theorem 4.4.4 (a), \( g = f^{-1}\), therefore, g is a one-to-one correspondence as well. 
+\\
+\\
+Hence, we conclude that \(f\) and \(g\) are both one-to-one and onto. \(\blacksquare\)
+
+\end{document}

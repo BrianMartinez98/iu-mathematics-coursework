@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{mathrsfs}
+
+\title{HW9}
+\author{Brian Martínez}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+\(\int e^x \sin x dx\)
+\subsection*{Sol}
+Using integration by parts, let
+\(u = \sin x\), so that \(du = \cos x \, dx\)
+\(dv = e^x \, dx\), so that \(v = e^x\)
+Applying integration by parts:
+\[
+I = e^x \sin x - \int e^x \cos x \, dx
+\]
+Define
+\[
+J = \int e^x \cos x \, dx
+\]
+Using integration by parts again
+\(u = \cos x\), so that \(du = -\sin x \, dx\)
+\(dv = e^x \, dx\), so that \(v = e^x\)
+\[
+J = e^x \cos x - \int e^x (-\sin x) \, dx
+\]
+\[
+J = e^x \cos x + \int e^x \sin x \, dx
+\]
+Since \( I = e^x \sin x - J \), substituting \( J = e^x \cos x + I \)
+\[
+I = e^x \sin x - (e^x \cos x + I)
+\]
+\[
+I = e^x \sin x - e^x \cos x - I
+\]
+\[
+2I = e^x (\sin x - \cos x)
+\]
+\[
+I = \frac{e^x (\sin x - \cos x)}{2} + C
+\]
+\[
+\int e^x \sin x \, dx = \frac{e^x (\sin x - \cos x)}{2} + C
+\]
+
+\newpage
+\subsection*{Problem 2}
+\(\int \frac{1}{x} \ln x dx\)
+\subsection*{Sol}
+Using integration by parts, let
+\(u = \ln x\), so that \(du = \frac{1}{x} dx\)
+\(dv = \frac{1}{x} dx\), so that \(v = \ln x\)
+Applying integration by parts
+\[
+I = \ln x \cdot \ln x - \int \ln x \cdot \frac{1}{x} dx
+\]
+\[
+I = (\ln x)^2 - \int \frac{\ln x}{x} dx
+\]
+Since the remaining integral is exactly \(I\), we get
+\[
+I = (\ln x)^2 - I
+\]
+\[
+2I = (\ln x)^2
+\]
+\[
+I = \frac{(\ln x)^2}{2} + C
+\]
+\[
+\int \frac{1}{x} \ln x \, dx = \frac{(\ln x)^2}{2} + C
+\]
+
+
+\end{document}

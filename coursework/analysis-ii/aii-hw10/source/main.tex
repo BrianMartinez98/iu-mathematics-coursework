@@ -1,0 +1,364 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{HW10}
+\author{Brian Martínez}
+\date{April 2026}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Consider the set \(E=[0,1]\) and define
+\[
+f_n=\chi_{[0,\,1-1/n)}.
+\]
+Find the pointwise limit \(f\) of the sequence \((f_n)\) and verify that
+\[
+\int_E f \le \liminf_{n\to\infty}\int_E f_n.
+\]
+Is the sequence \((f_n)\) increasing, decreasing, or neither?
+\subsection*{Proof}
+We first compute the pointwise limit of the sequence \((f_n)\).
+\\
+\\
+Fix \(x\in E=[0,1]\).
+\\
+\\
+Case 1: If \(0\le x<1\), then since \(1-\frac1n\to 1\), there exists \(N\in\mathbb N\) such that for all \(n\ge N\),
+\[
+x<1-\frac1n.
+\]
+Hence for all \(n\ge N\),
+\[
+x\in [0,1-1/n),
+\]
+and therefore
+\[
+f_n(x)=1.
+\]
+So in this case,
+\[
+\lim_{n\to\infty} f_n(x)=1.
+\]
+Case 2: If \(x=1\), then for every \(n\in\mathbb N\),
+\[
+1\notin [0,1-1/n),
+\]
+so
+\[
+f_n(1)=0
+\]
+for all \(n\). Thus,
+\[
+\lim_{n\to\infty} f_n(1)=0.
+\]
+Therefore the pointwise limit \(f\) is
+\[
+f(x)=
+\begin{cases}
+1, & 0\le x<1,\\[4pt]
+0, & x=1.
+\end{cases}
+\]
+That is,
+\[
+f=\chi_{[0,1)}.
+\]
+Next we compute the integrals.
+\\
+\\
+Since \(f=\chi_{[0,1)}\), we have
+\[
+\int_E f = m([0,1)) = 1.
+\]
+Also, for each \(n\),
+\[
+f_n=\chi_{[0,\,1-1/n)},
+\]
+so
+\\
+\\
+We justify this using the definition of the Lebesgue integral for simple functions.
+\\
+\\
+The function \(\chi_A\) is a simple function, since it takes only the values \(0\) and \(1\). By the definition of the Lebesgue integral for simple functions,
+\[
+\int_E \varphi = \sum_{i=1}^n a_i\, m(E_i \cap E),
+\]
+where \(\varphi = \sum a_i \chi_{E_i}\).
+\\
+\\
+Applying this to \(\chi_A\), we obtain
+\[
+\int_E \chi_A
+=
+1\cdot m(A\cap E) + 0\cdot m(A^c \cap E).
+\]
+Since the second term vanishes, we conclude
+\[
+\int_E \chi_A = m(A\cap E).
+\]
+
+\[
+\int_E f_n = m([0,1-1/n)) = 1-\frac1n.
+\]
+Hence
+\[
+\liminf_{n\to\infty}\int_E f_n
+=
+\liminf_{n\to\infty}\left(1-\frac1n\right)
+=
+1.
+\]
+Thus
+\[
+\int_E f = 1 \le 1 = \liminf_{n\to\infty}\int_E f_n.
+\]
+So the required inequality holds.
+\\
+\\
+Finally, we determine whether \((f_n)\) is increasing or decreasing.
+\\
+\\
+Observe that
+\[
+[0,1-1/n)\subseteq [0,1-1/(n+1))
+\]
+for every \(n\), because
+\[
+1-\frac1n < 1-\frac1{n+1}.
+\]
+Therefore,
+\[
+f_n(x)\le f_{n+1}(x)\qquad\text{for all }x\in E.
+\]
+So the sequence \((f_n)\) is \textbf{increasing}.
+\[
+f=\chi_{[0,1)},\qquad
+\int_E f = 1,\qquad
+\liminf_{n\to\infty}\int_E f_n = 1,
+\]
+and therefore
+\[
+\int_E f \le \liminf_{n\to\infty}\int_E f_n.
+\]
+Moreover, \((f_n)\) is an \textbf{increasing} sequence of functions. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2}
+Let \((a_n)\) be a sequence of non-negative real numbers and define a function \(f\) on \(E=[1,\infty)\) by setting
+\[
+f(x)=a_n \qquad \text{if } n\le x<n+1.
+\]
+Prove that
+\[
+\int_E f = \sum_{n=1}^{\infty} a_n.
+\]
+\subsection*{Proof}
+For each \(n\in\mathbb{N}\), define
+\[
+u_n = a_n \chi_{[n,n+1)}.
+\]
+Then each \(u_n\) is a non-negative measurable function on \(E=[1,\infty)\).
+\\
+\\
+We claim that
+\[
+f=\sum_{n=1}^{\infty} u_n
+\qquad \text{pointwise on } E.
+\]
+Indeed, fix \(x\in E\). Since \(x\in[1,\infty)\), there exists a unique integer \(m\ge 1\) such that
+\[
+m \le x < m+1.
+\]
+By the definition of \(u_n\), we have
+\[
+u_m(x)=a_m
+\]
+and for every \(n\ne m\),
+\[
+u_n(x)=0.
+\]
+Therefore,
+\[
+\sum_{n=1}^{\infty} u_n(x)=u_m(x)=a_m=f(x).
+\]
+So
+\[
+f(x)=\sum_{n=1}^{\infty} u_n(x)
+\qquad \text{for every } x\in E.
+\]
+Now we apply Corollary 4.12 to the sequence \((u_n)\). Since each \(u_n\) is non-negative and measurable, and since
+\[
+f=\sum_{n=1}^{\infty} u_n
+\]
+pointwise on \(E\), Corollary 4.12 gives
+\[
+\int_E f = \sum_{n=1}^{\infty} \int_E u_n.
+\]
+It remains to compute \(\int_E u_n\). Since
+\[
+u_n = a_n \chi_{[n,n+1)},
+\]
+and \([n,n+1)\subseteq E\), we have
+\[
+\int_E u_n
+=
+a_n \int_E \chi_{[n,n+1)}
+=
+a_n\, m([n,n+1)).
+\]
+But
+\[
+m([n,n+1))=1,
+\]
+so
+\[
+\int_E u_n = a_n.
+\]
+Substituting into the previous identity, we obtain
+\[
+\int_E f
+=
+\sum_{n=1}^{\infty} \int_E u_n
+=
+\sum_{n=1}^{\infty} a_n.
+\]
+Hence,
+\[
+\boxed{\int_E f = \sum_{n=1}^{\infty} a_n.}
+\]
+
+\newpage
+\subsection*{Problem 3}
+Consider the sequence
+\[
+a_n=\frac{(-1)^{n+1}}{n}
+\]
+and define \(f\) on \(E=[1,\infty)\) by setting
+\[
+f(x)=a_n \qquad \text{if } n\le x<n+1.
+\]
+Define
+\[
+f_n = f\cdot \chi_{[1,n+1]}.
+\]
+\begin{itemize}
+    \item[(a)] Show that \(\{f_n\}\to f\) pointwise on \(E\).
+    \item[(b)] Show that \(\lim_{n\to\infty}\int_E f_n\) exists.
+    \item[(c)] Show that \(f\) is not integrable over \(E\).
+\end{itemize}
+\subsection*{Proof}
+\textbf{(a) Pointwise convergence of \(f_n\) to \(f\).}
+\\
+\\
+Fix \(x\in E=[1,\infty)\). By definition,
+\[
+f_n(x)=f(x)\chi_{[1,n+1]}(x).
+\]
+Hence
+\[
+f_n(x)=
+\begin{cases}
+f(x), & x\in[1,n+1],\\[4pt]
+0, & x>n+1.
+\end{cases}
+\]
+We show that \(f_n(x)\to f(x)\). Let \(x\in E\) be fixed. Since \(x\) is fixed and \(n+1\to\infty\), there exists \(N\in\mathbb N\) such that
+\[
+x\le N+1.
+\]
+Then for every \(n\ge N\), we have \(x\in[1,n+1]\), so
+\[
+f_n(x)=f(x).
+\]
+Therefore, for all \(n\ge N\),
+\[
+|f_n(x)-f(x)|=0,
+\]
+and hence
+\[
+\lim_{n\to\infty} f_n(x)=f(x).
+\]
+Since \(x\in E\) was arbitrary, it follows that
+\[
+f_n \to f \qquad \text{pointwise on } E.
+\]
+\\
+\\
+\textbf{(b) Existence of \(\lim_{n\to\infty}\int_E f_n\).}
+\\
+\\
+We first write \(f_n\) explicitly. Since
+\[
+f(x)=a_k \qquad \text{for } k\le x<k+1,
+\]
+we have
+\[
+f_n(x)=
+\begin{cases}
+a_1, & 1\le x<2,\\
+a_2, & 2\le x<3,\\
+\vdots & \vdots\\
+a_n, & n\le x<n+1,\\
+a_{n+1}, & x=n+1,\\
+0, & x>n+1.
+\end{cases}
+\]
+The value at the single point \(x=n+1\) does not affect the integral, so \(f_n\) is a simple function whose integral is
+\[
+\int_E f_n = \sum_{k=1}^n a_k\, m([k,k+1)).
+\]
+Since each interval \([k,k+1)\) has measure \(1\),
+\[
+\int_E f_n = \sum_{k=1}^n a_k
+= \sum_{k=1}^n \frac{(-1)^{k+1}}{k}.
+\]
+Thus \(\int_E f_n\) is exactly the \(n\)-th partial sum of the alternating harmonic series. Since the alternating harmonic series converges, it follows that
+\[
+\lim_{n\to\infty}\int_E f_n
+\]
+exists.
+\\
+\\
+\textbf{(c) \(f\) is not integrable over \(E\).}
+\\
+\\
+Recall that \(f\) is integrable over \(E\) if and only if \(|f|\) is integrable over \(E\).
+\\
+\\
+Now, for \(x\in[n,n+1)\),
+\[
+|f(x)|=\left|\frac{(-1)^{n+1}}{n}\right|=\frac1n.
+\]
+So \(|f|\) is the function on \(E\) defined by
+\[
+|f(x)|=\frac1n \qquad \text{if } n\le x<n+1.
+\]
+This has exactly the same form as Problem 2 with the nonnegative sequence
+\[
+b_n=\frac1n.
+\]
+Therefore, by the result of Problem 2,
+\[
+\int_E |f| = \sum_{n=1}^\infty \frac1n.
+\]
+But the harmonic series diverges, so
+\[
+\int_E |f| = \infty.
+\]
+Hence \(|f|\) is not integrable over \(E\), and therefore \(f\) is not integrable over \(E\).
+\[
+\boxed{f \text{ is not integrable over } E.}
+\]
+
+\end{document}

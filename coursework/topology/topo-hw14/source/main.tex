@@ -1,0 +1,211 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{HW14}
+\author{Brian Martínez}
+\date{April 2026}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Let \(X\) and \(Y\) be locally compact Hausdorff spaces. Prove that if
+\[
+f:X\to Y
+\]
+is a homeomorphism, then \(f\) extends to a homeomorphism of their one-point compactifications.
+\subsection*{Proof}
+Let \(X\) and \(Y\) be locally compact Hausdorff spaces, and let
+\[
+f:X\to Y
+\]
+be a homeomorphism. Denote their one-point compactifications by
+\[
+X^* = X\cup\{p\}
+\qquad\text{and}\qquad
+Y^* = Y\cup\{q\},
+\]
+where \(p\notin X\) and \(q\notin Y\).
+\\
+\\
+Define
+\[
+F:X^*\to Y^*
+\]
+by
+\[
+F(x)=f(x) \quad \text{for } x\in X,
+\]
+and
+\[
+F(p)=q.
+\]
+We claim that \(F\) is a homeomorphism.
+\\
+\\
+First, \(F\) is clearly bijective, since \(f:X\to Y\) is bijective and \(F\) sends the added point \(p\) to the added point \(q\).
+\\
+\\
+Now we prove that \(F\) is continuous. Let \(U\subseteq Y^*\) be open. There are two cases.
+\\
+\\
+If \(q\notin U\), then \(U\subseteq Y\), and since \(f\) is continuous,
+\[
+F^{-1}(U)=f^{-1}(U)
+\]
+is open in \(X\), hence open in \(X^*\).
+\\
+\\
+Now suppose that \(q\in U\). By the note after Definition 14.1.1 of the one-point compactification, there exists a compact set \(K\subseteq Y\) such that
+\[
+Y^*\setminus U \subseteq K.
+\]
+Equivalently, \(U\) contains a set of the form
+\[
+Y^*\setminus K.
+\]
+Since \(f\) is a homeomorphism, the inverse map \(f^{-1}:Y\to X\) is continuous by Definition 4.3.5. Since continuous images of compact sets are compact, the set
+\[
+f^{-1}(K)
+\]
+is compact in \(X\). Therefore, by the note after Definition 14.1.1,
+\[
+X^*\setminus f^{-1}(K)
+\]
+is open in \(X^*\) and contains \(p\). Also,
+\[
+F^{-1}(Y^*\setminus K)
+=
+X^*\setminus f^{-1}(K).
+\]
+Hence \(F^{-1}(U)\) is open in \(X^*\).
+\\
+\\
+Thus, by Definition 4.1.1, \(F\) is continuous. Since \(X^*\) and \(Y^*\) are compact Hausdorff spaces by Definition 14.1.1, and \(F\) is a continuous bijection, it follows by Theorem 11.2.5 that \(F\) is a homeomorphism.
+\\
+\\
+Therefore \(f\) extends to a homeomorphism
+\[
+F:X^*\to Y^*
+\]
+between the one-point compactifications. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2}
+Use the previous problem to show that the one-point compactification of \(\mathbb Z\) is homeomorphic to
+\[
+\left\{\frac1n:n\in\mathbb N\right\}\cup\{0\}.
+\]
+
+\subsection*{Proof}
+We want to show that the one-point compactification of \(\mathbb Z\) is homeomorphic to
+\[
+\left\{\frac1n:n\in\mathbb N\right\}\cup\{0\}.
+\]
+First observe that \(\mathbb Z\) and \(\mathbb N\) are homeomorphic. Indeed, both spaces have the discrete topology and are countably infinite. Hence any bijection
+\[
+g:\mathbb Z\to \mathbb N
+\]
+is a homeomorphism.
+\\
+\\
+By the previous problem, this homeomorphism extends to a homeomorphism between their one-point compactifications. Therefore the one-point compactification of \(\mathbb Z\) is homeomorphic to the one-point compactification of \(\mathbb N\).
+\\
+\\
+Now consider the space
+\[
+A=\left\{\frac1n:n\in\mathbb N\right\}\subseteq \mathbb R.
+\]
+The map
+\[
+h:\mathbb N\to A
+\]
+defined by
+\[
+h(n)=\frac1n
+\]
+is a bijection. Since \(\mathbb N\) is discrete, and \(A\) is also discrete as a subspace of \(\mathbb R\), the map \(h\) is a homeomorphism by Definition 4.3.5.
+\\
+\\
+Again by the previous problem, \(h\) extends to a homeomorphism between their one-point compactifications:
+\[
+h^*:\mathbb N^*\to A^*.
+\]
+It remains to identify \(A^*\). We claim that the one-point compactification of \(A\), in the sense of, is homeomorphic to
+\[
+A\cup\{0\}
+=
+\left\{\frac1n:n\in\mathbb N\right\}\cup\{0\}
+\]
+with the subspace topology inherited from \(\mathbb R\).
+\\
+\\
+Define
+\[
+\varphi:A^*\to A\cup\{0\}
+\]
+by
+\[
+\varphi\left(\frac1n\right)=\frac1n
+\]
+for every \(n\in\mathbb N\), and
+\[
+\varphi(\infty)=0,
+\]
+where \(\infty\) is the added point in the one-point compactification of \(A\).
+\\
+\\
+This map is clearly bijective.
+\\
+\\
+We show that \(\varphi\) is continuous. On \(A\), the map is just the identity, so it is continuous at every point of \(A\). It remains to check continuity at \(\infty\).
+\\
+\\
+Let \(U\) be an open neighborhood of \(0\) in \(A\cup\{0\}\). Then there exists \(\varepsilon>0\) such that
+\[
+(-\varepsilon,\varepsilon)\cap (A\cup\{0\}) \subseteq U.
+\]
+Choose \(N\in\mathbb N\) such that
+\[
+\frac1n<\varepsilon
+\]
+for all \(n\geq N\). Hence
+\[
+\left\{\frac1n:n\geq N\right\}\cup\{0\}\subseteq U.
+\]
+Therefore the complement of \(U\cap A\) in \(A\) is finite.
+\\
+\\
+By the note after Definition 14.1.1, in the one-point compactification \(A^*\), neighborhoods of \(\infty\) are exactly sets whose complements in \(A\) are compact. Since \(A\) is discrete, compact subsets of \(A\) are finite. Hence \(\varphi^{-1}(U)\) is a neighborhood of \(\infty\) in \(A^*\).
+\\
+\\
+Therefore \(\varphi\) is continuous by Definition 4.1.1. Since \(A^*\) is compact and \(A\cup\{0\}\) is Hausdorff, the continuous bijection
+\[
+\varphi:A^*\to A\cup\{0\}
+\]
+is a homeomorphism by Theorem 11.2.5.
+
+Combining the homeomorphisms, we obtain
+\[
+\mathbb Z^*
+\cong
+\mathbb N^*
+\cong
+A^*
+\cong
+A\cup\{0\}.
+\]
+Therefore the one-point compactification of \(\mathbb Z\) is homeomorphic to
+\[
+\left\{\frac1n:n\in\mathbb N\right\}\cup\{0\}.
+\]
+
+\end{document}

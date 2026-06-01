@@ -1,0 +1,159 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{HW11}
+\author{Brian Martínez}
+\date{March 2026}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Show that any finite $T_1$-space has the discrete topology.
+\subsection*{Proof}
+Let $X$ be a finite $T_1$-space. By Theorem 11.1.7, for each $x \in X$, the singleton $\{x\}$ is closed.
+\\
+\\
+Now let $A \subseteq X$ be arbitrary. Since $X$ is finite, the set $X \setminus A$ is finite, say
+\[
+X \setminus A = \{x_1,\dots,x_n\}.
+\]
+Because each singleton $\{x_i\}$ is closed, and finite unions of closed sets are closed, it follows that
+\[
+X \setminus A = \{x_1\} \cup \cdots \cup \{x_n\}
+\]
+is closed.
+\\
+\\
+Therefore $A$ is open. Since $A \subseteq X$ was arbitrary, every subset of $X$ is open. Hence the topology on $X$ is discrete. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2}
+Prove that every locally compact Hausdorff space is regular.
+\subsection*{Proof}
+Let $X$ be a locally compact Hausdorff space. We will show that $X$ is regular.
+\\
+\\
+First, since $X$ is Hausdorff, it is $T_1$ by Theorem 11.1.4.
+\\
+\\
+Now let $x \in X$ and let $C \subseteq X$ be closed with $x \notin C$. Since $X \setminus C$ is an open neighborhood of $x$, and $X$ is locally compact, there exists an open set $U$ such that
+\[
+x \in U \subseteq \overline{U} \subseteq X \setminus C
+\]
+and $\overline{U}$ is compact.
+\\
+\\
+Because $X$ is Hausdorff and $\overline{U}$ is compact, Theorem 11.2.4 implies that $\overline{U}$ is closed in $X$.
+\\
+\\
+Now consider $\overline{U}$ as a subspace of $X$. It is compact and Hausdorff, so by Theorem 11.4.1 it is normal. Hence it is regular by Theorem 11.3.3.
+\\
+\\
+Since $x \in U \subseteq \overline{U}$ and $C \cap \overline{U} = \varnothing$, in the space $\overline{U}$ we may separate $x$ and the closed set $C \cap \overline{U} = \varnothing$ by disjoint open sets. In particular, there exists an open set $V$ in $\overline{U}$ such that
+\[
+x \in V \subseteq \overline{V} \subseteq U.
+\]
+Since $V$ is open in the subspace $\overline{U}$, there exists an open set $V'$ in $X$ such that
+\[
+V = V' \cap \overline{U}.
+\]
+Because $\overline{U} \subseteq X \setminus C$, we have
+\[
+V \subseteq U \subseteq X \setminus C.
+\]
+Thus
+\[
+V' \cap C = \varnothing.
+\]
+Now let
+\[
+W = X \setminus \overline{V'}.
+\]
+Then $W$ is open, $C \subseteq W$, and $V' \cap W = \varnothing$.
+\\
+\\
+So we have found disjoint open sets $V'$ and $W$ such that
+\[
+x \in V', \qquad C \subseteq W.
+\]
+Therefore $X$ is regular. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3}
+Show that any metrizable space is normal.
+\subsection*{Proof}
+Let $X$ be a metrizable space. Then there exists a metric $d$ on $X$ that induces its topology.
+\\
+\\
+By Example 11.2.3, every metric space is Hausdorff. Hence $X$ is Hausdorff, and therefore $T_1$ by Theorem 11.1.4.
+\\
+\\
+To prove that $X$ is normal, let $C$ and $D$ be disjoint closed subsets of $X$. For each $x \in C$, define
+\[
+f(x) = d(x,D) := \inf\{d(x,y): y \in D\}.
+\]
+Since $D$ is closed and $x \notin D$, we have $f(x) > 0$. Thus for each $x \in C$ there exists
+\[
+r_x = \frac{1}{3} d(x,D) > 0
+\]
+such that the open ball $B(x,r_x)$ satisfies
+\[
+B(x,r_x) \cap D = \varnothing.
+\]
+Let
+\[
+U = \bigcup_{x \in C} B(x,r_x).
+\]
+Then $U$ is open and contains $C$.
+\\
+\\
+Similarly, for each $y \in D$, define
+\[
+s_y = \frac{1}{3} d(y,C) > 0,
+\]
+and let
+\[
+V = \bigcup_{y \in D} B(y,s_y).
+\]
+Then $V$ is open and contains $D$.
+\\
+\\
+We claim that $U \cap V = \varnothing$. Suppose not. Then there exists $z \in U \cap V$. So for some $x \in C$ and $y \in D$,
+\[
+d(z,x) < \frac{1}{3}d(x,D)
+\quad\text{and}\quad
+d(z,y) < \frac{1}{3}d(y,C).
+\]
+Since $y \in D$, we have
+\[
+d(x,D) \le d(x,y),
+\]
+and since $x \in C$, we have
+\[
+d(y,C) \le d(y,x)=d(x,y).
+\]
+Therefore
+\[
+d(z,x) < \frac{1}{3}d(x,y)
+\quad\text{and}\quad
+d(z,y) < \frac{1}{3}d(x,y).
+\]
+By the triangle inequality,
+\[
+d(x,y) \le d(x,z)+d(z,y) < \frac{1}{3}d(x,y)+\frac{1}{3}d(x,y)=\frac{2}{3}d(x,y),
+\]
+which is impossible.
+\\
+\\
+Hence $U \cap V = \varnothing$. So $C$ and $D$ can be separated by disjoint open sets. Since $X$ is also $T_1$, by Definition 11.3.2 it follows that $X$ is normal. \(\blacksquare\)
+
+\end{document}

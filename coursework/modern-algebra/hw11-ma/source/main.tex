@@ -1,0 +1,208 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+\title{HW11 MA}
+\author{Brian Martínez}
+\date{April 2024}
+
+\begin{document}
+
+\maketitle
+
+\section{Section 23}
+\subsection*{Problem 4}
+Find all solutions of \(x^2 + 2x + 4 = 0\) in \(\mathbb{Z}_6\).
+\subsection*{Sol:}
+We can check each element of \(\mathbb{Z}_6\) in \(x^2 + 2x + 4 = 0\).
+\\
+\\
+\(x = 0; (0)^2 + 2(0) + 4 = 4 \equiv 4\) mod\(6\)
+\\
+\\
+\(x = 1; (1)^2 + 2(1) + 4 = 7 \equiv 1\) mod\(6\)
+\\
+\\
+\(x = 2; (2)^2 + 2(2) + 4 = 12 \equiv 0\) mod\(6\)
+\\
+\\
+\(x = 3; (3)^2 + 2(3) + 4 = 19 \equiv 1\) mod\(6\)
+\\
+\\
+\(x = 4; (4)^2 + 2(4) + 4 = 28 \equiv 4\) mod\(6\)
+\\
+\\
+\(x = 5; (5)^2 + 2(5) + 4 = 39 \equiv 3\) mod\(6\)
+\\
+\\
+Therefore, the only solution for \(x^2 + 2x + 4 = 0\) is \(x = 0\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 18}
+Let \(R\) be a commutative ring with unity of characteristic \(3\). Compute and simplify \((a + b)^9\) for \(a, b \in R\).
+\subsection*{Sol:}
+First, consider that \((a + b)^9 = a^9 + 9a + 36a^7b^2 + 84a^3b^3 + 126a^5b^4 + 126a^4b^5 + 84a^3b^3 + 36a^2b^7 + 9ab^8 + b^9\), then, by theorem 23.14, every element times a multiple of \(3\) is \(0\).
+\\
+\\
+Therefore, \((a + b)^9 = a^9 + b^9\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 35}
+Show that the characteristic of an integral domain \(D\) must be either \(0\) or a prime \(p\).
+\subsection*{Proof:}
+We are going to proceed by contradiction.
+\\
+\\
+Consider \(D\) as a integral domain and assume that its characteristic is \(mn\) where \(m\) and \(n\) that are integers neither prime or zero.
+\\
+\\
+Hence \(k1 \neq 0\) for \(0 < k < mn\) with \(k \in D\).
+\\
+\\
+Therefore, since \((m1)(n1) \in D\), \(mn1 = 0\), but \(D\) do not have zero divisors by definition 23.7.
+\\
+\\
+Therefore, we have reach a contradiction and we have proved that the characteristic of an integral domain \(D\) must be either \(0\) or a prime \(p\). \(\blacksquare\)
+
+\newpage
+\section{Section 24}
+\subsection*{Problem 4}
+Using Fermat's theorem, find the remainder of \(3^{47}\) when it is divided by \(23\).
+\subsection*{Sol:}
+We need to compute \(3^{47}\) mod\(23\), then \(3^{23 - 1} \equiv 3^{22} \equiv 1\) mod\(23\), 
+\\
+\\
+Therefor, \(3^{47} \equiv 3^{44}3^{3} \equiv (3^{22})^{2}3^3\) mod\(23\).
+\\
+\\
+Finally, by theorem 24.7, \((3^{22})^{2}3^3 \equiv (1)^{2}3^3 \equiv 3^3 \equiv 9\) mod\(23\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 9}
+Compute \(\phi(pq)\) where both \(p\) and \(q\) are primes.
+\subsection*{Proof:}
+First, we need to count all the relatively primes of \(p\) from \(1\) to \(pq\). That is, \(\frac{pq}{p} = q\).
+\\
+\\
+Now, we need to do the same for \(q\). That is, \(\frac{pq}{q} = p\).
+\\
+\\
+Finally, we need to count the multiples of \(p\) and \(q\) between \(1\) to \(pq\). Since \(p\) and \(q\) are prime, they are relatively prime between them, therefore, there is just \(1\) multiple. 
+\\
+\\
+Therefore, \(\phi(pq) = pq - p - q + 1 = (p - 1)(q - 1) = \phi(p)\phi(q)\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 12}
+Describe all solutions of the given congruence.
+\\
+\\
+\(22x \equiv 5\) mod\(15\)
+\subsection*{Sol:}
+By corollary 24.12, \(gcd(22, 15) = 1\) and \(1|5\), thus, there are one solution.
+\\
+\\
+Now, we need to compute the inverse of \(22\).
+\\
+\\
+\(n = 0, n \times 22 = 0 \times 22 = 0 \neq 1\) mod\(15\)
+\\
+\\
+\(n = 1, n \times 22 = 1 \times 22 = 22 \equiv 7 \neq 1\) mod\(15\)
+\\
+\\
+\(n = 2, n \times 22 = 2 \times 22 = 44 \equiv 14 \neq 1\) mod\(15\)
+\\
+\\
+\(n = 3, n \times 22 = 3 \times 22 = 66 \equiv 6 \neq 1\) mod\(15\)
+\\
+\\
+\(n = 4, n \times 22 = 4 \times 22 = 88 \equiv 13 \neq 1\) mod\(15\)
+\\
+\\
+\(n = 5, n \times 22 = 5 \times 22 = 110 \equiv 5 \neq 1\) mod\(15\)
+\\
+\\
+\(n = 6, n \times 22 = 6 \times 22 = 132 \equiv 12 \neq 1\) mod\(15\)
+\\
+\\
+\(n = 7, n \times 22 = 7 \times 22 = 154 \equiv 4 \neq 1\) mod\(15\)
+\\
+\\
+\(n = 8, n \times 22 = 8 \times 22 =  \equiv 6 \neq 1\) mod\(15\)
+\\
+\\
+\(n = 9, n \times 22 = 9 \times 22 = 198 \equiv 3 \neq 1\) mod\(15\)
+\\
+\\
+\(n = 10, n \times 22 = 10 \times 22 = 220 \equiv 10 \neq 1\) mod\(15\)
+\\
+\\
+\(n = 11, n \times 22 = 11 \times 22 = 242 \equiv 2 \neq 1\) mod\(15\)
+\\
+\\
+\(n = 12, n \times 22 = 12 \times 22 = 264 \equiv 9 \neq 1\) mod\(15\)
+\\
+\\
+\(n = 13, n \times 22 = 13 \times 22 = 286 \equiv 1\) mod\(15\)
+\\
+\\
+Therefore, \(13 = 22^{-1}\). Now, we just need to clear the \(x\).
+\\
+\\
+\((13)22x \equiv (13)5 \equiv 5\) mod\(15\).
+\\
+\\
+Hence, \(x \equiv 5\) mod\(15\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 14}
+Describe all solutions of the given congruence.
+\\
+\\
+\(45x \equiv 15\) mod\(24\)
+\subsection*{Sol:}
+By corollary 24.12, \(gcd(45, 24) = 3\) and \(3|15\), thus, there are \(3\) solutions.
+\\
+\\
+Now, since \(45, 15, 24\) are multiples of \(3\), we need to compute \(15x \equiv 5\) mod\(8\), then we need to find the inverse of \(15\) mod\(8\).
+\\
+\\
+\(n = 0, n \times 15 = 0 \times 15 = 0 \neq 1\) mod\(8\)
+\\
+\\
+\(n = 1, n \times 15 = 1 \times 15 = 15 \equiv 7 \neq \) mod\(8\)
+\\
+\\
+\(n = 2, n \times 15 = 2 \times 15 = 30 \equiv 6 \neq 1\) mod\(8\)
+\\
+\\
+\(n = 3, n \times 15 = 3 \times 15 = 45 \equiv 5 \neq 1\) mod\(8\)
+\\
+\\
+\(n = 4, n \times 15 = 4 \times 15 = 60 \equiv 4 \neq 1\) mod\(8\)
+\\
+\\
+\(n = 5, n \times 15 = 5 \times 15 = 75 \equiv 3 \neq 1\) mod\(8\)
+\\
+\\
+\(n = 6, n \times 15 = 6 \times 15 = 90 \equiv 2 \neq 1\) mod\(15\)
+\\
+\\
+\(n = 7, n \times 15 = 7 \times 15 = 105 \equiv 1 \neq 1\) mod\(15\)
+\\
+\\
+Therefore, \(7 = 15^{-1}\). Now, we just need to clear the \(x\).
+\\
+\\
+\((7)15x \equiv (7)5 \equiv 3\) mod\(8\).
+\\
+\\
+Hence, \(x \equiv 3\) mod\(24\). \(\blacksquare\)
+
+
+\end{document}

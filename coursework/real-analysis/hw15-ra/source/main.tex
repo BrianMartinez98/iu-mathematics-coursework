@@ -1,0 +1,98 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{mathrsfs}
+
+\title{HW15}
+\author{Brian Martínez}
+\date{April 2025}
+
+\begin{document}
+
+\maketitle
+
+\section{Section 7.3}
+\subsection*{Problem 7.3.4}
+Let \( f \) be continuous on \([a, b]\), and define \(F(x) = \int_{x}^{b} f(t) \, dt\) for each \(x \in [a, b]\). We will show that \(F\) is differentiable and that \(F'(x) = -f(x)\).
+\subsection*{Prove}
+Let \(f\) be continuous on \([a,b]\) and define:
+\[
+F(x) = \int_x^b f(t)\,dt
+\]
+By the Fundamental Theorem of Calculus II
+\[
+\int_x^b f(t)\,dt = f(b) - f(x)
+\]
+which can be rewritten as
+\[
+f(b) - f(x) = -\left(f(x) - f(b)\right) = -\int_b^x f(t)\,dt
+\]
+Now take the derivative with respect to \(x\)
+\[
+F'(x) = \frac{d}{dx}\left(\int_x^b f(t)\,dt\right) = \frac{d}{dx}\left[-\int_b^x f(t)\,dt\right] = -f(x)
+\]
+where we used FTC I (\(\frac{d}{dx}\int_b^x f(t)\,dt = f(x)\)).
+\\
+\\
+Therefore:
+\[
+\boxed{F'(x) = -f(x)}
+\]
+
+\newpage
+\subsection*{Problem 7.3.5 (a)}
+Use Theorem 7.3.1 and the previous exercises to find a formula for the derivative of each function.
+\[
+F(x) = \int_{0}^{x} \sqrt{1+t^2} \, dt
+\]
+\subsection*{Solution}
+The integrand $\sqrt{1 + t^2}$ is continuous everywhere since $1 + t^2 > 0$ for all $t \in \mathbb{R}$.
+\\
+\\
+Applying Theorem 7.3.1 directly to $F(x)$:
+\[
+F'(x) = \frac{d}{dx}\left(\int_{0}^{x} \sqrt{1 + t^2} \, dt\right) = \sqrt{1 + x^2}
+\]
+Alternatively, using Exercise 4's approach:
+\begin{align*}
+F(x) &= \int_{0}^{x} \sqrt{1 + t^2} \, dt \\
+     &= -\int_{x}^{0} \sqrt{1 + t^2} \, dt \quad \text{(by reversing limits)} \\
+F'(x) &= -\frac{d}{dx}\left(\int_{x}^{0} \sqrt{1 + t^2} \, dt\right) \\
+     &= -(-\sqrt{1 + x^2}) \quad \text{(by Exercise 4)} \\
+     &= \sqrt{1 + x^2}
+\end{align*}
+Therefore,
+\[
+\boxed{F'(x) = \sqrt{1 + x^2}}
+\]
+
+\newpage
+\subsection*{Problem 7.3.17 (c)}
+Find the value of each improper integral, provided it is finite.
+\[
+\int_{0}^{\infty} e^{-x} \, dx
+\]
+\subsection*{Solution}
+By Definition 7.3.10 of improper integrals for infinite intervals:
+\[
+\int_{0}^{\infty} e^{-x} \, dx = \lim_{b \to \infty} \int_{0}^{b} e^{-x} \, dx
+\]
+\[
+\int e^{-x} \, dx = -e^{-x} + C
+\]
+\[
+\int_{0}^{b} e^{-x} \, dx = \left[ -e^{-x} \right]_{0}^{b} = -e^{-b} - (-e^{0}) = 1 - e^{-b}
+\]
+\[
+\lim_{b \to \infty} (1 - e^{-b}) = 1 - 0 = 1
+\]
+The improper integral converges to:
+\[
+\boxed{1}
+\]
+
+\end{document}

@@ -1,0 +1,165 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{HW6}
+\author{Brian Martínez}
+\date{Feb 2026}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Show that $E$ is a measurable set if and only if for every $\varepsilon > 0$ there is a closed set $F$ and an open set $U$ such that $F \subseteq E \subseteq U$ and $m^*(U \setminus F) < \varepsilon$.
+\subsection*{Proof}
+($\Rightarrow$) Suppose $E$ is measurable. We show that for every $\varepsilon > 0$ there exist a closed set $F$ and an open set $U$ such that
+\[
+F \subseteq E \subseteq U
+\quad \text{and} \quad
+m^*(U \setminus F) < \varepsilon.
+\]
+Since $E$ is measurable, by the regularity of Lebesgue measure, for every $\varepsilon > 0$ there exists an open set $U$ such that
+\[
+E \subseteq U
+\quad \text{and} \quad
+m^*(U \setminus E) < \frac{\varepsilon}{2}.
+\]
+Similarly, there exists a closed set $F$ such that
+\[
+F \subseteq E
+\quad \text{and} \quad
+m^*(E \setminus F) < \frac{\varepsilon}{2}.
+\]
+Then $F \subseteq E \subseteq U$, and
+\[
+U \setminus F = (U \setminus E) \cup (E \setminus F).
+\]
+Using subadditivity of the outer measure,
+\begin{align*}
+m^*(U \setminus F)
+&= m^*\big((U \setminus E) \cup (E \setminus F)\big) \\
+&\le m^*(U \setminus E) + m^*(E \setminus F) \\
+&< \frac{\varepsilon}{2} + \frac{\varepsilon}{2}
+= \varepsilon.
+\end{align*}
+Thus the desired approximation holds.
+\\
+\\
+($\Leftarrow$) Suppose that for every $\varepsilon > 0$ there exist a closed set $F$ and an open set $U$ such that
+\[
+F \subseteq E \subseteq U
+\quad \text{and} \quad
+m^*(U \setminus F) < \varepsilon.
+\]
+We show that $E$ is measurable.
+\\
+\\
+Since $F \subseteq E \subseteq U$, we have
+\[
+U \setminus E \subseteq U \setminus F.
+\]
+Hence, by monotonicity of the outer measure,
+\[
+m^*(U \setminus E) \le m^*(U \setminus F) < \varepsilon.
+\]
+Thus, for every $\varepsilon > 0$ there exists an open set $U$ such that
+\[
+E \subseteq U
+\quad \text{and} \quad
+m^*(U \setminus E) < \varepsilon.
+\]
+By the characterization of Lebesgue measurable, this implies that $E$ is measurable. $\blacksquare$
+
+\newpage
+\subsection*{Problem 2}
+\textbf{Statement:} Suppose that $\{E_k: k \in \mathbb{N}\}$ is a countable family of pairwise disjoint measurable sets, and that $A \subseteq \mathbb{R}$ is any set. Show that 
+\[
+\sum_{k=1}^{\infty} m^*(A \cap E_k) 
+\leq 
+m^*\left(A \cap \left(\bigcup_{k=1}^{\infty} E_k\right)\right).
+\]
+\subsection*{Proof}
+By Proposition 2.6, applied repeatedly to the measurable sets $E_1, \dots, E_n$, we obtain
+\[
+m^*\left(A \cap \left(\bigcup_{k=1}^n E_k\right)\right)
+=
+\sum_{k=1}^n m^*(A \cap E_k).
+\]
+Moreover,
+\[
+A \cap \left(\bigcup_{k=1}^n E_k\right)
+\subseteq
+A \cap \left(\bigcup_{k=1}^\infty E_k\right),
+\]
+and therefore, by monotonicity of $m^*$,
+\[
+m^*\left(A \cap \left(\bigcup_{k=1}^n E_k\right)\right)
+\le
+m^*\left(A \cap \left(\bigcup_{k=1}^\infty E_k\right)\right).
+\]
+Hence, for every $n$,
+\[
+\sum_{k=1}^n m^*(A \cap E_k)
+\le
+m^*\left(A \cap \left(\bigcup_{k=1}^\infty E_k\right)\right).
+\]
+Taking the limit as $n \to \infty$, we conclude that
+\[
+\sum_{k=1}^{\infty} m^*(A \cap E_k)
+\le
+m^*\left(A \cap \left(\bigcup_{k=1}^\infty E_k\right)\right). \blacksquare
+\]
+
+\newpage
+\subsection*{Problem 3}
+Suppose that $E_1$ and $E_2$ are measurable sets. Prove that $m(E_1 \cup E_2) + m(E_1 \cap E_2) = m(E_1) + m(E_2)$.\\\\
+\textbf{Proof}
+\begin{align*}
+    E_1 &= (E_1 \cap E_2^c) \cup (E_1 \cap E_2), \\
+    E_2 &= (E_2 \cap E_1^c) \cup (E_1 \cap E_2), \\
+    E_1 \cup E_2 &= (E_1 \cap E_2^c) \cup (E_2 \cap E_1^c) \cup (E_1 \cap E_2).
+\end{align*}
+Using the finite additivity of Lebesgue measure:
+\begin{align*}
+    m(E_1) &= m(E_1 \cap E_2^c) + m(E_1 \cap E_2), \\
+    m(E_2) &= m(E_2 \cap E_1^c) + m(E_1 \cap E_2), \\
+    m(E_1 \cup E_2) &= m(E_1 \cap E_2^c) + m(E_2 \cap E_1^c) + m(E_1 \cap E_2).
+\end{align*}
+Summing $m(E_1)$ and $m(E_2)$:
+\begin{align*}
+    m(E_1) + m(E_2) &= m(E_1 \cap E_2^c) + m(E_1 \cap E_2) + m(E_2 \cap E_1^c) + m(E_1 \cap E_2) \\
+    &= m(E_1 \cap E_2^c) + m(E_2 \cap E_1^c) + 2m(E_1 \cap E_2).
+\end{align*}
+Adding $m(E_1 \cup E_2)$ and $m(E_1 \cap E_2)$:
+\begin{align*}
+    m(E_1 \cup E_2) + m(E_1 \cap E_2) &= m(E_1 \cap E_2^c) + m(E_2 \cap E_1^c) + m(E_1 \cap E_2) + m(E_1 \cap E_2) \\
+    &= m(E_1 \cap E_2^c) + m(E_2 \cap E_1^c) + 2m(E_1 \cap E_2).
+\end{align*}
+Thus, $m(E_1 \cup E_2) + m(E_1 \cap E_2) = m(E_1) + m(E_2)$. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 4}
+Show the assumption that $m(B_1) < \infty$ in Theorem 2.15 (ii) is necessary.
+\subsection*{Proof}
+Consider the sequence of sets $\{B_k: k \in \mathbb{N}\}$ defined by $B_k = (k, \infty)$.
+\\
+\\
+$B_{k+1} = (k+1, \infty) \subseteq B_k = (k, \infty)$, so $\{B_k\}$ is descending.
+\\
+\\
+$m(B_k) = \infty$ for each $k$, so $\lim_{k \to \infty} m(B_k) = \infty$.
+\\
+\\
+$\bigcap_{k=1}^{\infty} B_k = \emptyset$, so $m\left(\bigcap_{k=1}^{\infty} B_k\right) = 0$.
+\\
+\\
+Thus, $m\left(\bigcap_{k=1}^{\infty} B_k\right) \neq \lim_{k \to \infty} m(B_k)$, showing the assumption $m(B_1) < \infty$ is necessary. \(\blacksquare\)
+
+\end{document}

@@ -1,0 +1,74 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+
+\title{HW15}
+\author{Brian Martínez}
+\date{Dec 2025}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+
+Suppose that \(k\) is a field that is not algebraically closed.
+\\
+\\
+Let \( I \subseteq k[x_1, \ldots, x_n] \) be a maximal ideal. Then \( \mathbf{V}(I) \) is either empty or consists of a single point.
+
+\subsection*{Proof:}
+
+Assume, for the sake of contradiction, that \( \mathbf{V}(I) \) contains more than one point. Then there exist at least two distinct points \( P_1, P_2 \in \mathbf{V}(I) \) such that
+\[
+f(P_1) = f(P_2) = 0 \quad \forall f \in I.
+\]
+Consider the ideals
+\[
+I_1 = \mathbf{I}(\{P_1\}) \quad \text{and} \quad I_2 = \mathbf{I}(\{P_2\}).
+\]
+By definition of \(\mathbf{I}(\{P_1\})\), we have \( I \subseteq I_1 \). Since \( I \) is maximal, it must be that
+\[
+I = I_1.
+\]
+But then \( P_2 \notin \mathbf{V}(I) \), because the ideal \(I_1\) vanishes only at \(P_1\). This contradicts our assumption that \( P_2 \in \mathbf{V}(I) \).
+\\
+\\
+Therefore, \( \mathbf{V}(I) \) cannot contain more than one point, and we conclude that \( \mathbf{V}(I) \) is either empty or consists of a single point.
+
+\newpage
+\subsection*{Problem 2}
+Show that there exists a maximal ideal \( I \subseteq k[x_1, \ldots, x_n] \) such that \( \mathbf{V}(I) = \emptyset \).
+
+\subsection*{Proof:}
+
+Since \( k \) is not algebraically closed, there exists an irreducible polynomial \( f \in k[x_1] \) that has no roots in \( k \).
+\\
+\\
+Consider the ideal \( I = \langle f(x_1), x_2, \ldots, x_n \rangle \subseteq k[x_1, \ldots, x_n] \).
+\\
+\\
+To show that \( I \) is a maximal ideal, note that the quotient ring \( k[x_1, \ldots, x_n]/I \) is isomorphic to \( k[x_1]/\langle f(x_1) \rangle \). Since \( f \) is irreducible, \( k[x_1]/\langle f(x_1) \rangle \) is a field. Therefore, \( I \) is a maximal ideal (by Proposition 4.5-9).
+\\
+\\
+To show that \( \mathbf{V}(I) = \emptyset \), observe that:
+\[
+\mathbf{V}(I) = \mathbf{V}(f(x_1)) \cap \mathbf{V}(x_2) \cap \cdots \cap \mathbf{V}(x_n).
+\]
+Since \( f(x_1) \) has no roots in \( k \), \( \mathbf{V}(f(x_1)) = \emptyset \). Therefore, \( \mathbf{V}(I) = \emptyset \).
+\\
+\\
+\newpage
+\subsection*{Problem 3}
+Conclude that if \( k \) is not algebraically closed, then there is always a maximal ideal of \( k[x_1, \ldots, x_n] \) for which \( \mathbf{V}(I) = \emptyset \).
+
+\subsection*{Proof:}
+
+From Part 1, we know that if \( I \subseteq k[x_1, \ldots, x_n] \) is a maximal ideal, then \( \mathbf{V}(I) \) is either empty or consists of a single point.
+\\
+\\
+From Part 2, we have constructed a maximal ideal \( I \subseteq k[x_1, \ldots, x_n] \) such that \( \mathbf{V}(I) = \emptyset \).
+\\
+\\
+Therefore, in any field \( k \) that is not algebraically closed, there always exists a maximal ideal \( I \subseteq k[x_1, \ldots, x_n] \) for which \( \mathbf{V}(I) = \emptyset \).
+
+\end{document}

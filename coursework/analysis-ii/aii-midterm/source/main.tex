@@ -1,0 +1,285 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{Midterm}
+\author{Brian Martínez}
+\date{March 2026}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+\textbf{a.} Prove that if $\sum a_n$ converges absolutely and $(b_n)$ is a bounded sequence, then $\sum a_n b_n$ converges. (Hint: Use the Cauchy Criterion for Series, Lay, Theorem 8.1.9)
+\\
+\\
+\textbf{b.} Show that the assumption of absolute convergence for the series $\sum a_n$ in part (a) is needed. That is, construct a conditionally convergent series $\sum a_n$ and a bounded sequence $(b_n)$, where $\sum a_n b_n$ does not converge.
+\subsection*{Proof}
+\textbf{a.} Let $(b_n)$ be bounded, so there exists $M>0$ such that $|b_n| \le M$ for all $n$. Since $\sum a_n$ converges absolutely, $\sum |a_n|$ converges. By the Cauchy Criterion for series
+\[
+\forall \delta>0, \ \exists N \in \mathbb{N} \text{ such that if } m,n \ge N, \quad \sum_{k=m}^{n} |a_k| < \delta.
+\]
+Now consider the series $\sum a_n b_n$. For any $m,n \ge N$
+\[
+\left| \sum_{k=m}^{n} a_k b_k \right|
+\le \sum_{k=m}^{n} |a_k b_k|
+\le \sum_{k=m}^{n} M |a_k|
+= M \sum_{k=m}^{n} |a_k|.
+\]
+Choose $\delta = \varepsilon / M$. Then, by the Cauchy criterion applied to $\sum |a_n|$, there exists $N$ such that for all $m,n \ge N$
+\[
+\sum_{k=m}^{n} |a_k| < \frac{\varepsilon}{M} \quad \implies \quad 
+\left| \sum_{k=m}^{n} a_k b_k \right| < \varepsilon.
+\]
+Therefore, by the Cauchy Criterion, $\sum a_n b_n$ converges.
+\newpage
+\textbf{b.} A series $\sum a_n$ is conditionally convergent if it converges but $\sum |a_n|$ diverges. This requires that $a_n$ changes sign infinitely often, $a_n \to 0$, but the sum of absolute values diverges.
+\\
+\\
+- Let $a_n = (-1)^n c_n$, with $c_n>0$, $c_n \to 0$, and $\sum c_n$ diverges. Then $\sum a_n$ converges conditionally.
+\\
+\\
+- Let $b_n = (-1)^n$, which is bounded. Then
+\[
+a_n b_n = (-1)^n c_n \cdot (-1)^n = c_n,
+\]
+and so
+\[
+\sum a_n b_n = \sum c_n,
+\]
+which diverges. This shows that without absolute convergence, the conclusion in part (a) may fail. 
+\\
+\\
+\textbf{Concrete counterexample.} 
+\\
+\\
+Consider the alternating harmonic series
+\[
+a_n = \frac{(-1)^n}{n}.
+\]
+It is well known that $\sum a_n$ converges conditionally by the Alternating Series Test, but does not converge absolutely since
+\[
+\sum |a_n| = \sum \frac{1}{n}
+\]
+diverges.
+\\
+\\
+Now define the bounded sequence
+\[
+b_n = (-1)^n.
+\]
+Clearly, $|b_n| = 1$ for all $n$, so $(b_n)$ is bounded.
+\\
+\\
+Then
+\[
+a_n b_n = \frac{(-1)^n}{n} \cdot (-1)^n = \frac{1}{n},
+\]
+and therefore
+\[
+\sum a_n b_n = \sum \frac{1}{n},
+\]
+which diverges.
+\\
+\\
+This shows explicitly that if $\sum a_n$ is only conditionally convergent, the conclusion of part (a) may fail. $\blacksquare$
+
+
+\newpage
+\subsection*{Problem 2}
+If $(f_n)$ and $(g_n)$ are uniformly convergent sequences of functions on a set $S$, prove that $(f_n + g_n)$ converges uniformly on $S$.
+\subsection*{Proof}
+Let $f_n \to f$ uniformly and $g_n \to g$ uniformly on $S$. By Definition 9.1.6, this means
+\[
+\forall \varepsilon > 0, \ \exists N_1 \in \mathbb{N} \text{ such that if } n \ge N_1, \ |f_n(x) - f(x)| < \frac{\varepsilon}{2},
+\]
+and
+\[
+\forall \varepsilon > 0, \ \exists N_2 \in \mathbb{N} \text{ such that if } n \ge N_2, \ |g_n(x) - g(x)| < \frac{\varepsilon}{2}.
+\]
+Now consider the sum
+\[
+|(f_n(x) + g_n(x)) - (f(x) + g(x))|
+= |(f_n(x) - f(x)) + (g_n(x) - g(x))|.
+\]
+Applying the triangle inequality
+\[
+|(f_n(x) + g_n(x)) - (f(x) + g(x))| \le |f_n(x) - f(x)| + |g_n(x) - g(x)|.
+\]
+Choose $N = \max\{N_1, N_2\}$. Then for all $n \ge N$
+\[
+|f_n(x) - f(x)| < \frac{\varepsilon}{2} \quad \text{and} \quad
+|g_n(x) - g(x)| < \frac{\varepsilon}{2}.
+\]
+Hence,
+\[
+|(f_n(x) + g_n(x)) - (f(x) + g(x))| < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+\]
+Therefore, $(f_n + g_n) \to (f+g)$ uniformly on $S$. $\blacksquare$
+
+\newpage
+\subsection*{Problem 3}
+Let $\mathcal{F}$ be a collection of subsets of a set $X$. Prove that the intersection $\mathcal{A}$ of all $\sigma$-algebras of subsets of $X$ that contain $\mathcal{F}$ is a $\sigma$-algebra that contains $\mathcal{F}$. Moreover, prove that $\mathcal{A}$ is the smallest $\sigma$-algebra of subsets of $X$ that contains $\mathcal{F}$ in the sense that any $\sigma$-algebra that contains $\mathcal{F}$ also contains $\mathcal{A}$.
+\subsection*{Proof}
+\textbf{a.} Let $\mathcal{A}$ be defined as above. We prove the properties of a $\sigma$-algebra from the Definition
+
+\begin{enumerate}
+\item \textbf{Empty set:} Every $\sigma$-algebra contains $\emptyset$. Since $\mathcal{A}$ is the intersection of all $\sigma$-algebras containing $\mathcal{F}$, we have $\emptyset \in \mathcal{A}$.
+
+\item \textbf{Closure under complements:} Let $A \in \mathcal{A}$. Then $A$ belongs to every $\sigma$-algebra containing $\mathcal{F}$. Since each $\sigma$-algebra is closed under complements, $A^c$ is in every such $\sigma$-algebra. Hence, $A^c \in \mathcal{A}$.
+
+\item \textbf{Closure under countable unions:} Let $\{A_n\}_{n=1}^{\infty} \subseteq \mathcal{A}$. Then each $A_n$ belongs to every $\sigma$-algebra containing $\mathcal{F}$. Since each $\sigma$-algebra is closed under countable unions, $\bigcup_{n=1}^{\infty} A_n$ belongs to every such $\sigma$-algebra. Therefore, $\bigcup_{n=1}^{\infty} A_n \in \mathcal{A}$.
+\end{enumerate}
+\textbf{b.} By definition, each $\sigma$-algebra in the intersection contains $\mathcal{F}$. Hence, $\mathcal{F} \subseteq \mathcal{A}$.
+\\
+\\
+Since $\mathcal{C}$ is one of the $\sigma$-algebras containing $\mathcal{F}$, every set that belongs to the intersection defining $\mathcal{A}$ must in particular belong to $\mathcal{C}$. Therefore, $\mathcal{A} \subseteq \mathcal{C}$.
+\\
+\\
+Therefore, $\mathcal{A}$ is a $\sigma$-algebra containing $\mathcal{F}$ and is the smallest such $\sigma$-algebra. $\blacksquare$
+
+\newpage
+\subsection*{Problem 4}
+Consider the Cantor-Lebesgue Function $\varphi: [0, 1] \to \mathbb{R}$, as described in Section 2.7 of Royden and define $\psi: [0, 1] \to \mathbb{R}$ by setting $\psi(x) = x + \varphi(x)$. Let $C$ denote the Cantor set. Throughout this problem, you may use any result that is stated in one part of this problem in a later part of the problem. For example, you may use the result of part (a) in part (c) if needed, even if you did not succeed in proving the result in part (a).
+\\
+\\
+\textbf{a.} Explain why $\psi$ is a continuous, strictly increasing function and find the range of $\psi$.
+\subsection*{Proof}
+\textbf{Continuity:} Since $\varphi$ is continuous on $[0,1]$ and the identity function $x \mapsto x$ is continuous, their sum $\psi(x)=x+\varphi(x)$ is continuous on $[0,1]$ by Theorem 5.2.10 (a).
+\\
+\\
+\textbf{Strict monotonicity:} The identity function is strictly increasing and $\varphi$ is non-decreasing. If $x_1 < x_2$, then
+\[
+\psi(x_1) = x_1 + \varphi(x_1)
+< x_2 + \varphi(x_2) = \psi(x_2),
+\]
+since $x_1 < x_2$ and $\varphi(x_1) \le \varphi(x_2)$. Hence $\psi$ is strictly increasing.
+\\
+\\
+\textbf{Range:} A continuous strictly increasing function on a closed interval attains its minimum and maximum at the endpoints. We compute
+\[
+\psi(0)=0+\varphi(0)=0,
+\qquad
+\psi(1)=1+\varphi(1)=2.
+\]
+Therefore, the range of $\psi$ is $[0,2]$. $\blacksquare$
+
+\newpage
+\textbf{b.} By Exercise 5.3.14 (b) of Lay, it follows that $\psi$ has an inverse, and this inverse function is continuous (you may use these statements without proof). It then follows that $\psi(C)$ is closed, and $\psi([0, 1] \setminus C)$ is open (again, you may use these statements without proof). Argue why it follows that $\psi(C)$ and $\psi([0, 1] \setminus C)$ are measurable.
+\subsection*{Proof}
+Since $\psi$ is continuous and strictly increasing on $[0,1]$, it is a homeomorphism onto its image $[0,2]$. In particular, $\psi^{-1}$ is continuous.
+\\
+\\
+Because $C$ is compact (Observation 1, 2.7) and $\psi$ is continuous, $\psi(C)$ is compact, hence closed. Likewise, since $[0,1]\setminus C$ is open and $\psi$ is a homeomorphism onto its image, $\psi([0,1]\setminus C)$ is open in $[0,2]$. 
+\\
+\\
+From section 2.3, closed and open subsets of $\mathbb{R}$ are Lebesgue measurable. Therefore, both $\psi(C)$ and $\psi([0,1]\setminus C)$ are measurable. $\blacksquare$
+
+\newpage
+\textbf{c.} The complement of the Cantor set, $[0, 1] \setminus C$, is the union of all those intervals that were removed at some point of the construction process. We may therefore write $[0, 1] \setminus C = \bigcup_{n=1}^{\infty} I_n$, where $\{I_n: n \in \mathbb{N}\}$ is a family of pairwise disjoint intervals. Prove that $m(\psi(I_n)) = m(I_n)$ for each $n \in \mathbb{N}$, and then use this result to determine $m(\psi([0, 1] \setminus C))$ and $m(\psi(C))$. Explain why $\psi(C)$ has a subset that is not measurable.
+\subsection*{Proof}
+We may write
+\[
+[0,1]\setminus C = \bigcup_{n=1}^\infty I_n,
+\]
+where the intervals $I_n$ are pairwise disjoint.
+\\
+\\
+On each interval $I_n$, the function $\varphi$ is constant. Hence on $I_n$,
+\[
+\psi(x)=x+\varphi(x)
+\]
+acts as a translation. Since Lebesgue measure is translation invariant,
+\[
+m(\psi(I_n)) = m(I_n).
+\]
+The measure of $[0,1]\setminus C$ is the sum of the measures of the intervals $I_n$
+\[
+m([0,1]\setminus C) = \sum_{n=1}^{\infty} m(I_n).
+\]
+The measure of $[0,1]\setminus C$ is 1 because the total length of the intervals removed in the construction of the Cantor set is
+\[
+\sum_{n=1}^{\infty} \frac{2^{n-1}}{3^n}.
+\]
+To calculate this sum, we recognize it as a geometric series with the first term \(a = \frac{1}{3}\) and common ratio \(r = \frac{2}{3}\)
+\[
+\sum_{n=1}^{\infty} \frac{2^{n-1}}{3^n} = \frac{1}{3} + \frac{2}{9} + \frac{4}{27} + \cdots
+\]
+The sum of an infinite geometric series is given by
+\[
+\sum_{n=1}^{\infty} ar^{n-1} = \frac{a}{1 - r}.
+\]
+Therefore,
+\[
+\sum_{n=1}^{\infty} \frac{2^{n-1}}{3^n} = \frac{\frac{1}{3}}{1 - \frac{2}{3}} = \frac{\frac{1}{3}}{\frac{1}{3}} = 1.
+\]
+Therefore,
+\[
+m(\psi([0,1]\setminus C))
+= \sum_{n=1}^\infty m(\psi(I_n))
+= \sum_{n=1}^\infty m(I_n)
+= m([0,1]\setminus C)
+= 1.
+\]
+Since \(\psi([0,1])=[0,2]\) and
+\[
+\psi([0,1]) = \psi(C) \cup \psi([0,1]\setminus C),
+\]
+with the union disjoint, we obtain
+\[
+m(\psi(C)) = m([0,2]) - m(\psi([0,1]\setminus C)) = 2 - 1 = 1.
+\]
+Since $\psi(C)$ has positive measure and is uncountable, one may construct a non-measurable subset of $\psi(C)$ by applying the usual \textbf{Vitali} (from 2.6) construction inside this set. Hence $\psi(C)$ contains a non-measurable subset. $\blacksquare$
+
+\newpage
+\textbf{d.} Prove or disprove the statement: ``There exists a continuous function that maps a set of measure 0 to a set of positive measure.''
+\subsection*{Proof}
+The statement is \textbf{true}. 
+\\
+\\
+Consider the Cantor set \( C \subseteq [0, 1] \). As established in Section 2.7, the Cantor set \( C \) is a subset of \([0, 1]\) with Lebesgue measure \( m(C) = 0 \).
+\\
+\\
+Therefore, the Cantor-Lebesgue function \( \varphi \) is a continuous function that maps the Cantor set \( C \) (a set of measure 0) onto the interval \([0, 1]\) (a set of positive measure). $\blacksquare$
+
+\newpage
+\textbf{e.} Prove or disprove the statement: ``If $f: E \to \mathbb{R}$ is a continuous function, and $A \subseteq E$ is measurable, then $f(A)$ is measurable.''
+\subsection*{Proof}
+The statement is \textbf{false}.
+\\
+\\
+Consider the Cantor–Lebesgue function $\varphi : [0,1] \to [0,1]$. It is known that $\varphi$ is continuous and that $\varphi(C) = [0,1]$, where $C$ is the Cantor set and $m(C)=0$.
+\\
+\\
+Let $V \subset [0,1]$ be a non-measurable set.
+\\
+\\
+Define
+\[
+A = \varphi^{-1}(V) \cap C.
+\]
+Since $C$ has Lebesgue measure zero and every subset of a null set is measurable, $A$ is measurable.
+\\
+\\
+Now we verify that $\varphi(A)=V$. 
+\\
+\\
+If $x \in A$, then $x \in C$ and $\varphi(x) \in V$, so $\varphi(A) \subseteq V$. Conversely, if $y \in V$, since $\varphi(C)=[0,1]$, there exists $x \in C$ such that $\varphi(x)=y$. By definition of $A$, this $x$ belongs to $A$. Hence $V \subseteq \varphi(A)$.
+\\
+\\
+Therefore, $\varphi(A)=V$.
+\\
+\\
+Since $V$ is not measurable, $\varphi(A)$ is not measurable, even though $A$ is measurable and $\varphi$ is continuous.
+\\
+\\
+This proves that the image of a measurable set under a continuous function need not be measurable. $\blacksquare$
+
+\end{document}

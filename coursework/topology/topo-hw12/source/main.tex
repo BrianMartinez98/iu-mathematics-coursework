@@ -1,0 +1,183 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{HW12}
+\author{Brian Martínez}
+\date{April 2026}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem}
+Show that any finite $T_1$-space has the discrete topology.
+
+Let \(f : X \to Y\) be an open continuous function.
+
+\begin{enumerate}
+    \item[(a)] Prove that if \(X\) is first-countable, then \(f(X)\) is first-countable.
+    \item[(b)] Prove that if \(X\) is second-countable, then \(f(X)\) is second-countable.
+    \item[(c)] Prove or disprove the statement that if \(X\) is Lindel\"of, then \(f(X)\) is Lindel\"of.
+\end{enumerate}
+
+\newpage
+\subsection*{Part a}
+Prove that if \(X\) is first-countable, then \(f(X)\) is first-countable.
+\subsection*{Proof}
+Assume that \(X\) is first-countable. Let \(y \in f(X)\). We will show that there exists a countable local basis at \(y\) in the subspace topology on \(f(X)\).
+\\
+\\
+Since \(y \in f(X)\), there exists \(x \in X\) such that
+\[
+f(x) = y.
+\]
+Because \(X\) is first-countable, by definition 12.1.2, there exists a countable local basis at \(x\), say
+\[
+\mathcal{B}_x = \{B_n\}_{n \in \mathbb{N}},
+\]
+where each \(B_n\) is an open neighborhood of \(x\) in \(X\), and for every neighborhood \(U\) of \(x\), there exists \(n \in \mathbb{N}\) such that
+\[
+B_n \subset U.
+\]
+Define
+\[
+\mathcal{C}_y = \{f(B_n) : n \in \mathbb{N}\}.
+\]
+Since each \(B_n\) is open in \(X\) and \(f\) is an open map, each \(f(B_n)\) is open in \(Y\), and hence open in the subspace \(f(X)\). Therefore, \(\mathcal{C}_y\) is a countable collection of neighborhoods of \(y\) in \(f(X)\).
+\\
+\\
+We claim that \(\mathcal{C}_y\) is a local basis at \(y\). Let \(U \subseteq f(X)\) be an open set with \(y \in U\). Then there exists an open set \(V \subseteq Y\) such that (Definition 4.4.1)
+\[
+U = V \cap f(X).
+\]
+Since \(f\) is continuous, \(f^{-1}(V)\), Definition 4.1.1, is open in \(X\). Moreover, since \(f(x) = y \in U \subseteq V\), we have \(x \in f^{-1}(V)\).
+\\
+\\
+Because \(\mathcal{B}_x\) is a local basis at \(x\), there exists \(n \in \mathbb{N}\) such that
+\[
+x \in B_n \subseteq f^{-1}(V).
+\]
+Applying \(f\), we obtain
+\[
+y = f(x) \in f(B_n) \subseteq V.
+\]
+Since \(f(B_n) \subseteq f(X)\), it follows that
+\[
+f(B_n) \subseteq V \cap f(X) = U.
+\]
+Thus,
+\[
+y \in f(B_n) \subseteq U,
+\]
+which shows that \(\mathcal{C}_y\) is a local basis at \(y\).
+\\
+\\
+Since \(y \in f(X)\) was arbitrary, it follows that \(f(X)\) is first-countable. \(\blacksquare\)
+
+\newpage
+\subsection*{Part b}
+Prove that if \(X\) is second-countable, then \(f(X)\) is second-countable.
+\subsection*{Proof}
+Assume that \(X\) is second-countable. Then, by Definition 12.2.2, there exists a countable basis
+\[
+\mathcal{B}=\{B_n\}_{n\in\mathbb{N}}
+\]
+for the topology on \(X\).
+\\
+\\
+We claim that
+\[
+\mathcal{C}=\{f(B_n): n\in\mathbb{N}\}
+\]
+is a countable basis for the subspace topology on \(f(X)\).
+\\
+\\
+First, \(\mathcal{C}\) is countable because it is indexed by \(\mathbb{N}\). Also, since each \(B_n\) is open in \(X\) and \(f\) is an open map, each \(f(B_n)\) is open in \(Y\). Hence each \(f(B_n)\) is open in the subspace \(f(X)\).
+\\
+\\
+It remains to show that \(\mathcal{C}\) is a basis for \(f(X)\). Let \(U\subseteq f(X)\) be open in the subspace topology, and let \(y\in U\). Since \(y\in f(X)\), there exists \(x\in X\) such that
+\[
+f(x)=y.
+\]
+Because \(U\) is open in \(f(X)\), there exists an open set \(V\subseteq Y\) such that (Definition 4.4.1)
+\[
+U=V\cap f(X).
+\]
+Since \(f\) is continuous, \(f^{-1}(V)\) is open in \(X\) by Definition 4.1.1. Moreover, \(x\in f^{-1}(V)\), because
+\[
+f(x)=y\in U\subseteq V.
+\]
+As \(\mathcal{B}\) is a basis for \(X\), there exists some \(B_n\in\mathcal{B}\) such that
+\[
+x\in B_n\subseteq f^{-1}(V).
+\]
+Applying \(f\), we obtain
+\[
+y=f(x)\in f(B_n)\subseteq V.
+\]
+Since \(f(B_n)\subseteq f(X)\), it follows that
+\[
+f(B_n)\subseteq V\cap f(X)=U.
+\]
+Thus,
+\[
+y\in f(B_n)\subseteq U.
+\]
+Therefore, for every open set \(U\subseteq f(X)\) and every point \(y\in U\), there exists some \(f(B_n)\in\mathcal{C}\) such that
+\[
+y\in f(B_n)\subseteq U.
+\]
+This shows that \(\mathcal{C}\) is a basis for \(f(X)\).
+\\
+\\
+Hence \(f(X)\) has a countable basis, so \(f(X)\) is second-countable. \(\blacksquare\)
+
+\newpage
+\subsection*{Part c}
+Prove or disprove the statement that if \(X\) is Lindel\"of, then \(f(X)\) is Lindel\"of.
+\subsection*{Proof}
+Assume that \(X\) is Lindel\"of.
+\\
+\\
+Let \(\mathcal{U} = \{U_\alpha\}_{\alpha \in \Gamma}\) be an open cover of \(f(X)\), where each \(U_\alpha\) is open in the subspace topology on \(f(X)\). Then for each \(\alpha\), there exists an open set \(V_\alpha \subseteq Y\) such that
+\[
+U_\alpha = V_\alpha \cap f(X).
+\]
+Consider the family
+\[
+\mathcal{V} = \{f^{-1}(V_\alpha) : \alpha \in \Gamma\}.
+\]
+Since \(f\) is continuous, by Definition 4.1.1, each \(f^{-1}(V_\alpha)\) is open in \(X\). We claim that \(\mathcal{V}\) is an open cover of \(X\). Indeed, let \(x \in X\). Then \(f(x) \in f(X)\), so there exists some \(\alpha \in \Gamma\) such that (Definition 4.4.1)
+\[
+f(x) \in U_\alpha = V_\alpha \cap f(X),
+\]
+which implies \(f(x) \in V_\alpha\). Hence,
+\[
+x \in f^{-1}(V_\alpha).
+\]
+Thus, \(\mathcal{V}\) is an open cover of \(X\). Since \(X\) is Lindel\"of, by Definition 12.4.1, there exists a countable subcover
+\[
+\{f^{-1}(V_{\alpha_n})\}_{n \in \mathbb{N}}.
+\]
+We claim that \(\{U_{\alpha_n}\}_{n \in \mathbb{N}}\) is a countable subcover of \(f(X)\). Let \(y \in f(X)\). Then there exists \(x \in X\) such that \(f(x) = y\). Since \(\{f^{-1}(V_{\alpha_n})\}\) covers \(X\), there exists \(n \in \mathbb{N}\) such that
+\[
+x \in f^{-1}(V_{\alpha_n}),
+\]
+which implies
+\[
+f(x) \in V_{\alpha_n}.
+\]
+Thus,
+\[
+y = f(x) \in V_{\alpha_n} \cap f(X) = U_{\alpha_n}.
+\]
+Therefore, \(\{U_{\alpha_n}\}_{n \in \mathbb{N}}\) is a countable subcover of \(f(X)\), and hence \(f(X)\) is Lindel\"of. \(\blacksquare\)
+
+\end{document}

@@ -1,0 +1,143 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{HW6}
+\author{Brian Martínez}
+\date{Feb 2026}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Let $\Gamma$ be an arbitrary indexing set and suppose that for each $\alpha \in \Gamma$, $X_{\alpha}$ is a discrete topological space. Prove or disprove that the product topology on $\prod_{\alpha \in \Gamma} X_{\alpha}$ is also discrete.
+\subsection*{Proof}
+Recall from example 2.2.3, that a discrete space is one in which every subset is open. The product topology on $\prod_{\alpha \in \Gamma} X_\alpha$ has a basis consisting of sets of the form
+\[
+\prod_{\alpha \in \Gamma} U_\alpha,
+\]
+where $U_\alpha \subseteq X_\alpha$ is open and $U_\alpha = X_\alpha$ for all but finitely many $\alpha \in \Gamma$.
+\\
+\\
+\textbf{Case 1: $\Gamma$ is finite.}  
+\\
+\\
+If $\Gamma$ has finitely many elements, say $\Gamma = \{\alpha_1, \dots, \alpha_n\}$, then for any point 
+\[
+x = (x_{\alpha_1}, \dots, x_{\alpha_n}) \in \prod_{\alpha \in \Gamma} X_\alpha,
+\] 
+we can take
+\[
+U_{\alpha_i} = \{x_{\alpha_i}\} \subseteq X_{\alpha_i}.
+\]
+Since each $X_{\alpha_i}$ is discrete, each $U_{\alpha_i}$ is open. Then
+\[
+\prod_{\alpha \in \Gamma} U_\alpha = \{x\}
+\]
+is open in the product topology. Therefore, every singleton is open, and the product space is discrete.
+\\
+\\
+\textbf{Case 2: $\Gamma$ is infinite.}  
+\\
+\\
+Suppose $\Gamma$ is infinite and consider a point 
+\[
+x = (x_\alpha)_{\alpha \in \Gamma} \in \prod_{\alpha \in \Gamma} X_\alpha.
+\] 
+For $\{x\}$ to be open in the product topology, there must exist a basic open set 
+\[
+\prod_{\alpha \in \Gamma} U_\alpha \subseteq \prod_{\alpha \in \Gamma} X_\alpha
+\] 
+such that $x \in \prod U_\alpha \subseteq \{x\}$, where $U_\alpha = X_\alpha$ for all but finitely many $\alpha$.  
+\\
+\\
+However, if $U_\alpha = X_\alpha$ for infinitely many $\alpha$, then the product contains points that differ from $x$ in these coordinates. Therefore, no basic open set can equal the singleton $\{x\}$, and the product space is \textbf{not discrete}.
+\\
+\\
+The product $\prod_{\alpha \in \Gamma} X_\alpha$ is discrete if and only if $\Gamma$ is finite. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2}
+Let \( X = [0, 1] \cup [2, 3] \) be a subspace of \(\mathbb{R}\) with the usual topology, and let \( Y = [0, 2] \) be a subspace of \(\mathbb{R}\) with the usual topology. The map \( p: X \to Y \) is defined by:
+\[
+p(x) = \begin{cases}
+x & \text{if } x \in [0, 1], \\
+x - 1 & \text{if } x \in [2, 3].
+\end{cases}
+\]
+\subsection*{Proof}
+To prove that \( p \) is \textbf{continuous}, by Definition 4.1.1, we need to show that the preimage of any open set in \( Y \) is open in \( X \).
+\\
+\\
+Let \( U \subseteq Y \) be an open set. We need to show that \( p^{-1}(U) \) is open in \( X \).
+\\
+\\
+For \( x \in [0, 1] \), \( p(x) = x \). Thus, \( p^{-1}(U) \cap [0, 1] = U \cap [0, 1] \), which is open in \([0, 1]\) because \( U \) is open in \( Y \) and \([0, 1]\) has the subspace topology.
+\\
+\\
+For \( x \in [2, 3] \), \( p(x) = x - 1 \). Thus, \( p^{-1}(U) \cap [2, 3] = (U + 1) \cap [2, 3] \), where \( U + 1 = \{ y + 1 \mid y \in U \} \). Since \( U \) is open in \( Y \), \( U + 1 \) is open in \( \mathbb{R} \), and hence \( (U + 1) \cap [2, 3] \) is open in \([2, 3]\).
+\\
+\\
+Since both \( p^{-1}(U) \cap [0, 1] \) and \( p^{-1}(U) \cap [2, 3] \) are open in their respective subspaces, their union \( p^{-1}(U) \) is open in \( X \).
+\\
+\\
+Thus, \( p \) is continuous.
+\\
+\\
+To prove that \( p \) is surjective, we need to show that for every \( y \in Y \), there exists an \( x \in X \) such that \( p(x) = y \).
+\\
+\\
+For \( y \in [0, 1] \), we can take \( x = y \in [0, 1] \). Then \( p(x) = y \).
+\\
+\\
+For \( y \in (1, 2] \), we can take \( x = y + 1 \in [2, 3] \). Then \( p(x) = x - 1 = y \).
+\\
+\\
+Thus, for every \( y \in Y \), there exists an \( x \in X \) such that \( p(x) = y \), so \( p \) is surjective.
+\\
+\\
+To prove that \( p \) is a closed map, by Definition 4.3.3, we need to show that the image of any closed set in \( X \) is closed in \( Y \).
+\\
+\\
+Let \( F \subseteq X \) be a closed set. We need to show that \( p(F) \) is closed in \( Y \).
+\\
+\\
+\( F \cap [0, 1] \) is closed in \([0, 1]\), and since \( p \) is the identity on \([0, 1]\), \( p(F \cap [0, 1]) = F \cap [0, 1] \) is closed in \([0, 1]\), and hence in \( Y \).
+\\
+\\
+\( F \cap [2, 3] \) is closed in \([2, 3]\), and since \( p(x) = x - 1 \) on \([2, 3]\), \( p(F \cap [2, 3]) = (F \cap [2, 3]) - 1 \) is closed in \([1, 2]\), and hence in \( Y \).
+\\
+\\
+Since \( p(F) = p(F \cap [0, 1]) \cup p(F \cap [2, 3]) \) is a union of two closed sets in \( Y \), it is closed in \( Y \).
+\\
+\\
+Thus, \( p \) is a \textbf{closed map}. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3}
+Is \( p \) from problem 2 an open map?
+\subsection*{Proof}
+Recall from 4.3.1 that a map \(f: X \to Y\) is \emph{open} if the image of every open set in \(X\) is open in \(Y\).  
+\\
+\\
+Consider the open set 
+\[
+U = [0,1) \subseteq X.
+\]
+Its image under \(p\) is 
+\[
+p(U) = [0,1) \subseteq Y.
+\]
+However, \([0,1)\) is not open in the subspace \(Y = [0,2]\) because there is no \(\varepsilon > 0\) such that the interval \((0-\varepsilon,0+\varepsilon)\cap Y\) is contained in \([0,1)\). In other words, the point \(0\) is a boundary point of \(Y\) and cannot be contained in an open interval of \(Y\) that lies entirely in \([0,1)\).  
+\\
+\\
+Thus, \(p(U)\) is not open in \(Y\), and therefore \(p\) is \textbf{not an open map}. \(\blacksquare\)
+
+\end{document}

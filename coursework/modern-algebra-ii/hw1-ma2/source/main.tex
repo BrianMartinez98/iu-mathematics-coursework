@@ -1,0 +1,141 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+\title{HW1 Draft Two}
+\author{Brian Martínez}
+\date{February 2025}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Show that for fixed \(n \in \mathbb{Z}\)
+\\
+\\
+\(\varphi_n: \mathbb{Z} \rightarrow \mathbb{Z}\)
+\\
+\\
+\(x \rightarrow nx\)
+\\
+\\
+is a group homomorphism. Show that \(\varphi_n\) is only a ring homomorphism if \(n = 0\) or \(n = 1\)(look at the multiplicative requirement of ring homomorphism).
+\subsection*{Proof:}
+By Definition 22.9 from the book, we need to show the preservation of addition and multiplicative requirement of a ring homomorphism
+\\
+\\
+To show that \( \varphi_n \) is a group homomorphism, we check the preservation of addition:
+\[
+\varphi_n(x + y) = n(x + y) = nx + ny = \varphi_n(x) + \varphi_n(y).
+\]
+Thus, \( \varphi_n \) is a homomorphism with respect to addition.
+
+Next, we check whether \( \varphi_n \) satisfies the multiplicative requirement of a ring homomorphism, which states that 
+\[
+\varphi_n(x \cdot y) = \varphi_n(x) \cdot \varphi_n(y).
+\]
+Computing both sides, we have:
+\[
+\varphi_n(x \cdot y) = n(x \cdot y),
+\]
+\[
+\varphi_n(x) \cdot \varphi_n(y) = (nx) \cdot (ny) = n^2 (x \cdot y).
+\]
+For these to be equal, we must have
+\[
+n(x \cdot y) = n^2 (x \cdot y).
+\]
+Since this must hold for all \( x, y \in \mathbb{Z} \), it follows that \( n = n^2 \), which implies 
+\[
+n(n - 1) = 0.
+\]
+Since \( n \) is an integer, the only solutions are \( n = 0 \) or \( n = 1 \).
+
+Thus, \( \varphi_n \) is a ring homomorphism if and only if \( n = 0 \) or \( n = 1 \). \(\blacksquare\)
+
+
+\newpage
+\subsection*{Problem 2}
+Find the sum and the product of the given polynomials in the given polynomial ring:
+\\
+\\
+\(f(x) = 2x^3 + 4x^2 + 3x +2\), \(g(x) = 3x^4 + 2x + 4\) in \(\mathbb{Z}_5[x]\)
+\subsection*{Sol:}
+\(f(x) + g(x) = (2x^3 + 4x^2 + 3x + 2) + (3x^4 + 2x + 4) = 3x^4 + 2x^3 + 4x^2 + 5x + 6 = 3x^4 + 2x^3 + 4x^2 + 0x + 1 = 3x^4 + 2x^3 + 4x^2 + 1(mod 5)\).
+\\
+\\
+\(f(x)g(x) = (2x^3 + 4x^2 + 3x + 2)(3x^4 + 2x + 4) = 6x^7 + 4x^4 + 8x^3 + 12x^6 + 8x^3 + 16x^2 + 9x^5 + 6x^2 + 12x + 6x^4 + 4x + 8 = 6x^7 + 12x^6 + 9x^5 + 10x^4 + 16x^3 + 22x^2 + 16x + 8 \equiv x^7 + 2x^6 + 4x^5 + 0x^4 + x^3 + 2x^2 + x + 3 \equiv x^7 + 2x^6 + 4x^5 + x^3 + 2x^2 + x + 3 (mod 5)\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3}
+Demonstrate that \(x^4 - 22x + 1\) is irreducible over \(\mathbb{Q}\).
+\subsection*{Proof:}
+We are going to proceed by contradiction.
+\\
+\\
+By definition 28.8, suppose that \(f(x)\) factors into a product of two polynomials in \(\mathbb{Q}[x]\), then the degrees of polynomials are less than \(f(x)\).
+\\
+\\
+Therefore, we have degrees \(1, 2, 3\) and we have only two options.
+\\
+\\
+First option, one polynomial has degree \(3\) and the other one has \(1\). Thus, one is the form of \(x + a\), where \(a\) is solution for \(f(x)\) and by Corollary 28.13, the only solutions are \(1\) or \(-1\). But \(f(1) = -20\) and \(f(-1) = 24\).
+\\
+\\
+Therefore, the only possible options is that both polynomials are of degree \(2\).
+\\
+\\
+In this case we have two options.
+\\
+\\
+First, \((x^2 + ax + 1)(x^2 - ax + 1) = x^4 - ax^3 + x^2 + ax^3 - a^2x^2 + ax + x^2 - ax + 1\)
+\\
+\\
+\(= x^4 + 2x^2 - a^2x^2 + 1 = x^4 + (2 - a^2)x^2 + 1\).
+\\
+\\
+But \(2 - a^2 = -22 \iff - a^2 = -24 \iff a^2 = 24 \iff a = \sqrt{24} \notin \mathbb{Q}\)
+\\
+\\
+On the other hand, \((x^2 + ax - 1)(x^2 - ax - 1) = x^4 + (-2 - a^2)x^2 + 1\).
+\\
+\\
+But \(-2 - a^2 = -22 \iff - a^2 = -20 \iff a^2 = 20 \iff a = \sqrt{20} \notin \mathbb{Q}\).
+\\
+\\
+Therefore, \(x^4 - 22x + 1\) is irreducible over \(\mathbb{Q}\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 4}
+Determine whether the polynomial \(f(x) = x^3 + 10x + 5 \in \mathbb{Z}[x]\) satisfies Eisenstein's criterion for irreducibility over \(\mathbb{Q}\).
+\subsection*{Sol:}
+The given polynomial is:
+\[
+f(x) = x^3 + 10x + 5.
+\]
+The coefficients are:
+\[
+a_3 = 1, \quad a_2 = 0, \quad a_1 = 10, \quad a_0 = 5.
+\]
+
+To apply Eisenstein's criterion (Theorem 28.16), we need to find a prime \(p\) such that:
+\begin{enumerate}
+    \item \(p \mid a_0, a_1, \dots, a_{n-1}\), i.e., \(p \mid a_0 = 5\) and \(p \mid a_1 = 10\),
+    \item \(p \nmid a_n = a_3 = 1\),
+    \item \(p^2 \nmid a_0 = 5\).
+\end{enumerate}
+
+Let \(p = 5\):
+\begin{itemize}
+    \item \(p = 5\) divides \(a_0 = 5\) and \(a_1 = 10\),
+    \item \(p = 5\) does not divide \(a_3 = 1\),
+    \item However, \(p^2 = 25\) \textbf{does not divide} \(a_0 = 5\).
+\end{itemize}
+Therefore, \(f(x) = x^3 + 10x + 5 \in \mathbb{Z}[x]\) is irreducible over \(\mathbb{Q}\). \(\blacksquare\)
+
+\end{document}

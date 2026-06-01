@@ -1,0 +1,208 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+\title{HW3}
+\author{Brian Martínez}
+\date{Sep 2025}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Given $f_1, \ldots, f_s \in k[x]$, let $h = \gcd(f_2, \ldots, f_s)$. Use the equality $\langle h \rangle = \langle f_2, \ldots, f_s \rangle$ to show that $\langle f_1, h \rangle = \langle f_1, f_2, \ldots, f_s \rangle$.
+\subsection*{Proof}
+First, we need to show that $\langle f_1, h \rangle \subseteq \langle f_1, f_2, \ldots, f_s \rangle$.
+Every element of $\langle f_1, h \rangle$ is of the form $a f_1 + b h$, where $a, b \in k[x]$.
+\\
+\\
+Since $h \in \langle f_2, \ldots, f_s \rangle$, $h$ is a linear combination of $f_2, \ldots, f_s$, say $h = \sum_{i=2}^s c_i f_i$ (as per the definition of generated ideals in Section 1.5).
+\\
+\\
+Therefore, $a f_1 + b h = a f_1 + b \sum_{i=2}^s c_i f_i$, which is clearly in $\langle f_1, f_2, \ldots, f_s \rangle$.
+\\
+\\
+Therefore, $\langle f_1, h \rangle \subseteq \langle f_1, f_2, \ldots, f_s \rangle$.
+\\
+\\
+Now, we need to show the other inclusion that $\langle f_1, f_2, \ldots, f_s \rangle \subseteq \langle f_1, h \rangle$.
+Every element of $\langle f_1, f_2, \ldots, f_s \rangle$ is of the form $a f_1 + \sum_{i=2}^s b_i f_i$, where $a, b_i \in k[x]$.
+\\
+\\
+Since $h = \gcd(f_2, \ldots, f_s)$, each $f_i$ (for $i = 2, \ldots, s$) is a multiple of $h$, i.e., $f_i = d_i h$ for some $d_i \in k[x]$ (by Definition 1.5-5 and Proposition 1.5-6).
+\\
+\\
+Therefore, $\sum_{i=2}^s b_i f_i = \sum_{i=2}^s b_i d_i h$, which is a multiple of $h$.
+\\
+\\
+Thus, $a f_1 + \sum_{i=2}^s b_i f_i = a f_1 + \left( \sum_{i=2}^s b_i d_i \right) h$, which is in $\langle f_1, h \rangle$.
+\\
+\\
+Therefore, $\langle f_1, f_2, \ldots, f_s \rangle \subseteq \langle f_1, h \rangle$.
+\\
+\\
+Since $\langle f_1, h \rangle \subseteq \langle f_1, f_2, \ldots, f_s \rangle$ and $\langle f_1, f_2, \ldots, f_s \rangle \subseteq \langle f_1, h \rangle$, it follows that
+
+\begin{center}
+$\boxed{\langle f_1, h \rangle = \langle f_1, f_2, \ldots, f_s \rangle}$ $\blacksquare$
+\end{center}
+
+
+\newpage
+\subsection*{Problem 2}
+Determine whether \( f(x) = x^3 - 1 \) is in the ideal \( I = \langle x^9 - 1, x^5 + x^3 - x^2 - 1 \rangle \).
+\section*{Solution}
+To determine if \( f(x) \) is in the ideal \( I \), we first find the greatest common divisor of the generators of \( I \), which are \( x^9 - 1 \) and \( x^5 + x^3 - x^2 - 1 \).
+\\
+\\
+We will use SageMath in order to compute the gcd.
+\\
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{image.png}
+\end{figure}
+\\
+\\
+Since the gcd of \( x^9 - 1 \) and \( x^5 + x^3 - x^2 - 1 \) is \( x^3 - 1 \) (by Proposition 1.5-6 and the Euclidean Algorithm).
+\\
+\\
+Since the gcd of the generators of the ideal \( I \) is \( 1 \), the ideal \( I \) is the entire polynomial ring \( k[x] \) (by Corollary 1.5-4). This means any polynomial, including \( f(x) = x^3 - 1 \), is in \( I \).
+\\
+\\
+Yes, \( f(x) = x^3 - 1 \) is in the ideal \( I = \langle x^9 - 1, x^5 + x^3 - x^2 - 1 \rangle \). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3}
+In \( \mathbb{R}^3 \) or \( \mathbb{C}^3 \), find parameterizations of the affine variety defined by:
+\[
+\begin{cases}
+2x + 3y - z = 9, \\
+x - y = 1, \\
+3x + 7y - 2z = 17.
+\end{cases}
+\]
+\section*{Solution}
+We start by solving the system of equations to express the variables in terms of a parameter (as discussed in the context of affine varieties in Section 2.1).
+\\
+\\
+From the second equation:
+\[
+x - y = 1 \implies x = y + 1.
+\]
+\\
+\\
+Substitute \( x = y + 1 \) into the other equations:
+\\
+\\
+- First equation:
+\[
+2(y + 1) + 3y - z = 9 \implies 2y + 2 + 3y - z = 9 \implies 5y - z = 7 \implies z = 5y - 7.
+\]
+\\
+\\
+- Third equation:
+\[
+3(y + 1) + 7y - 2z = 17 \implies 3y + 3 + 7y - 2z = 17 \implies 10y - 2z = 14 \implies 5y - z = 7.
+\]
+\\
+\\
+Notice that this equation is identical to the first equation after substitution, indicating that the system has infinitely many solutions.
+\\
+\\
+We can choose \( y \) as the free parameter. Let \( y = t \), where \( t \) is a real (or complex) parameter.
+\\
+\\
+- From \( x = y + 1 \), we have:
+\[
+x = t + 1.
+\]
+\\
+\\
+- From \( z = 5y - 7 \), we have:
+\[
+z = 5t - 7.
+\]
+\\
+\\
+The parameterization of the affine variety is:
+\[
+\begin{cases}
+x = t + 1, \\
+y = t, \\
+z = 5t - 7.
+\end{cases}
+\]
+
+Substitute \( x = t + 1 \), \( y = t \), and \( z = 5t - 7 \) into the original equations:
+\\
+\\
+1. First equation:
+\[
+2(t + 1) + 3t - (5t - 7) = 2t + 2 + 3t - 5t + 7 = 9.
+\]
+\\
+\\
+2. Second equation:
+\[
+(t + 1) - t = 1.
+\]
+\\
+\\
+3. Third equation:
+\[
+3(t + 1) + 7t - 2(5t - 7) = 3t + 3 + 7t - 10t + 14 = 17.
+\]
+\\
+\\
+All equations are satisfied, confirming that the parameterization is correct (similar to the implicitization problem discussed in Section 2.1). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2}
+Determine whether \( f(x) = x^3 - 1 \) is in the ideal \( I = \langle x^9 - 1, x^5 + x^3 - x^2 - 1 \rangle \).
+
+\subsection*{Solution}
+To determine if \( f(x) \) is in the ideal \( I \), we first find the greatest common divisor of the generators of \( I \), which are \( x^9 - 1 \) and \( x^5 + x^3 - x^2 - 1 \).
+
+We will use the Euclidean Algorithm for polynomials (Proposition 1.5-2).
+
+\begin{align*}
+x^9 - 1 &= (x^4 - x^2)(x^5 + x^3 - x^2 - 1) + (x^7 + x^5 - x^4 - x^3 + x^2).
+\end{align*}
+
+\begin{align*}
+x^7 + x^5 - x^4 - x^3 + x^2 &= (x^2)(x^5 + x^3 - x^2 - 1) + (-x^4 + x^3 + x^2).
+\end{align*}
+
+\begin{align*}
+x^5 + x^3 - x^2 - 1 &= (-x)(-x^4 + x^3 + x^2) + (x^4 + x^3 - x^2 - 1).
+\end{align*}
+
+\begin{align*}
+-x^4 + x^3 + x^2 &= (-1)(x^4 + x^3 - x^2 - 1) + (2x^2 + 1).
+\end{align*}
+
+\begin{align*}
+x^4 + x^3 - x^2 - 1 &= \left(\frac{x^2}{2} + \frac{x}{2} - \frac{3}{4}\right)(2x^2 + 1) + \left(-\frac{7}{4}x^2 - \frac{x}{2} - \frac{7}{4}\right).
+\end{align*}
+
+\begin{align*}
+2x^2 + 1 &= \left(-\frac{8}{7}\right)\left(-\frac{7}{4}x^2 - \frac{x}{2} - \frac{7}{4}\right) + \left(-\frac{4}{7}x + \frac{2}{7}\right).
+\end{align*}
+
+\begin{align*}
+-\frac{7}{4}x^2 - \frac{x}{2} - \frac{7}{4} &= \left(\frac{49}{16}x + \frac{49}{32}\right)\left(-\frac{4}{7}x + \frac{2}{7}\right) + \left(-\frac{147}{32}\right).
+\end{align*}
+
+The last non-zero remainder is \(-\frac{147}{32}\), which is a constant. This means the gcd of \( x^9 - 1 \) and \( x^5 + x^3 - x^2 - 1 \) is \( 1 \) (by Proposition 1.5-6 and the Euclidean Algorithm).
+
+Since the gcd of the generators of the ideal \( I \) is \( 1 \), the ideal \( I \) is the entire polynomial ring \( k[x] \) (by Corollary 1.5-4). This means any polynomial, including \( f(x) = x^3 - 1 \), is in \( I \).
+
+Yes, \( f(x) = x^3 - 1 \) is in the ideal \( I = \langle x^9 - 1, x^5 + x^3 - x^2 - 1 \rangle \). \(\blacksquare\)
+
+
+\end{document}

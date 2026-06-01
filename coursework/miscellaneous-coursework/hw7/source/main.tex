@@ -1,0 +1,429 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+
+\title{HW7}
+\author{Brian Martínez}
+\date{October 2023}
+
+\begin{document}
+
+\maketitle
+
+\section{\textit{Section 2.4}}
+\subsection*{Problem 4. g}
+\(\frac{1}{1*2} + \frac{1}{2*3} +\cdots + \frac{1}{n*(n + 1)} = \frac{n}{n + 1}\)
+\subsection*{Proof:}
+First, we are going to prove the base case.
+\\
+\\
+\(n = 1\)
+\\
+\\
+\(\frac{1}{1*2} = \frac{1}{2} = \frac{1}{1 + 1}\)
+\\
+\\
+Hence, the property holds for the base case.
+\\
+\\
+Now, Let \(n\) be a natural number, and suppose \(\frac{1}{1*2} + \frac{1}{2*3} +\cdots + \frac{1}{n*(n + 1)} = \frac{n}{n + 1}\).
+\\
+\\
+Consider \(n + 1\) case.
+\\
+\\
+\(\frac{1}{1*2} + \frac{1}{2*3} +\cdots + \frac{1}{(n + 1)(n + 2)} = \frac{n + 1}{n + 2}\)
+\\
+\\
+Using our inductive hypothesis:
+\\
+\\
+\(\frac{n}{n + 1} + \frac{1}{(n + 1)(n + 2)} = \frac{n + 1}{n + 2}\)
+\\
+\\
+Adding both fractions
+\\
+\\
+\(\frac{n}{n + 1} + \frac{1}{(n + 1)(n + 2)} = \frac{n(n + 2) + 1}{(n + 1)(n + 2)} = \frac{n^2 + 2n + 1}{(n + 1)(n + 2)} = \frac{(n + 1)^2}{(n + 1)(n + 2)}\)
+\\
+\\
+And that is exactly \(\frac{(n + 1)^2}{(n + 1)(n + 2)} = \frac{n + 1}{n + 2}\). Therefore, by the principle of mathematical induction, the property holds for all \(n \in \mathbf{N}\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 4. i}
+\(\sum_{i=1}^{n} \frac{1}{(2i - 1)(2i + 1)} = \frac{n}{2n + 1}\)
+\subsection*{Proof:}
+First, we are going to prove the base case.
+\\
+\\
+\(n = 1\)
+\\
+\\
+\(\frac{1}{(2 - 1)(2 + 1)} = \frac{1}{3} = \frac{1}{2 + 1}\)
+\\
+\\
+Hence, the property holds for the base case.
+\\
+\\
+Now, Let \(n\) be a natural number, and suppose \(\sum_{i=1}^{n} \frac{1}{(2i - 1)(2i + 1)} = \frac{n}{2n + 1}\)
+\\
+\\
+Consider \(n + 1\) case.
+\\
+\\
+\(\sum_{i=1}^{n + 1} \frac{1}{(2i - 1)(2i + 1)} = \sum_{i=1}^{n} \frac{1}{(2i - 1)(2i + 1)} + \frac{1}{(2(n + 1) - 1)(2(n + 1) + 1)}\)
+\\
+\\
+Using our inductive hypothesis and by simple algebra:
+\\
+\\
+\(\frac{n}{2n + 1} + \frac{1}{(2(n + 1) - 1)(2(n + 1) + 1)} = \frac{n(2n + 3) + 1}{(2n + 1)(2n + 3)} = \frac{2n^2 + 3n + 1}{(2n + 1)(2n + 3)} = \frac{(n + 1)(2n + 1)}{(2n + 1)(2n + 3)} =\)
+\\
+\\
+\(= \frac{n + 1}{2n + 3}\)
+\\
+\\
+And that is exactly \(\sum_{i=1}^{n + 1} \frac{1}{(2i - 1)(2i + 1)} = \frac{n + 1}{2n + 3}\)
+\\
+\\
+Therefore, by the principle of mathematical induction, the property holds for all \(n \in \mathbf{N}\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 5. f}
+\(10^{n + 1} + 3*4^{n - 1} + 5\) is divisible by \(9\).
+\subsection*{Proof:}
+First, we are going to prove the base case.
+\\
+\\
+\(n = 1\)
+\\
+\\
+\(10^{2} + 3*4^{0} + 5 = 108\) is divisible by \(9\).
+\\
+\\
+Now, Let \(n\) be a natural number, and suppose \(a_n = 10^{n + 1} + 3*4^{n - 1} + 5\) is divisible by \(9\).
+\\
+\\
+Consider \(n + 1\) case.
+\\
+\\
+\(a_{n +1} = 10^{n + 2} + 3*4^{n} + 5\)
+\\
+\\
+If we have two different numbers that are divisible by \(9\), then any linear combination of them is divisible by \(9\) as well.
+\\
+\\
+Therefore, \(a_{n + 1} - a_{n}\) is divisible by \(9\) if and only if \(a_{n + 1}\) is divisible by \(9\) (Divisibility Properties of Integers).
+\\
+\\
+Hence, we are going to proceed by proving that \(a_{n + 1} - a_{n}\) is divisible by \(9\).
+\\
+\\
+\(10^{n + 2} + 3*4^{n} + 5 - 10^{n + 1} - 3*4^{n - 1} - 5 = (10^{n + 2} - 10^{n + 1}) + (3*4^{n} - 3*4^{n - 1})\)
+\\
+\\
+By simple algebra
+\\
+\\
+\((10^{n + 2} - 10^{n + 1}) + (3*4^{n} - 3*4^{n - 1}) = 10^{n + 1}(10 - 1) + 3*4^{n - 1}(4 - 1) = \)
+\\
+\\
+\(= 10^{n + 1}(9) + 3*4^{n - 1}(3) = 9(10^{n + 1}) + 9(4^{n - 1})\) which is divisible by \(9\).
+\\
+\\
+Therefore, \(a_{n + 1}\) has to be divisible by \(9\) and, by the principle of mathematical induction, the property holds for all \(n \in \mathbf{N}\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 6. g}
+\(\Pi_{i=2}^{n} \frac{i^2 - 1}{i^2} = \frac{n + 1}{2n}\) for all \(n \geq 2\)
+\subsection*{Proof:}
+First, we are going to prove the base case.
+\\
+\\
+\(n = 2\)
+\\
+\\
+\(\frac{2^2 - 1}{2^2} = \frac{3}{4} = \frac{2 + 1}{4}\)
+\\
+\\
+Hence, the property holds for the base case.
+\\
+\\
+Now, Let \(n\) be a natural number, and suppose \(\Pi_{i=2}^{n} \frac{i^2 - 1}{i^2} = \frac{n + 1}{2n}\) for all \(n \geq 2\)
+\\
+\\
+Consider \(n + 1\) case.
+\\
+\\
+\(\Pi_{i=2}^{n + 1} \frac{i^2 - 1}{i^2} = \Pi_{i=2}^{n} \frac{i^2 - 1}{i^2} * \frac{(n + 1)^2 - 1}{(n + 1)^2}\)
+\\
+\\
+Using our inductive hypothesis:
+\\
+\\
+\(\frac{n + 1}{2n} * \frac{(n + 1)^2 - 1}{(n + 1)^2} = \frac{(n + 1)^2 - 1}{2n(n + 1)} = \frac{n^2 + 2n + 1 - 1}{2n^2 + 2n} = \frac{n^2 + 2n}{2n^2 + 2n} = \frac{n + 2}{2n + 2}\)
+\\
+\\
+And that is exactly \(\Pi_{i=2}^{n + 1} = \frac{(n + 1) + 1}{2(n + 1)}\). Therefore, by the principle of mathematical induction, the property holds for all \(n \in \mathbf{N}\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 10}
+Use the PMI to prove that with \(n\) disks, the puzzle can be solved in \(2^n - 1\) moves.
+\subsection*{Proof:}
+By counting we can realize that 
+\\
+\\
+If there is 3 disks, then we need 7 moves. If we have 4 disks, then we need 15 moves. Finally, if we have 5 disks, then we need 31 moves. Therefore, we can assume that the recursive formula for this problem is:
+\\
+\\
+\(M(n) = 2M(n - 1) + 1\) with \(n\) disks.
+\\
+\\
+First, we are going to prove the base case.
+\\
+\\
+\(n = 1\) \(M(1) = 2M(1 - 1) + 1 = 0 + 1 = 2^1 - 1\)
+\\
+\\
+Hence, the property holds for the base case.
+\\
+\\
+Now, Let \(n\) be a natural number, and suppose \(M(n) = 2M(n - 1) + 1 = 2^n - 1\)
+\\
+\\
+Consider \(n + 1\) case. 
+\\
+\\
+\(M(n + 1) = 2M(n) + 1\)
+\\
+\\
+Using our inductive hypothesis:
+\\
+\\
+\(M(n + 1) = 2M(n) + 1 = 2(2^n - 1) + 1 = 2^{n + 1} - 2 + 1 = 2^{n + 1} - 1\)
+\\
+\\
+Therefore, by the principle of mathematical induction, the property holds for all \(n \in \mathbf{N}\). \(\blacksquare\)
+
+\newpage
+\section{\textit{Section 2.5}}
+\subsection*{Problem 1. c}
+Every natural number grater than 33 can be written in the form \(4s + 5t\), where \(s\) and \(t\) are integers, \(s \geq 3\) and \(t \geq 2\)
+\subsection*{Proof:}
+We wish that \(S = \{34, 35, \ldots\}\)
+\\
+\\
+Assume \(\emptyset \subseteq S\)
+\\
+\\
+First, we are going to prove that the property holds for  \(n = 34, 35, 36, 37\)
+\\
+\\
+Then, \(4(6) + 5(2) = 34\)
+\\
+\(4(5) + 5(3) = 35\)
+\\
+\(4(4) + 5(4) = 36\)
+\\
+\(4(3) + 5(5) = 37\)
+\\
+\\
+Therefore, \(\{34, 35, 36, 37\} \subseteq S\).
+\\
+\\
+Assume \(\{34, 35, \ldots, n - 1\} \subseteq S\)
+\\
+\\
+We are going to consider the case \(n > 33\). Now, we can consider \(4(3) + 5(5) = 37\). Therefore, we can let \(n > 37\).
+\\
+\\
+Therefore, \(n - 4 > 33\)
+\\
+\\
+\(33 < n - 4 < n - 1\)
+\\
+\\
+Now, \(n - 4 = 4s' + 5t'\)
+\\
+\\
+\(n = 4s' + 5t' + 4\)
+\\
+\\
+\(n = 4(s' + 1) + 5t'\)
+\\
+\\
+Thus, using \(s = s' + 1\) and \(t = t'\)
+\\
+\\
+\(n = 4s + 5t\)
+\\
+\\
+Therefore, \(\{33, 34, \ldots, n - 1, n\} \subseteq S\) and, by principle of complete induction, \(S = \{33, 34, 35, \ldots\}\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3}
+Let \(a_1 = 2\), \(a_2 = 4\) and \(a_{n+2} = 5a_{n+1} - 6a_n\), for all \(n \geq 1\). Prove that \(a_n = 2^n\) for all natural numbers n.
+\subsection*{Proof:}
+We are going to proceed by PCI.
+\\
+\\
+Consider the case where \(n = 1\)
+\\
+\\
+\(a_1 = 2^1 = 2\), hence \(\{1\} \subseteq S\)
+\\
+\\
+Consider the case where \(n = 2\)
+\\
+\\
+\(a_2 = 4 = 2^2\), hence \(\{1\} \subseteq S\)
+\\
+\\
+Now, assume \(\{1, 2, \ldots, n - 1\} \subseteq S\) consider \(n > 1\).
+\\
+\\
+\(a_n = 5a_{n - 1} - 6a_{n - 2}\)
+\\
+\\
+\(a_n = 5(2^{n - 1}) - 6(2^{n - 2})\)
+\\
+\\
+\(a_n = (5(2) - 6)2^{n - 2}\)
+\\
+\\
+\(a_n = (10 - 6)2^{n - 2} = (2^2)2^{n - 2} = 2^{n}\)
+\\
+\\
+Therefore, \(\{1, 2, \ldots, n - 1, n\}\subseteq S\) and, by principle of complete induction, \(S = \mathbb{N}\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 5. b}
+Calculate the first \(10\) Fibonacci numbers \(f_1, f_2, \ldots, f_{10}\).
+\subsection*{Proof:}
+Using the recursive formula \(f_n = f_{n - 1} + f_{n - 2}\)
+\\
+\\
+\(f_1 = 1\)
+\\
+\\
+\(f_2 = 1\)
+\\
+\\
+\(f_3 = 1 + 1 = 2\)
+\\
+\\
+\(f_4 = 2 + 1 = 3\)
+\\
+\\
+\(f_5 = 3 + 2 = 5\)
+\\
+\\
+\(f_6 = 5 + 3 = 8\)
+\\
+\\
+\(f_7 = 8 + 5 = 13\)
+\\
+\\
+\(f_8 = 13 + 8 = 21\)
+\\
+\\
+\(f_9 = 21 + 13 = 34\)
+\\
+\\
+\(f_10 = 34 + 21 = 55\)
+
+\newpage
+\subsection*{Problem 7. d}
+Let \(\phi\) be the positive solution and \(\rho\) the negative solution to the equation \(x^2 = x + 1\). Show for all natural numbers \(n\) that \(f_n = \frac{\phi^n - \rho^n}{\phi - \rho}\).
+\subsection*{Proof:}
+We are going to proceed by PCI.
+\\
+\\
+Consider the case where \(n = 1\)
+\\
+\\
+\(f_1 = \frac{\phi^1 - \rho^1}{\phi - \rho} = \frac{\frac{1 + \sqrt{5}}{2} - \frac{1 - \sqrt{5}}{2}}{\frac{1 + \sqrt{5}}{2} - \frac{1 - \sqrt{5}}{2}}\)
+\\
+\\
+\(\frac{\frac{1 + \sqrt{5}}{2} - \frac{1 - \sqrt{5}}{2}}{\frac{1 + \sqrt{5}}{2} - \frac{1 - \sqrt{5}}{2}} = \frac{\frac{1 + \sqrt{5} - 1 + \sqrt{5}}{2}}{\frac{1 + \sqrt{5} - 1 + \sqrt{5}}{2}}\)
+\\
+\\
+\(\frac{\frac{1 + \sqrt{5} - 1 + \sqrt{5}}{2}}{\frac{1 + \sqrt{5} - 1 + \sqrt{5}}{2}} = \frac{\frac{2\sqrt{5}}{2}}{\frac{2\sqrt{5}}{2}} = 1\) hence, \(\{1\}\subseteq S\).
+\\
+\\
+Consider the case \(n = 2\) 
+\\
+\\
+\(f_2 = \frac{\phi^2 - \rho^2}{\phi - \rho} = \frac{(\frac{1 + \sqrt{5}}{2})^2 - (\frac{1 - \sqrt{5}}{2})^2}{\frac{1 + \sqrt{5}}{2} - \frac{1 - \sqrt{5}}{2}} = \frac{1 + 2\sqrt{5} +5 - (1 - 2\sqrt{5} + 5)}{4\sqrt{5}} = \frac{4\sqrt{5}}{4\sqrt{5}} = 1\) 
+\\
+\\
+hence, \(\{1, 2\}\subseteq S\).
+\\
+\\
+Now, assume \(\{1, 2, \ldots, n - 1\} \subseteq S\) consider \(n > 1\).
+\\
+\\
+\(f_n = f_{n - 1} + f_{n - 2} = \frac{\phi^{n - 1} - \rho^{n - 1}}{\phi - \rho} + \frac{\phi^{n - 2} - \rho^{n - 2}}{\phi - \rho} = \frac{\phi^{n - 2}(\phi + 1) - \rho^{n - 2}(\rho + 1)}{\phi - \rho}\)
+\\
+\\
+Since they are solutions
+\\
+\\
+\(\frac{\phi^{n - 2}(\phi^2) - \rho^{n - 2}(\rho^2)}{\phi - \rho} = \frac{\phi^n - \rho^n}{\phi - \rho}\)
+\\
+\\
+Therefore, \(\{1, 2, \ldots, n - 1, n\}\subseteq S\) and, by principle of complete induction, \(S = \mathbb{N}\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 12. a}
+Calculate the first five "Fibonacci-2" numbers.
+\\
+\\
+Using the recursive formula
+\\
+\\
+\(g_1 = 2\)
+\\
+\\
+\(g_2 = 2\)
+\\
+\\
+\(g_3 = 2 * 2 = 4\)
+\\
+\\
+\(g_4 = 4 * 2 = 8\)
+\\
+\\
+\(g_5 = 8 * 4 = 32\)
+
+\newpage
+\subsection*{Problem 12. b}
+Show that for all \(n \in \mathbb{N}\), \(g_n = 2^{f_n}\)
+\subsection*{Proof:}
+We are going to proceed by PCI.
+\\
+\\
+Consider the case where \(n = 1\)
+\\
+\\
+\(g_1 = 2 = 2^1 = 2^{f_1}\) hence, \(\{1\}\subseteq S\).
+\\
+\\
+Consider the case where \(n = 2\)
+\\
+\\
+\(g_2 = 2 = 2^1 = 2^{f_2}\) hence, \(\{1, 2\}\subseteq S\).
+\\
+\\
+Now, assume \(\{1, 2, \ldots, n - 1\} \subseteq S\).
+\\
+\\
+Let \(n \geq 3\)
+\\
+\\
+\(g_n = g_{n - 1} g_{n - 2} = 2^{f_{n - 1}} 2^{f_{n - 2}} = 2^{f_{n - 1} + f_{n - 2}} = 2^{f_n}\)
+\\
+\\
+Therefore, \(\{1, 2, \ldots, n - 1, n\}\subseteq S\) and, by principle of complete induction, \(S = \mathbb{N}\). \(\blacksquare\)
+
+\end{document}

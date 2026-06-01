@@ -1,0 +1,33 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+
+\begin{document}
+
+The second equation, \(x + \frac{1}{x} = z\), is rewritten as a quadratic equation in \(x\):
+\(
+x^2 - zx + 1 = 0
+\)
+
+Solving for \(x\) using the quadratic formula gives the algebraic functions of \(z\):
+
+\(x(z) = \frac{z \pm \sqrt{z^2 - 4}}{2}\)
+
+The variable \(y\) is defined by the first equation, \(y = x^5 + \frac{1}{x^5}\).
+Substituting the expressions for \(x\) and \(\frac{1}{x}\) (which are the two roots of \(x^2 - zx + 1 = 0\)) into the equation for \(y\):
+
+\(y(z) = \left(\frac{z + \sqrt{z^2 - 4}}{2}\right)^5 + \left(\frac{z - \sqrt{z^2 - 4}}{2}\right)^5\)
+
+Note that because \(x \cdot \frac{1}{x} = 1\), the two solutions for \(x\) are reciprocals, ensuring that the two choices of sign for \(x(z)\) result in the same value for \(y(z)\).
+
+The algebraic parametric representation of \(V(I)\) is given by:
+\(x = \frac{z \pm \sqrt{z^2 - 4}}{2}\)
+\(y = \left(\frac{z + \sqrt{z^2 - 4}}{2}\right)^5 + \left(\frac{z - \sqrt{z^2 - 4}}{2}\right)^5\)
+\(z = t, \quad t \in \mathbb{C}\)
+
+where \(t\) is the single parameter.
+
+
+\end{document}

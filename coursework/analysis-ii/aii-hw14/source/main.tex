@@ -1,0 +1,332 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{HW14}
+\author{Brian Martínez}
+\date{May 2026}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Let \(f\) and \(g\) be of bounded variation on \([a,b]\). Show that
+\[
+TV(f+g)\leq TV(f)+TV(g)
+\]
+and for any real number \(\alpha\),
+\[
+TV(\alpha f)=|\alpha|TV(f).
+\]
+\subsection*{Proof}
+Let
+\[
+P=\{x_0,x_1,\ldots,x_n\}
+\]
+be a partition of \([a,b]\), where
+\[
+a=x_0<x_1<\cdots <x_n=b.
+\]
+Then
+\[
+V(f+g,P)
+=
+\sum_{k=1}^{n}
+\left|(f+g)(x_k)-(f+g)(x_{k-1})\right|.
+\]
+Using the definition of \(f+g\), we get
+\[
+V(f+g,P)
+=
+\sum_{k=1}^{n}
+\left|f(x_k)+g(x_k)-f(x_{k-1})-g(x_{k-1})\right|.
+\]
+Thus
+\[
+V(f+g,P)
+=
+\sum_{k=1}^{n}
+\left|(f(x_k)-f(x_{k-1}))+(g(x_k)-g(x_{k-1}))\right|.
+\]
+By the triangle inequality,
+\[
+V(f+g,P)
+\leq
+\sum_{k=1}^{n}
+\left(
+|f(x_k)-f(x_{k-1})|
++
+|g(x_k)-g(x_{k-1})|
+\right).
+\]
+Therefore,
+\[
+V(f+g,P)
+\leq
+V(f,P)+V(g,P).
+\]
+Since
+\[
+V(f,P)\leq TV(f)
+\]
+and
+\[
+V(g,P)\leq TV(g),
+\]
+we have
+\[
+V(f+g,P)\leq TV(f)+TV(g).
+\]
+Because this holds for every partition \(P\) of \([a,b]\), taking the supremum over all partitions gives
+\[
+TV(f+g)\leq TV(f)+TV(g).
+\]
+Now let \(\alpha\in\mathbb{R}\). For any partition \(P\) of \([a,b]\),
+\[
+V(\alpha f,P)
+=
+\sum_{k=1}^{n}
+\left|(\alpha f)(x_k)-(\alpha f)(x_{k-1})\right|.
+\]
+Thus
+\[
+V(\alpha f,P)
+=
+\sum_{k=1}^{n}
+\left|\alpha f(x_k)-\alpha f(x_{k-1})\right|
+=
+\sum_{k=1}^{n}
+\left|\alpha(f(x_k)-f(x_{k-1}))\right|.
+\]
+Hence
+\[
+V(\alpha f,P)
+=
+\sum_{k=1}^{n}
+|\alpha|\,|f(x_k)-f(x_{k-1})|
+=
+|\alpha|V(f,P).
+\]
+Taking the supremum over all partitions \(P\), we obtain
+\[
+TV(\alpha f)=|\alpha|TV(f).
+\]
+Therefore,
+\[
+TV(f+g)\leq TV(f)+TV(g)
+\]
+and
+\[
+TV(\alpha f)=|\alpha|TV(f).
+\]
+
+\newpage
+\subsection*{Problem 2}
+Let \(f\) and \(g\) be absolutely continuous on \([a,b]\), and let
+\(\alpha,\beta\) be real numbers. Prove that
+\[
+\alpha f+\beta g
+\]
+is absolutely continuous on \([a,b]\).
+\subsection*{Proof}
+Let
+\[
+h=\alpha f+\beta g.
+\]
+We want to show that \(h\) is absolutely continuous on \([a,b]\).
+\\
+\\
+Let \(\varepsilon>0\). If \(\alpha=\beta=0\), then \(h=0\), so \(h\) is constant and therefore absolutely continuous.
+\\
+\\
+Now assume that
+\[
+|\alpha|+|\beta|>0.
+\]
+Since \(f\) is absolutely continuous on \([a,b]\), there exists \(\delta_f>0\) such that for every finite pairwise disjoint collection of open intervals
+\[
+\{(a_k,b_k)\}_{k=1}^{n}
+\]
+in \((a,b)\), if
+\[
+\sum_{k=1}^{n}(b_k-a_k)<\delta_f,
+\]
+then
+\[
+\sum_{k=1}^{n}|f(b_k)-f(a_k)|
+<
+\frac{\varepsilon}{2(|\alpha|+|\beta|)}.
+\]
+Similarly, since \(g\) is absolutely continuous on \([a,b]\), there exists \(\delta_g>0\) such that if
+\[
+\sum_{k=1}^{n}(b_k-a_k)<\delta_g,
+\]
+then
+\[
+\sum_{k=1}^{n}|g(b_k)-g(a_k)|
+<
+\frac{\varepsilon}{2(|\alpha|+|\beta|)}.
+\]
+Let
+\[
+\delta=\min\{\delta_f,\delta_g\}.
+\]
+Now let \(\{(a_k,b_k)\}_{k=1}^{n}\) be any finite pairwise disjoint collection of open intervals in \((a,b)\) such that
+\[
+\sum_{k=1}^{n}(b_k-a_k)<\delta.
+\]
+Then
+\[
+\sum_{k=1}^{n}|h(b_k)-h(a_k)|
+=
+\sum_{k=1}^{n}
+|(\alpha f+\beta g)(b_k)-(\alpha f+\beta g)(a_k)|.
+\]
+Using the definition of \(h\), we get
+\[
+\sum_{k=1}^{n}|h(b_k)-h(a_k)|
+=
+\sum_{k=1}^{n}
+|\alpha f(b_k)+\beta g(b_k)-\alpha f(a_k)-\beta g(a_k)|.
+\]
+Thus
+\[
+\sum_{k=1}^{n}|h(b_k)-h(a_k)|
+=
+\sum_{k=1}^{n}
+|\alpha(f(b_k)-f(a_k))+\beta(g(b_k)-g(a_k))|.
+\]
+By the triangle inequality,
+\[
+\sum_{k=1}^{n}|h(b_k)-h(a_k)|
+\leq
+\sum_{k=1}^{n}
+\left(
+|\alpha|\,|f(b_k)-f(a_k)|
++
+|\beta|\,|g(b_k)-g(a_k)|
+\right).
+\]
+Therefore,
+\[
+\sum_{k=1}^{n}|h(b_k)-h(a_k)|
+\leq
+|\alpha|
+\sum_{k=1}^{n}|f(b_k)-f(a_k)|
++
+|\beta|
+\sum_{k=1}^{n}|g(b_k)-g(a_k)|.
+\]
+Using the choices of \(\delta_f\) and \(\delta_g\), we obtain
+\[
+\sum_{k=1}^{n}|h(b_k)-h(a_k)|
+<
+|\alpha|\frac{\varepsilon}{2(|\alpha|+|\beta|)}
++
+|\beta|\frac{\varepsilon}{2(|\alpha|+|\beta|)}.
+\]
+Hence
+\[
+\sum_{k=1}^{n}|h(b_k)-h(a_k)|
+<
+\frac{|\alpha|+|\beta|}{2(|\alpha|+|\beta|)}\varepsilon
+=
+\frac{\varepsilon}{2}
+<
+\varepsilon.
+\]
+Therefore, \(h=\alpha f+\beta g\) is absolutely continuous on \([a,b]\).
+
+\newpage
+\subsection*{Problem 3}
+Let \(f\) be Lipschitz on \(\mathbb{R}\), and let \(g\) be absolutely continuous on \([a,b]\). Show that the composition
+\[
+f\circ g
+\]
+is absolutely continuous on \([a,b]\).
+\subsection*{Proof}
+Since \(f\) is Lipschitz on \(\mathbb{R}\), there exists a constant \(C\geq 0\) such that
+\[
+|f(x)-f(y)|\leq C|x-y|
+\]
+for all \(x,y\in\mathbb{R}\).
+\\
+\\
+Let
+\[
+h=f\circ g.
+\]
+We want to show that \(h\) is absolutely continuous on \([a,b]\).
+\\
+\\
+Let \(\varepsilon>0\). If \(C=0\), then
+\[
+|f(x)-f(y)|=0
+\]
+for all \(x,y\in\mathbb{R}\), so \(f\) is constant. Hence \(h=f\circ g\) is also constant, and therefore \(h\) is absolutely continuous.
+\\
+\\
+Now assume that \(C>0\). Since \(g\) is absolutely continuous on \([a,b]\), there exists \(\delta>0\) such that for every finite pairwise disjoint collection of open intervals
+\[
+\{(a_k,b_k)\}_{k=1}^{n}
+\]
+in \((a,b)\), if
+\[
+\sum_{k=1}^{n}(b_k-a_k)<\delta,
+\]
+then
+\[
+\sum_{k=1}^{n}|g(b_k)-g(a_k)|
+<
+\frac{\varepsilon}{C}.
+\]
+Now let \(\{(a_k,b_k)\}_{k=1}^{n}\) be a finite pairwise disjoint collection of open intervals in \((a,b)\) such that
+\[
+\sum_{k=1}^{n}(b_k-a_k)<\delta.
+\]
+Then
+\[
+\sum_{k=1}^{n}|h(b_k)-h(a_k)|
+=
+\sum_{k=1}^{n}|(f\circ g)(b_k)-(f\circ g)(a_k)|.
+\]
+By the definition of composition,
+\[
+\sum_{k=1}^{n}|h(b_k)-h(a_k)|
+=
+\sum_{k=1}^{n}|f(g(b_k))-f(g(a_k))|.
+\]
+Using the Lipschitz condition for \(f\), we get
+\[
+\sum_{k=1}^{n}|h(b_k)-h(a_k)|
+\leq
+\sum_{k=1}^{n}C|g(b_k)-g(a_k)|.
+\]
+Thus
+\[
+\sum_{k=1}^{n}|h(b_k)-h(a_k)|
+\leq
+C\sum_{k=1}^{n}|g(b_k)-g(a_k)|.
+\]
+By the choice of \(\delta\),
+\[
+\sum_{k=1}^{n}|h(b_k)-h(a_k)|
+<
+C\cdot \frac{\varepsilon}{C}
+=
+\varepsilon.
+\]
+Therefore, \(h=f\circ g\) is absolutely continuous on \([a,b]\). Hence
+\[
+f\circ g
+\]
+is absolutely continuous on \([a,b]\).
+
+\end{document}

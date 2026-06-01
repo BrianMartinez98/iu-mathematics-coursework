@@ -1,0 +1,103 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+\title{HW5}
+\author{Brian Martínez}
+\date{Sep 2025}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Let \( > \) be a monomial order on \( k[x_1, \ldots, x_n] \). Let \( f \in k[x_1, \ldots, x_n] \) and let \( m \) be a monomial. Show that \( \text{LT}(m \cdot f) = m \cdot \text{LT}(f) \).
+\subsection*{Proof}
+Let \( f = \sum_{\alpha} a_\alpha x^\alpha \) be a polynomial in \( k[x_1, \ldots, x_n] \), where \( a_\alpha \in k \) and \( x^\alpha \) is a monomial. By \textbf{Definition 2.2-7}, the leading term of f \( \text{LT}(f) = a_\beta x^\beta \), where \( x^\beta > x^\alpha \) for all \( \alpha \neq \beta \) with \( a_\alpha \neq 0 \).
+\\
+\\
+Consider the product of \( f \) with a monomial \( m = x^\gamma \):
+\[
+m \cdot f = x^\gamma \cdot \sum_{\alpha} a_\alpha x^\alpha = \sum_{\alpha} a_\alpha x^{\gamma + \alpha}
+\]
+The leading term of \( m \cdot f \) is the term with the highest monomial according to the monomial order \( > \). By \textbf{Definition 2.2-1, property 2}, since \( x^\beta \) is the highest monomial in \( f \), and the monomial order is compatible with multiplication, we have:
+\[
+x^\gamma \cdot x^\beta > x^\gamma \cdot x^\alpha \quad \text{for all } \alpha \neq \beta
+\]
+This is because \( x^\beta > x^\alpha \) implies \( x^\gamma \cdot x^\beta > x^\gamma \cdot x^\alpha \).
+\\
+\\
+The coefficient of \( x^{\gamma + \beta} \) in \( m \cdot f \) is \( a_\beta \), which is the same as the leading coefficient of \( f \).
+\\
+\\
+Therefore, the leading term of \( m \cdot f \) is \( a_\beta x^{\gamma + \beta} \), which is exactly \( m \cdot \text{LT}(f) \).
+\[
+\text{LT}(m \cdot f) = m \cdot \text{LT}(f)
+\]
+We have shown that when multiplying a polynomial \( f \) by a monomial \( m \), the leading term of the product is the product of the monomial \( m \) and the leading term of \( f \). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2}
+Let \( > \) be a monomial order on \( k[x_1, \ldots, x_n] \). Let \( f, g \in k[x_1, \ldots, x_n] \). Is \( \text{LT}(f \cdot g) \) necessarily the same as \( \text{LT}(f) \cdot \text{LT}(g) \)?
+\subsection*{Proof}
+Let \( f = \sum_{\alpha} a_\alpha x^\alpha \) and \( g = \sum_{\beta} b_\beta x^\beta \), where \( a_\alpha, b_\beta \in k \) and \( x^\alpha, x^\beta \) are monomials. By \textbf{Definition 2.2-7}, the leading terms are \( \text{LT}(f) = a_\gamma x^\gamma \) and \( \text{LT}(g) = b_\delta x^\delta \).
+\\
+\\
+The product of \( f \) and \( g \) is:
+\[
+f \cdot g = \left( \sum_{\alpha} a_\alpha x^\alpha \right) \left( \sum_{\beta} b_\beta x^\beta \right) = \sum_{\alpha, \beta} a_\alpha b_\beta x^{\alpha + \beta}
+\]
+The leading term of \( f \cdot g \) is the term with the highest monomial according to the monomial order \( > \). We need to show that this term is \( a_\gamma b_\delta x^{\gamma + \delta} \).
+\\
+\\
+Consider any term \( a_\alpha b_\beta x^{\alpha + \beta} \) in the product \( f \cdot g \). Since \( x^\gamma > x^\alpha \) for all \( \alpha \neq \gamma \) and \( x^\delta > x^\beta \) for all \( \beta \neq \delta \), it follows from \textbf{Definition 2.2-1, property 2} that
+\[
+x^{\gamma + \delta} > x^{\alpha + \delta} \quad \text{and} \quad x^{\gamma + \delta} > x^{\gamma + \beta}
+\]
+Since the monomial order is a well-order, \( x^{\gamma + \delta} \) is greater than any other monomial \( x^{\alpha + \beta} \) in the product \( f \cdot g \). Therefore, the leading term of \( f \cdot g \) is \( a_\gamma b_\delta x^{\gamma + \delta} \), which is exactly \( \text{LT}(f) \cdot \text{LT}(g) \).
+\\
+\\
+The leading term of the product of two polynomials is indeed equal to the product of their leading terms. Therefore, \( \text{LT}(f \cdot g) = \text{LT}(f) \cdot \text{LT}(g) \). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3}
+Let \( > \) be a monomial order on \( k[x_1, \ldots, x_n] \). If \( f_i, g_i \in k[x_1, \ldots, x_n] \), \( 1 \leq i \leq s \), is \( \text{LM}\left(\sum_{i=1}^{s} f_i g_i\right) \) necessarily equal to \( \text{LM}(f_i) \cdot \text{LM}(g_i) \) for some \( i \)?
+\subsection*{Proof}
+The statement is \textbf{false in general}. We provide a counterexample.
+\\
+\\
+Work in \( k[x,y] \) with lexicographic order where \( x > y \). Let
+\[
+f_1 = x + y, \quad g_1 = y, \qquad f_2 = -x, \quad g_2 = y.
+\]
+We compute the leading monomials using \textbf{Definition 2.2-7}
+\[
+\text{LM}(f_1) = x, \quad \text{LM}(g_1) = y, \quad 
+\text{LM}(f_2) = x, \quad \text{LM}(g_2) = y.
+\]
+Hence, for both \( i = 1,2 \),
+\[
+\text{LM}(f_i)\cdot \text{LM}(g_i) = xy.
+\]
+Now compute the sum:
+\[
+f_1 g_1 + f_2 g_2 = (x+y)y + (-x)y = xy + y^2 - xy = y^2.
+\]
+Thus
+\[
+\text{LM}\!\left(f_1 g_1 + f_2 g_2\right) = y^2.
+\]
+This is not equal to \( xy \), which is the value of \( \text{LM}(f_i)\text{LM}(g_i) \) for \( i=1,2 \).
+\\
+\\
+Therefore, it is not necessarily true that
+\[
+\text{LM}\!\left(\sum_{i=1}^s f_i g_i\right) = \text{LM}(f_i)\cdot \text{LM}(g_i)
+\quad \text{for some } i. \blacksquare
+\]
+
+\end{document}

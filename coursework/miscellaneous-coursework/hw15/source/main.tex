@@ -1,0 +1,174 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{mathabx}
+
+\title{HW15}
+\author{Brian Martínez}
+\date{December 2023}
+
+\begin{document}
+
+\maketitle
+
+\section{\textit{Section 5.2}}
+\subsection*{Problem 3. d}
+Prove that the following sets are denumerable
+\\
+\\
+\(S = \{n : n \in \mathbb{N}\) and \(n > 6\}\)
+\subsection*{Proof:}
+Consider the function \(f : \mathbb{N} \rightarrow S\), where \(f(n) = n + 6\). 
+\\
+\\
+In order to prove that \(f\) is one-to-one, consider \(f(x) = f(y)\)  
+\\
+\\
+\(x + 6 = y + 6\)
+\\
+\\
+\(x = y\), hence, \(f\) is one-to-one.
+\\
+\\
+Now, consider \(y \in S\), then \(f(x) = y\)
+\\
+\\
+\(x + 6 = y\)
+\\
+\\
+\(x = y - 6\)
+\\
+\\
+Then \(f(x) = x + 6 = y - 6 + 6 = y\). Thus, \(f\) is onto.
+\\
+\\
+Since \(f\) is a one-to-one correspondence, \(S \approx \mathbb{N}\). Therefore, \(S\) cardinality is \(\aleph_0\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 5. f}
+State whether each of the following is true or false (justify your claim)
+\\
+\\
+If a set A is not denumerable, then A is uncountable.
+\subsection*{Proof:}
+It is false.
+\\
+\\
+By definition, a set \(S\) is countable if \(S\) is denumerable or finite.
+\\
+\\
+Therefore, a set \(A\) could not be denumerable but it can be finite. In that case, it is countable. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 7. d}
+Determine whether the cardinal number of the set \(S = \{2^x : x \in \mathbb{N}\}\) is \(\aleph_0\) or \(\textbf{c}\)? Justify your claim.
+\subsection*{Proof:}
+Consider \(f : \mathbb{N} \rightarrow S\), where \(f(n) = 2^n\).
+\\
+\\
+First, \(f(x) = f(y)\)
+\\
+\\
+\(2^x = 2^y\)
+\\
+\\
+Taking \(log_2\) on both sides, \(x = y\). Therefore, \(f\) is one-to-one.
+\\
+\\
+Now, consider \(x = log_2(y)\), then \(f(x) = 2^x = 2^{log_2(y)} = y\). Thus, \(f\) is onto.
+\\
+\\
+Since \(f\) is a one-to-one correspondence, \(S \approx \mathbb{N}\). Therefore, \(S\) cardinality is \(\aleph_0\). \(\blacksquare\)
+
+\newpage
+\section{\textit{Section 5.3}}
+\subsection*{Problem 2}
+Use the counting process similar to that described in the discussion of Theorem 5.3.1 to show that \(\{\frac{2^x}{3^y} : x, y \in \mathbb{N}\}\) is denumerable.
+\subsection*{Proof:}
+We are going to use a grid in order to represent all the possible representations of the numbers from \(S = \{\frac{2^x}{3^y} : x, y \in \mathbb{N}\}\). Then we are going to relate each number with a natural number using the Cantor's diagonal Argument. 
+
+\[
+\begin{array}{cccccccc}
+& 1 & 2 & 3 & 4 & 5 & 6 & \ldots \\
+1 & 2/3 & 4/3 & 8/3 & 16/3 & 32/3 & 64/3 & \ldots \\
+2 & 2/9 & 4/9 & 8/9 & 16/9 & 32/9 & 64/9 & \ldots \\
+3 & 2/27 & 4/27 & 8/27 & 16/27 & 32/27 & 64/27 & \ldots \\
+4 & 2/81 & 4/81 & 8/81 & 16/81 & 32/81 & 64/81 & \ldots \\
+5 & 2/243 & 4/243 & 8/243 & 16/243 & 32/243 & 64/243 & \ldots \\
+6 & 2/729 & 4/729 & 8/729 & 16/729 & 32/729 & 64/729 & \ldots \\
+\vdots & \vdots & \vdots & \vdots & \vdots & \vdots & \vdots & 
+\end{array}
+\]
+With the first diagonal, we get \(f(1) = \frac{2}{3}\).
+\\
+\\
+In the second diagonal, \(f(2) = \frac{4}{3}\) and \(f(3) = \frac{2}{9}\).
+\\
+\\
+For the third diagonal, \(f(4) = \frac{8}{3}\)
+\\
+\\
+\(f(5) = \frac{4}{9}\)
+\\
+\\
+\(f(6) = \frac{2}{27}\) 
+\\
+\\
+For the fourth diagonal, \(f(7) = \frac{16}{3}\)
+\\
+\\
+\(f(8) = \frac{8}{9}\)
+\\
+\\
+\(f(9) = \frac{4}{27}\)
+\\
+\\
+\(f(10) = \frac{2}{81}\)
+\\
+\\
+Firth diagonal, \(f(11) = \frac{32}{3}\) and so on...
+\\
+\\
+Therefore, we can relate the representation of each rational number from \(S\) to a natural number. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3}
+Prove Theorem 5.3.5: If \(A\) is denumerable and \(B\) is finite then \(A \cup B\) is denumerable, by induction on the number of elements in B.
+\subsection*{Proof:}
+Consider the base case \(B = \emptyset\).
+\\
+\\
+then, \(A \cup \emptyset = A\). Hence,  \(A \cup B\) is denumerable.
+\\
+\\
+Now, assume that \(A \cup B\) is denumerable for \(\overline{B} = n\).
+\\
+\\
+Contemplate the case \(\overline{B} = n + 1\), where \(x \in B\). 
+\\
+\\
+Now, consider \(B' = B - {x}\) and \(A \cup B'\). Using our inductive step, \(A \cup B'\) is denumerable and by theorem 5.3.4
+\\
+\\
+\(A \cup B = A \cup B' \cup {x}\) is denumerable. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 9. e}
+Use the theorems of Section 5.3 to prove that
+\(\bigcup_{n \in \mathbb{N}} (\mathbb{Q} \cap (n, n + 1))\) is denumerable.
+\subsection*{Proof:}
+First, by theorem 5.3.7 \(\mathbb{Q}\) is denumerable.
+\\
+\\
+Now, note that there is a infinite rational numbers in the set \((n, n + 1)\). By theorem 5.3.2, since \((\mathbb{Q} \cap (n, n + 1))\) is a subset of \(\mathbb{Q}\), \((\mathbb{Q} \cap (n, n + 1))\) is countable and infinite, and therefore, denumerable.
+\\
+\\
+Finally, by theorem 5.3.9, the union of countable sets, is a countable set and a denumerable family of sets, is countable and, by definition, denumerable.
+\\
+\\
+Therefore, \(\bigcup_{n \in \mathbb{N}} (\mathbb{Q} \cap (n, n + 1))\) is denumerable. \(\blacksquare\)
+
+\end{document}

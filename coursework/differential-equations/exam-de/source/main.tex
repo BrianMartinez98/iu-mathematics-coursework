@@ -1,0 +1,139 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+\title{MIDTERM-File Uploading Problems}
+\author{Brian Martínez}
+\date{April 2025}
+
+\begin{document}
+
+\maketitle
+\textbf{Instruction: There are three problems in this file. You MUST show your work to get your answer. Note that ”NO WORK, NO SCORE”. If you complete your solution in the file, please upload your file through Canvas Midterm exam}
+\\
+\\
+Q1. (5 pts) A tank contains 200 gal of liquid. Initially, the tank contains pure water. At time t = 0, brine containing 3 lb/gal of salt begins to pour into the tank at a rate of 2 gal/min, and the well-stirred mixture is allowed to drain away at the same rate. How many minutes must elapse before there are 100 lb of salt in the tank?
+\subsection*{\textbf{Solution}}
+Let $S(t)$ be the amount of salt in the tank at time $t$.
+\\
+\\
+The volume in the tank stays constant at 200 gallons.
+\begin{itemize}
+  \item Salt enters at a rate of $2 \cdot 3 = 6$ lb/min.
+  \item Salt leaves at a rate of $\dfrac{S(t)}{200} \cdot 2 = \dfrac{S(t)}{100}$ lb/min.
+\end{itemize}
+So the differential equation is
+\[
+\frac{dS}{dt} = 6 - \frac{S}{100}
+\]
+This is a linear first-order ODE:
+\[
+\frac{dS}{dt} + \frac{1}{100}S = 6
+\]
+Now, we are going to find an integrating factor
+\[
+\mu(t) = e^{\int \frac{1}{100} dt} = e^{t/100}
+\]
+Multiply the equation by $\mu(t)$
+\[
+e^{t/100} \frac{dS}{dt} + \frac{1}{100} e^{t/100} S = 6 e^{t/100}
+\]
+Recognize the left side as a product derivative
+\[
+\frac{d}{dt}\left(e^{t/100} S\right) = 6 e^{t/100}
+\]
+Integrate both sides
+\[
+e^{t/100} S = \int 6 e^{t/100} dt = 600 e^{t/100} + C
+\]
+\[
+\Rightarrow S(t) = 600 + C e^{-t/100}
+\]
+Apply initial condition $S(0) = 0$
+\[
+0 = 600 + C \cdot 1 \Rightarrow C = -600
+\]
+\[
+\Rightarrow S(t) = 600 - 600 e^{-t/100}
+\]
+Finally,
+\[
+100 = 600 - 600 e^{-t/100}
+\Rightarrow 600 e^{-t/100} = 500
+\Rightarrow e^{-t/100} = \frac{5}{6}
+\Rightarrow -\frac{t}{100} = \ln\left(\frac{5}{6}\right)
+\Rightarrow t = -100 \ln\left(\frac{5}{6}\right)
+\]
+And we have
+\[
+\boxed{t = -100 \ln\left(\frac{5}{6}\right) \approx 18.2 \ \text{minutes}}
+\]
+
+\newpage
+Q2. (4 pts) Solve the following initial value problem
+\\
+\\
+\[\frac{1}{4}y'' - y' + y = 0\]
+\subsection*{\textbf{Solution}}
+\[
+\frac{1}{4}y'' - y' + y = 0, \quad y(0) = 1, \quad y'(0) = 2
+\]
+Multiply both sides by 4 to eliminate the fraction
+\[
+y'' - 4y' + 4y = 0
+\]
+Write the characteristic equation
+\[
+r^2 - 4r + 4 = 0
+\]
+Solve the characteristic equation
+\[
+\frac{4 \pm \sqrt{16 - 4(4)}}{2} = \frac{4 \pm \sqrt{0}}{2} = \frac{4}{2} = 2
+\]
+Thus,
+\[
+r^2 - 4r + 4 = (r - 2)^2 = 0 \quad \Rightarrow \quad r = 2 \text{ (repeated root)}
+\]
+Therefore, the general solution is
+\[
+y(t) = (C_1 + C_2 t)e^{2t}
+\]
+Apply initial condition \( y(0) = 1 \)
+\[
+y(0) = (C_1 + C_2 \cdot 0)e^{0} = C_1 = 1
+\]
+\[
+\Rightarrow C_1 = 1
+\]
+Compute the derivative
+\[
+y(t) = (1 + C_2 t)e^{2t}
+\]
+Using the product rule
+\[
+y'(t) = \frac{d}{dt}[(1 + C_2 t)e^{2t}]
+= \frac{d}{dt}(1 + C_2 t) \cdot e^{2t} + (1 + C_2 t) \cdot \frac{d}{dt}(e^{2t})
+\]
+\[
+= C_2 e^{2t} + (1 + C_2 t) \cdot 2e^{2t}
+\]
+\[
+= C_2 e^{2t} + 2(1 + C_2 t)e^{2t}
+\]
+\[
+= \left(C_2 + 2 + 2C_2 t\right)e^{2t}
+\]
+Apply initial condition \( y'(0) = 2 \)
+\[
+y'(0) = (C_2 + 2)e^0 = C_2 + 2 = 2 \quad \Rightarrow \quad C_2 = 0
+\]
+Therefore
+\[
+\boxed{y(t) = e^{2t}}
+\]
+
+\end{document}

@@ -1,0 +1,102 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{HW1}
+\author{Brian Martínez}
+\date{January 2026}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Let \(P\) and \(Q\) be any propositions. Prove that \(\sim (P \lor Q)\) and
+\(\sim P \land \sim Q\) are equivalent.
+\subsection*{Solution}
+We prove the equivalence of \(\sim (P \lor Q)\) and \(\sim P \land \sim Q\)
+by using a truth table.
+\\
+\\
+This proof uses the definitions of negation, disjunction, and conjunction,
+as well as the definition of logical equivalence of propositions via truth
+tables (Page 2, 3 and 4 of the pdf, Review of logic).
+
+\begin{center}
+\begin{tabular}{c c c c c}
+\(P\) & \(Q\) & \(P \lor Q\) & \(\sim (P \lor Q)\) & \(\sim P \land \sim Q\) \\
+\hline
+T & T & T & F & F \\
+T & F & T & F & F \\
+F & T & T & F & F \\
+F & F & F & T & T \\
+\end{tabular}
+\end{center}
+
+Since the columns corresponding to \(\sim (P \lor Q)\) and
+\(\sim P \land \sim Q\) have the same truth values in every possible case,
+the two propositions are logically equivalent. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2}
+Prove the following DeMorgan's law: if \(X\) is a set and
+\(\{A_i : i \in I\}\) is a family of sets, then
+\(X - ( \bigcup_{i \in I} A_i ) = \bigcap_{i \in I} (X - A_i).\)
+\subsection*{Solution}
+We prove the equality
+\[
+X - \left( \bigcup_{i \in I} A_i \right) = \bigcap_{i \in I} (X - A_i)
+\]
+by showing that an arbitrary element belongs to the left-hand side exactly when it belongs to the right-hand side.
+\\
+\\
+Let \(x \in X - \bigcup_{i \in I} A_i\). By the definition of set difference (Page 18 of the pdf), \(x \in X\) and \(x \notin \bigcup_{i \in I} A_i\). 
+\\
+\\
+Since \(x \notin \bigcup_{i \in I} A_i\), it follows that for every \(i \in I\), \(x \notin A_i\). Therefore, for each \(i \in I\), \(x \in X - A_i\). By the definition of intersection (Page 17 of the pdf), \(x \in \bigcap_{i \in I} (X - A_i)\).
+\\
+\\
+Conversely, let \(x \in \bigcap_{i \in I} (X - A_i)\). Then for every \(i \in I\), \(x \in X - A_i\). By the definition of set difference (Page 18 of the pdf), \(x \in X\) and \(x \notin A_i\) for every \(i \in I\). This implies that \(x \notin \bigcup_{i \in I} A_i\), so \(x \in X - \bigcup_{i \in I} A_i\).
+\\
+\\
+Hence, we conclude that
+\[
+X - \left( \bigcup_{i \in I} A_i \right) = \bigcap_{i \in I} (X - A_i). \blacksquare
+\]
+
+\newpage
+\subsection*{Problem 3}
+Let \(f : X \to Y\) be a function, let \(C\) and \(D\) be subsets of \(Y\).
+Prove that
+\(f^{-1}(C \cup D) = f^{-1}(C) \cup f^{-1}(D).\)
+\subsection*{Solution}
+Let \(f : X \to Y\) be a function and let \(C\) and \(D\) be subsets of \(Y\).
+Define the index set \(J = \{1, 2\}\) and the family \(\{B_j\}_{j \in J}\) of
+subsets of \(Y\) by
+\[
+B_1 = C \quad \text{and} \quad B_2 = D.
+\]
+Then
+\(
+\bigcup_{j \in J} B_j = C \cup D.
+\)
+
+By Theorem 1.3.1,
+\[
+f^{-1}\left( \bigcup_{j \in J} B_j \right)
+= \bigcup_{j \in J} f^{-1}(B_j).
+\]
+
+Substituting the definitions of \(B_1\) and \(B_2\), we obtain
+\[
+f^{-1}(C \cup D) = f^{-1}(C) \cup f^{-1}(D). \blacksquare
+\]
+
+\end{document}

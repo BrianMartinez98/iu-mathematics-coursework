@@ -1,0 +1,150 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{mathrsfs}
+
+\title{HW12}
+\author{Brian Martínez}
+\date{April 2025}
+
+\begin{document}
+
+\maketitle
+
+\section{Section 6.4}
+
+\subsection*{Problem 6.4.4}
+Find a Taylor polynomial that approximates $e^x$ to within $0.2$ on the interval $[-2, 2]$.
+\subsection*{Proof}
+For \(n = 6\), the 6th-degree Taylor polynomial is
+\[
+P_6(x) = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \frac{x^4}{4!} + \frac{x^5}{5!} + \frac{x^6}{6!}
+\]
+Explicitly, this becomes
+\[
+P_6(x) = 1 + x + \frac{x^2}{2} + \frac{x^3}{6} + \frac{x^4}{24} + \frac{x^5}{120} + \frac{x^6}{720}
+\]
+The remainder term is given by
+\[
+|R_n(x)| \leq \frac{M |x|^{n+1}}{(n+1)!}
+\]
+For \(e^x\), all derivatives are \(e^x\), and the maximum value of \(e^x\) on the interval \([-2, 2]\) occurs at \(x = 2\), so \(M = e^2 \approx 7.389\). Thus, the remainder is
+\[
+|R_n(x)| \leq \frac{7.389 \cdot |x|^{n+1}}{(n+1)!}
+\]
+We want this remainder to be less than 0.2 for all \( x \in [-2, 2] \), so we require
+\[
+\frac{7.389 \cdot 2^{n+1}}{(n+1)!} < 0.2
+\]
+Testing for different values of \(n\)
+\\
+\\
+For \(n = 3\)
+\[
+\frac{7.389 \cdot 2^4}{4!} = \frac{7.389 \cdot 16}{24} \approx 4.93 \quad (\text{greater than } 0.2)
+\]
+For \(n = 4\)
+\[
+\frac{7.389 \cdot 2^5}{5!} = \frac{7.389 \cdot 32}{120} \approx 1.97 \quad (\text{greater than } 0.2)
+\]
+For \(n = 5\)
+\[
+\frac{7.389 \cdot 2^6}{6!} = \frac{7.389 \cdot 64}{720} \approx 0.656 \quad (\text{greater than } 0.2)
+\]
+For \(n = 6\)
+\[
+\frac{7.389 \cdot 2^7}{7!} = \frac{7.389 \cdot 128}{5040} \approx 0.188 \quad (\text{satisfies the condition})
+\]
+Thus, the 6th-degree Taylor polynomial \(P_6(x)\) is the best approximation for \(e^x\) to within 0.2 on the interval \([-2, 2]\).
+
+\newpage
+\subsection*{Problem 6.4.6}
+Show that if \(x \in [0, 1]\), then \(x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} \leq ln (1 + x) \leq x - \frac{x^2}{2} + \frac{x^3}{3}\).
+\subsection*{Proof}
+The Taylor series expansion of \(\ln(1 + x)\) about \(x = 0\) is given by
+\[
+\ln(1 + x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} + \cdots
+\]
+Thus, the Taylor polynomial of degree 3 is
+\[
+P_3(x) = x - \frac{x^2}{2} + \frac{x^3}{3}
+\]
+And the Taylor polynomial of degree 4 is
+\[
+P_4(x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4}
+\]
+We need to show that
+\[
+P_4(x) \leq \ln(1 + x) \leq P_3(x) \quad \text{for } x \in [0, 1].
+\]
+The remainder after 3 terms is
+\[
+R_3(x) = \ln(1 + x) - P_3(x) = \ln(1 + x) - \left( x - \frac{x^2}{2} + \frac{x^3}{3} \right)
+\]
+Using the Lagrange form for the remainder
+\[
+R_3(x) = \frac{f^{(4)}(c)}{4!} x^4
+\]
+The 4th derivative of \( \ln(1 + x) \) is
+\[
+f^{(4)}(x) = \frac{-6}{(1 + x)^5}
+\]
+Thus, we have
+\[
+R_3(x) = \frac{-6}{4! (1 + c)^5} x^4
+\]
+Since \( c \in [0, x] \), we know that \( (1 + c)^5 \geq (1 + x)^5 \), so
+\[
+R_3(x) \leq \frac{-6}{4! (1 + x)^5} x^4
+\]
+For \( x \in [0, 1] \), this remainder is negative for \( x > 0 \), meaning
+\[
+\ln(1 + x) < P_3(x) \quad \text{for } x \in (0, 1]
+\]
+Thus, we have
+\[
+\ln(1 + x) \leq P_3(x)
+\]
+The remainder after 4 terms is
+\[
+R_4(x) = \ln(1 + x) - P_4(x) = \ln(1 + x) - \left( x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} \right)
+\]
+Using the Lagrange form for the remainder again
+\[
+R_4(x) = \frac{f^{(5)}(c)}{5!} x^5
+\]
+The 5th derivative of \( \ln(1 + x) \) is:
+\[
+f^{(5)}(x) = \frac{120}{(1 + x)^6}
+\]
+Thus, we have
+\[
+R_4(x) = \frac{120}{5! (1 + c)^6} x^5
+\]
+Since \( (1 + c)^6 \geq (1 + x)^6 \), we get
+\[
+R_4(x) \geq \frac{120}{5! (1 + x)^6} x^5
+\]
+For \( x \in [0, 1] \), this remainder is positive for \( x > 0 \), meaning
+\[
+\ln(1 + x) > P_4(x) \quad \text{for } x \in (0, 1]
+\]
+Thus, we have
+\[
+\ln(1 + x) \geq P_4(x)
+\]
+We have shown that for \( x \in [0, 1] \)
+\[
+P_4(x) \leq \ln(1 + x) \leq P_3(x)
+\]
+which proves
+\[
+x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} \leq \ln(1 + x) \leq x - \frac{x^2}{2} + \frac{x^3}{3}
+\]
+
+
+\end{document}

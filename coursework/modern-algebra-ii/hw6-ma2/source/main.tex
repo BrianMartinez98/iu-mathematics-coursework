@@ -1,0 +1,186 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+\title{HW6 First Draft}
+\author{Brian Martínez}
+\date{Feb 2025}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1}
+Factor \(4x^2 - 4x + 8\) into a product of irreducibles in the integral domain \(\mathbb{Z}_{11}[x]\).
+\subsection*{Proof:}
+First, reduce the coefficients modulo 11
+\[
+4x^2 - 4x + 8 \equiv 4x^2 + 7x + 8 \pmod{11}.
+\]
+The discriminant \( \Delta \) of the quadratic \( 4x^2 + 7x + 8 \) is
+\[
+\Delta = 7^2 - 4(4)(8) = 49 - 128 = -79 \equiv 3 \pmod{11}.
+\]
+Since \( 3 \) is a quadratic residue modulo 11, the polynomial is reducible.
+\\
+\\
+Using the quadratic formula, we find the roots
+\[
+x = \frac{-7 \pm \sqrt{3}}{8}.
+\]
+Since \( \sqrt{3} \equiv 5 \pmod{11} \), we substitute and find the roots
+\[
+x = \frac{-7 \pm 5}{8} \equiv \frac{9}{8} \equiv 8 \pmod{11}.
+\]
+Thus, the factorization is
+\[
+4x^2 + 7x + 8 \equiv (x - 8)^2 \pmod{11}. 
+\]
+\(\blacksquare\)
+
+\newpage
+\subsection*{Problem 2}
+Express \(2x^2 - 6x + 6\) into the product of its content and a primitive polynomial in \(\mathbb{Z}[x]\).
+\subsection*{Proof:}
+To express \( 2x^2 - 6x + 6 \) as the product of its content and a primitive polynomial in \( \mathbb{Z}[x] \), follow these steps
+\\
+\\
+The content of a polynomial is the greatest common divisor (GCD) of its coefficients. The coefficients of the polynomial \( 2x^2 - 6x + 6 \) are 2, -6, and 6. The GCD of these numbers is:
+\[
+\gcd(2, -6, 6) = 2
+\]
+Now, factor out the content (which is 2) from the polynomial:
+\[
+2x^2 - 6x + 6 = 2(x^2 - 3x + 3)
+\]
+A polynomial is called \textit{primitive} if its coefficients are coprime (i.e., their GCD is 1). The remaining polynomial after factoring out the 2 is \( x^2 - 3x + 3 \), and the coefficients of this polynomial are 1, -3, and 3. The GCD of these coefficients is:
+\[
+\gcd(1, -3, 3) = 1
+\]
+Since the GCD of the coefficients is 1, the polynomial \( x^2 - 3x + 3 \) is primitive.
+\\
+\\
+Thus, we can express \( 2x^2 - 6x + 6 \) as the product of its content and a primitive polynomial
+\[
+2x^2 - 6x + 6 = 2(x^2 - 3x + 3)
+\]
+\(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3}
+Prove that if \(p\) is an irreducible in a UFD, then \(p\) is a prime.
+\subsection*{Proof:}
+Let $R$ be a UFD, and let $p \in R$ be an irreducible element.
+\\
+\\
+Since $R$ is a UFD, every nonzero element of $R$ can be factored uniquely into irreducible elements (up to associates and order).
+Suppose $p \mid ab$, meaning there exists some $c \in R$ such that
+    \[
+        ab = pc.
+    \]
+Factorize $a$, $b$, and $c$ into irreducible elements:
+    \[
+        a = p_1 p_2 \dots p_m, \quad b = q_1 q_2 \dots q_n, \quad c = r_1 r_2 \dots r_k.
+    \]
+Substituting these factorizations into $ab = pc$, we get:
+    \[
+        (p_1 p_2 \dots p_m)(q_1 q_2 \dots q_n) = p (r_1 r_2 \dots r_k).
+    \]
+Since factorization into irreducibles is unique in a UFD, the irreducible element $p$ must appear among the factors on the left-hand side.
+Because $p$ is irreducible, it must be associate to one of the $p_i$ or $q_j$, meaning that $p \mid a$ or $p \mid b$.
+
+Thus, $p$ is a prime element in $R$. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 4}
+Determine whether the function $\mathcal{V}$ for $\mathbb{Q}$ given by $\mathcal{V}(a) = a^2$ for nonzero $a \in \mathbb{Q}$ is a Euclidean norm.
+\subsection*{Proof:}
+Suppose that $a \in \mathbb{Q}$.
+\\
+\\
+Then, $\mathcal{a} = a^2$
+\\
+\\
+Thus, if $a = bq + r$ for some $r, q \in \mathbb{Q}$ with $r < b$, we have that
+
+\[\mathcal{v}(r) = r^2 < b^2 = v(b)\]
+
+Therefore, this function satisfies first condition.
+\\
+\\
+On the other hand, $v(a) = a^2 \leq a^2b^2 = v(ab)$ is not always true.
+\\
+\\
+For example, consider $b = \frac{1}{2}$. Then, we have
+
+\[v(a) = a^2 \geq \frac{a^2}{4} = a^2 (\frac{1}{2})^2 = v(ab)\]
+
+Therefore, $v$ is not an Euclidean norm with $\mathbb{Q}$. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 5}
+Prove or disprove the following statement: If $v$ is a Euclidean norm on Euclidean domain $D$, then $\{a \in D | v(a) > v(1)\} \bigcup \{0\}$ is an ideal of $D$.
+\subsection*{Proof:}
+
+Let use the following counterexample. Suppose \( D = \mathbb{Z} \) with the usual norm \( v(a) = |a| \). Here, \( v(1) = 1 \), and the set \( I \) consists of all integers with absolute value greater than 1 along with 0
+
+  \[
+  I = \{ \dots, -3, -2, 0, 2, 3, \dots \}.
+  \]
+  
+If we take \( a = 2 \) and \( b = -1 \), then \( v(a) = 2 > 1 \) and \( v(b) = 1 \notin I \), so we choose \( b = -2 \) instead, with \( v(b) = 2 > 1 \). However
+
+  \[
+  a + b = 2 + (-2) = 0 \in I.
+  \]
+  
+But consider \( a = 2 \) and \( b = -1 \)
+
+  \[
+  v(a + b) = v(1) = 1,
+  \]
+  
+which is not in \( I \).
+\\
+\\
+Thus, \( I \) is not closed under addition in general. Thus, we disprove the statement. \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 6}
+Show that every field is a Euclidean domain.
+\subsection*{Proof:}
+We will show that every field is a Euclidean domain by verifying these properties.
+\\
+\\
+By definition, a field is an integral domain, meaning that it has no zero divisors and contains a multiplicative identity. Therefore, any field is automatically an integral domain.
+\\
+\\
+Let \( F \) be a field. We define a Euclidean function \( d: F \to \mathbb{N} \) as follows:
+\[
+d(a) =
+\begin{cases}
+0 & \text{if } a \neq 0, \\
+\text{some arbitrary value (say 0)} & \text{if } a = 0.
+\end{cases}
+\]
+Note that \( d(a) \geq 0 \) for all \( a \in F \), so it satisfies the non-negativity condition required for a Euclidean function.
+\\
+\\
+Now, consider any two elements \( a, b \in F \) with \( b \neq 0 \). In a field, division is always possible, meaning there exists a quotient \( q \in F \) such that
+\[
+a = bq.
+\]
+In this case, the remainder \( r \) is \( 0 \), and we have \( a = bq + r \) with \( r = 0 \). Since \( d(0) = 0 \), we have \( d(r) = 0 \), and clearly,
+\[
+d(0) < d(b)
+\]
+because \( d(b) = 0 \) for any nonzero \( b \). Therefore, the division algorithm condition is satisfied.
+\\
+\\
+Since every field satisfies the division with remainder condition, we conclude that every field is a Euclidean domain. \(\blacksquare\)
+
+\end{document}

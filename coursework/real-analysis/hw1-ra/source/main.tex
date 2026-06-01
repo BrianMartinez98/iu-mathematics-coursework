@@ -1,0 +1,286 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{mathrsfs}
+
+\title{HW1}
+\author{Brian Martínez}
+\date{January 2025}
+
+\begin{document}
+
+\maketitle
+
+\section{Section 3.2}
+\subsection*{Problem 3.2.4}
+If \(x \geq 0\) and \(x \leq \epsilon\) for all \(\epsilon > 0\), then \(x = 0\).
+\subsection*{Proof:}
+We are going to proceed by contradiction.
+\\
+\\
+Assume that \(x \neq 0\).
+\\
+\\
+We have two cases:
+\\
+\\
+(I) \(x < 0\). This case is not possible since \(x \geq 0\).
+\\
+\\
+(II) \(x > 0\). Thus, we can assume that \(\epsilon = x/2\) since \(\epsilon > 0\).
+\\
+\\
+This lead a contradiction since \(x \leq \epsilon = x/2\). Therefore, \(x = 0\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3.2.6 (a)}
+\(||x| - |y|| \leq |x - y|\)
+\subsection*{Proof:}
+Let \(x, y \in \mathbb{R}\). Then, it is clear that \(|x| = |x - y + y| \leq |x - y| + |y|\).
+\\
+\\
+And it follows, \(|x| - |y| \leq |x - y|\).
+\\
+\\
+On the other hand and similar than before, we have that,
+\\
+\\
+\(|y| = |y - x + x| \leq |y - x| + |x| = |x - y| + |x|\).
+\\
+\\
+It follows that \(|y| - |x| \leq |x - y|\).
+\\
+\\
+Putting together both parts, we have,
+\\
+\\
+\(||x| - |y|| \leq |x - y|\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3.2.6 (b)}
+If \(|x - y| < c\), then \(|x| < c +|y|\).
+\subsection*{Proof:}
+Let \(x, y \in \mathbb{R}\). Then, consider that \(|x| = |x - y + y| \leq |x - y| + |y|\).
+\\
+\\
+Therefore, \(|x| - |y| \leq |x - y| + |y| - |y|\).
+\\
+\\
+\(|x| - |y| \leq |x - y|\).
+\\
+\\
+And, since \(|x - y| < c\), by transitivity we have that 
+\\
+\\
+\(|x| - |y| < c\)
+\\
+\\
+\(|x| - |y| + |y| < c + |y|\)
+\\
+\\
+\(|x| < c + |y|\).
+\\
+\\
+Finally, since addition is commutative in the real numbers, \(|x| < |y| + c\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3.2.6 (c)}
+If \(|x - y| < \epsilon\) for all \(\epsilon > 0\), then \(x = y\).
+\subsection*{Proof:}
+We are going to proceed by contradiction.
+\\
+\\
+Assume, for contradiction, that \(x \neq y\). Then the absolute difference \(|x - y|\) is some positive real number, say
+\\
+\\
+\(d = |x - y| > 0\).
+\\
+\\
+Now, choose \(\epsilon = \frac{d}{2}\). Since \(d > 0\), we have \(\epsilon > 0\).
+\\
+\\
+However, by our choice of \(\epsilon\),
+\\
+\\
+\(d = |x - y| \geq \epsilon = \frac{d}{2}\),
+\\
+\\
+which contradicts the assumption that \(|x - y| < \epsilon\).
+\\
+\\
+Since our assumption that \(x \neq y\) led to a contradiction, we must conclude that \(x = y\).
+\\
+\\
+Thus, we have proven that if \(|x - y| < \epsilon\) for all \(\epsilon > 0\), then \(x = y\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3.2.7}
+Suppose that \(x_1, ... x_n\) are real numbers. Prove that 
+\\
+\\
+\(|x_1 + x_2 + ... + x_n| \leq |x_1| + |x_2| + ...+ |x_n|\) 
+\subsection*{Proof:}
+We are going to proceed by induction.
+\\
+\\
+First, it is true for the base case \(n = 2\), since it is the triangle inequality \(|x_1 + x_2| \leq |x_1| + |x_2|\)
+\\
+\\
+Assume that this is true for \(n = k - 1\), that is \(|x_1 + x_2 + ... + x_{k - 1}| \leq |x_1| + |x_2| + ...+ |x_{k - 1}|\) 
+\\
+\\
+Now, let \(n = k\) 
+\\
+\\
+By the triangle inequality we have that 
+\\
+\\
+\(|x_1 + x_2 + ... + x_k| \leq |x_1 + ...+ x_{k - 1}| + |x_k|\)
+\\
+\\
+Using our induction hypothesis
+\\
+\\
+\(|x_1 + ...+ x_{k - 1}| + |x_k| \leq (|x_1| + |x_2| + ...+ |x_{k - 1}|) + |x_k| = |x_1| + |x_2| + ...+ |x_{k - 1}| + |x_k|\) 
+\\
+\\
+Putting all together
+\\
+\\
+\(|x_1 + ...+ x_{k - 1} + x_k| \leq |x_1| + |x_2| + ...+ |x_{k - 1}| + |x_k|\) 
+\\
+\\
+Therefore, we have proved that this is true for \(n = k\) and we are done. \(\blacksquare\)
+
+\newpage
+\section{Section 3.3}
+\subsection*{Problem 3.3.7 (a)}
+Let \(S\) be a nonempty bounded subset of \(\mathbb{R}\) and let \(k \in \mathbb{R}\). Define \(kS = \{ks : s \in S\}\).
+Prove: If \(K \geq 0\), then \(sup(kS) = k · sup S\) and \(inf(kS) = k · inf S\)
+\subsection*{Proof:}
+Let \( k \geq 0 \) and \( kS = \{ks : s \in S\} \).
+
+1. For the supremum, \( \sup(S) \) is an upper bound of \(S\). By multiplying by \(k\), \(k \cdot \sup(S)\) is an upper bound of \(kS\). Moreover, there exists \(s \in S\) such that \( \sup(S) - \frac{\varepsilon}{k} < s \leq \sup(S)\) for some \(\varepsilon > 0\) and \(k \not= 0\), which implies:
+\\
+\\
+\(k \cdot (\sup(S) - \frac{\varepsilon}{k}) < ks \leq k \cdot \sup(S).\)
+\\
+\\
+\(k \cdot \sup(S) - \varepsilon < ks \leq k \cdot \sup(S).\)
+\\
+\\
+Thus, \(\sup(kS) = k \cdot \sup(S)\).
+\\
+\\
+2. For the infimum, \(\inf(S)\) is a lower bound of \(S\). By multiplying by \(k\), \(k \cdot \inf(S)\) is a lower bound of \(kS\). Moreover, there exists \(s \in S\) such that \(\inf(S) \leq s < \inf(S) + \frac{\varepsilon}{k}\) for some \(\varepsilon > 0\) and \(k \not= 0\), which implies:
+\\
+\\
+\(k \cdot \inf(S) \leq ks < k \cdot (\inf(S) + \frac{\varepsilon}{k}).\)
+\\
+\\
+\(k \cdot \inf(S) \leq ks < k \cdot \inf(S) + \varepsilon.\)
+\\
+\\
+Thus, \(\inf(kS) = k \cdot \inf(S)\).
+\\
+\\
+\(\boxed{\sup(kS) = k \cdot \sup(S) \quad \text{and} \quad \inf(kS) = k \cdot \inf(S).}\) \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3.3.7 (b)}
+Prove: If \(K < 0\), then \(sup(kS) = k · inf S\) and \(inf(kS) = k · sup S\)
+\subsection*{Proof:}
+Let \(k < 0\) and \(kS = \{ks : s \in S\}\).
+
+1. For the supremum, \(\inf(S)\) is a lower bound of \(S\). By multiplying by \(k < 0\), the inequality reverses, so \(k \cdot \inf(S)\) becomes an upper bound of \(kS\). Moreover, there exists \(s \in S\) such that \(\inf(S) \leq s < \inf(S) + \frac{\varepsilon}{k}\) for some \(\varepsilon > 0\) and \(k \not= 0\), which implies:
+\\
+\\
+\(k \cdot (\inf(S) + \frac{\varepsilon}{k}) > ks \geq k \cdot \inf(S).\)
+\\
+\\
+\(k \cdot \inf(S) + \varepsilon > ks \geq k \cdot \inf(S).\)
+\\
+\\
+Thus, \(\sup(kS) = k \cdot \inf(S)\).
+\\
+\\
+2. For the infimum, \(\sup(S)\) is an upper bound of \(S\). By multiplying by \(k < 0\), the inequality reverses, so \(k \cdot \sup(S)\) becomes a lower bound of \(kS\). Moreover, there exists \(s \in S\) such that \(\sup(S) - \frac{\varepsilon}{k} < s \leq \sup(S)\) for some \(\varepsilon > 0\) and \(k \not= 0\), which implies:
+\\
+\\
+\(k \cdot \sup(S) \leq ks < k \cdot (\sup(S) - \frac{\varepsilon}{k}).\)
+\\
+\\
+\(k \cdot \sup(S) \leq ks < k \cdot \sup(S) - \varepsilon.\)
+\\
+\\
+Thus, \(\inf(kS) = k \cdot \sup(S)\).
+\\
+\\
+\(\boxed{\sup(kS) = k \cdot \inf(S) \quad \text{and} \quad \inf(kS) = k \cdot \sup(S).}\) \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3.3.12 (a)}
+Let \(D\) be a nonempty set and suppose that \(f: D -> \mathbb{R}\) and \(g: D -> \mathbb{R}\). Define the function \(f + g: D -> \mathbb{R}\) by \((f + g)(x) = f(x) + g(x)\).
+\\
+\\
+(a) If \(f(D)\) and \(g(D)\) are bounded above, then prove that \((f + g)(D)\) is bounded above and \(sup[(f + g)(D)] \leq sup f(D) + sup g(D)\).
+\subsection*{Proof:}
+Let \(D\) be a nonempty set, and let \(f, g : D \to \mathbb{R}\). Define \((f + g)(x) = f(x) + g(x)\). Assume that \(f(D)\) and \(g(D)\) are bounded above. We want to prove:
+\(\sup((f + g)(D)) \leq \sup(f(D)) + \sup(g(D)).\)
+\\
+\\
+1. For any \(x \in D\), we have \(f(x) \leq \sup(f(D))\) and \( g(x) \leq \sup(g(D)) \), so:
+\\
+\\
+\((f + g)(x) = f(x) + g(x) \leq \sup(f(D)) + \sup(g(D)).\)
+\\
+\\
+Thus, \(\sup(f(D)) + \sup(g(D))\) is an upper bound of \((f + g)(D)\).
+\\
+\\
+2. By the definition of supremum, there exist \(x_f, x_g \in D\) such that:
+\\
+\\
+\(f(x_f) > \sup(f(D)) - \varepsilon \quad \text{and} \quad g(x_g) > \sup(g(D)) - \varepsilon.\)
+\\
+\\
+For \(x \in D\), using \(x_f = x_g\) (since \(x \in D\)), we get:
+\\
+\\
+\((f + g)(x) = f(x) + g(x) > (\sup(f(D)) - \varepsilon) + (\sup(g(D)) - \varepsilon).\)
+\\
+\\
+Taking \(\varepsilon \to 0 \), we see that \( \sup((f + g)(D)) \leq \sup(f(D)) + \sup(g(D))\).
+\\
+\\
+\(\boxed{\sup((f + g)(D)) \leq \sup(f(D)) + \sup(g(D)).}\) \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 3.3.12 (b)}
+(b) Find an example to show that a strict inequality in part (a) may occur.
+\subsection*{Proof:}
+Let \( D = \mathbb{R} \), \( f(x) = -x^2 \), and \( g(x) = x^2 \). Define \( (f + g)(x) = f(x) + g(x) = 0 \). Then:
+\\
+\\
+1. \( f(D) = \{-x^2 : x \in \mathbb{R}\} \) is bounded above by \( 0 \), so \( \sup(f(D)) = 0 \).
+\\
+\\
+2. \( g(D) = \{x^2 : x \in \mathbb{R}\} \) is bounded above by \( +\infty \), so \( \sup(g(D)) = +\infty \).
+\\
+\\
+3. \( (f + g)(D) = \{0 : x \in \mathbb{R}\} \) is bounded above by \( 0 \), so \( \sup((f + g)(D)) = 0 \).
+\\
+\\
+Here, \( \sup((f + g)(D)) = 0 < 0 + \infty = \sup(f(D)) + \sup(g(D)) \), showing strict inequality.
+\\
+\\
+\(
+\boxed{\sup((f + g)(D)) < \sup(f(D)) + \sup(g(D))}.
+\) \(\blacksquare\)
+
+
+\end{document}

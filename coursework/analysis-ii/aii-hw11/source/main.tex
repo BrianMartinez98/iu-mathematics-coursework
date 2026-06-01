@@ -1,0 +1,500 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[mathscr]{euscript}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}  % en el preámbulo
+
+\title{HW11}
+\author{Brian Martínez}
+\date{April 2026}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Problem 1 Part 1}
+Let \(f\) be integrable over \(E\). Prove:
+
+\begin{enumerate}
+    \item[(i)] If \(\{E_n\}_{n=1}^{\infty}\) is an ascending countable collection of measurable subsets of \(E\), then
+    \[
+    \int_{\bigcup_{n=1}^{\infty} E_n} f
+    =
+    \lim_{n\to\infty}\int_{E_n} f.
+    \]
+\end{enumerate}
+
+\subsection*{Proof}
+Since \(\{E_n\}_{n=1}^{\infty}\) is ascending, we have
+\[
+E_1 \subseteq E_2 \subseteq E_3 \subseteq \cdots.
+\]
+Define \(E_0=\varnothing\), and for each \(n\in \mathbb{N}\), let
+\[
+G_n = E_n \setminus E_{n-1}.
+\]
+Then each \(G_n\) is measurable, and the sets \(\{G_n\}_{n=1}^{\infty}\) are pairwise disjoint.
+\\
+\\
+We first check that
+\[
+\bigcup_{n=1}^{\infty} E_n = \bigcup_{n=1}^{\infty} G_n.
+\]
+To prove
+\[
+\bigcup_{n=1}^{\infty} G_n \subseteq \bigcup_{n=1}^{\infty} E_n,
+\]
+let \(x \in \bigcup_{n=1}^{\infty} G_n\). Then \(x \in G_n\) for some \(n\), so
+\[
+x \in G_n = E_n \setminus E_{n-1}.
+\]
+In particular, \(x \in E_n\), hence \(x \in \bigcup_{n=1}^{\infty} E_n\).
+\\
+\\
+Conversely, to prove
+\[
+\bigcup_{n=1}^{\infty} E_n \subseteq \bigcup_{n=1}^{\infty} G_n,
+\]
+let \(x \in \bigcup_{n=1}^{\infty} E_n\). Then \(x \in E_n\) for some \(n\). Since the family \(\{E_n\}\) is ascending, there exists a smallest index \(k\) such that \(x \in E_k\). By minimality of \(k\), we have \(x \notin E_{k-1}\). Therefore,
+\[
+x \in E_k \setminus E_{k-1} = G_k,
+\]
+so \(x \in \bigcup_{n=1}^{\infty} G_n\).
+\\
+\\
+Hence,
+\[
+\bigcup_{n=1}^{\infty} E_n = \bigcup_{n=1}^{\infty} G_n.
+\]
+Now, by the countable additivity of integration over pairwise disjoint measurable sets,
+\[
+\int_{\bigcup_{n=1}^{\infty} E_n} f
+=
+\int_{\bigcup_{n=1}^{\infty} G_n} f
+=
+\sum_{n=1}^{\infty} \int_{G_n} f.
+\]
+Also, for each \(N\in\mathbb{N}\),
+\[
+E_N = \bigcup_{n=1}^{N} G_n,
+\]
+so again by additivity,
+\[
+\int_{E_N} f
+=
+\sum_{n=1}^{N} \int_{G_n} f.
+\]
+Taking the limit as \(N\to\infty\), we obtain
+\[
+\lim_{N\to\infty} \int_{E_N} f
+=
+\lim_{N\to\infty} \sum_{n=1}^{N} \int_{G_n} f
+=
+\sum_{n=1}^{\infty} \int_{G_n} f.
+\]
+Combining the two equalities gives
+\[
+\int_{\bigcup_{n=1}^{\infty} E_n} f
+=
+\lim_{n\to\infty}\int_{E_n} f. \quad \blacksquare
+\]
+
+\newpage
+\subsection*{Problem 1 Part 2}
+Let \(f\) be integrable over \(E\). Prove:
+
+\begin{enumerate}
+    \item[(ii)] If \(\{E_n\}_{n=1}^{\infty}\) is a descending countable collection of measurable subsets of \(E\), then
+    \[
+    \int_{\bigcap_{n=1}^{\infty} E_n} f
+    =
+    \lim_{n\to\infty}\int_{E_n} f.
+    \]
+\end{enumerate}
+
+\subsection*{Proof}
+Since \(\{E_n\}_{n=1}^{\infty}\) is descending, we have
+\[
+E_1 \supseteq E_2 \supseteq E_3 \supseteq \cdots.
+\]
+For each \(n \in \mathbb{N}\), define
+\[
+f_n = f\,\chi_{E_n},
+\]
+where \(\chi_{E_n}\) denotes the characteristic function of \(E_n\). Then, for each \(x \in E\),
+\[
+f_n(x)=
+\begin{cases}
+f(x), & x\in E_n,\\
+0, & x\notin E_n.
+\end{cases}
+\]
+In particular,
+\[
+|f_n(x)| \leq |f(x)|
+\qquad \text{for all } x\in E.
+\]
+Since \(f\) is integrable over \(E\), \(|f|\) is integrable over \(E\).
+\\
+\\
+We now show that \(f_n\) converges pointwise on \(E\) to
+\[
+f\,\chi_{\bigcap_{n=1}^{\infty} E_n}.
+\]
+Fix \(x\in E\).
+\\
+\\
+If \(x\in \bigcap_{n=1}^{\infty} E_n\), then \(x\in E_n\) for every \(n\), so
+\[
+f_n(x)=f(x)
+\qquad \text{for all } n.
+\]
+Hence,
+\[
+f_n(x)\to f(x)=f(x)\chi_{\bigcap_{n=1}^{\infty} E_n}(x).
+\]
+On the other hand, if \(x\notin \bigcap_{n=1}^{\infty} E_n\), then there exists \(N\in\mathbb{N}\) such that \(x\notin E_N\). Since the family \(\{E_n\}\) is descending, it follows that
+\[
+x\notin E_n
+\qquad \text{for all } n\geq N.
+\]
+Therefore,
+\[
+f_n(x)=0
+\qquad \text{for all } n\geq N,
+\]
+so
+\[
+f_n(x)\to 0 = f(x)\chi_{\bigcap_{n=1}^{\infty} E_n}(x).
+\]
+Thus,
+\[
+f_n \to f\,\chi_{\bigcap_{n=1}^{\infty} E_n}
+\qquad \text{pointwise on } E.
+\]
+By the Dominated Convergence Theorem,
+\[
+\int_E f_n \to \int_E f\,\chi_{\bigcap_{n=1}^{\infty} E_n}.
+\]
+Since
+\[
+\int_E f_n = \int_E f\,\chi_{E_n} = \int_{E_n} f
+\]
+for every \(n\), and
+\[
+\int_E f\,\chi_{\bigcap_{n=1}^{\infty} E_n}
+=
+\int_{\bigcap_{n=1}^{\infty} E_n} f,
+\]
+we conclude that
+\[
+\lim_{n\to\infty}\int_{E_n} f
+=
+\int_{\bigcap_{n=1}^{\infty} E_n} f. \quad \blacksquare
+\]
+
+\newpage
+\subsection*{Problem 2}
+Create an example of a measurable but not integrable function \(f\) on a set \(E\) with \(m(E)=\infty\), where for each \(\varepsilon>0\) there exists \(\delta>0\) such that whenever \(A\subseteq E\) is measurable and \(m(A)<\delta\), then
+\[
+\int_A |f|<\varepsilon.
+\]
+\subsection*{Example}
+Let
+\[
+E=[0,\infty)
+\]
+and define
+\[
+f(x)=1
+\qquad \text{for all } x\in E.
+\]
+\subsection*{Proof}
+First, \(f\) is measurable on \(E\) because it is a constant function.
+\\
+\\
+Next, \(f\) is not integrable over \(E\). Indeed,
+\[
+\int_E |f|
+=
+\int_{[0,\infty)} 1.
+\]
+Since
+\[
+\int_{[0,n]} 1 = n
+\qquad \text{for every } n\in\mathbb{N},
+\]
+it follows that
+\[
+\int_{[0,\infty)} 1 = \infty.
+\]
+Hence,
+\[
+\int_E |f| = \infty,
+\]
+so \(f\) is not integrable over \(E\).
+\\
+\\
+Finally, let \(\varepsilon>0\) be given, and choose
+\[
+\delta=\varepsilon.
+\]
+If \(A\subseteq E\) is measurable and \(m(A)<\delta\), then since \(|f|=1\) on \(E\),
+\[
+\int_A |f|
+=
+\int_A 1
+=
+m(A)
+<
+\delta
+=
+\varepsilon.
+\]
+Therefore, for every \(\varepsilon>0\) there exists \(\delta>0\) such that whenever \(A\subseteq E\) is measurable and \(m(A)<\delta\), we have
+\[
+\int_A |f|<\varepsilon. \quad \blacksquare
+\]
+
+\newpage
+\subsection*{Problem 3}
+Let \((f_n)\) and \((g_n)\) be sequences of functions such that \(\{f_n:n\in\mathbb{N}\}\) and \(\{g_n:n\in\mathbb{N}\}\) are uniformly integrable over \(E\). Show that for any real numbers \(\alpha\) and \(\beta\), the family
+\[
+\{\alpha f_n+\beta g_n:n\in\mathbb{N}\}
+\]
+is also uniformly integrable over \(E\).
+\subsection*{Proof}
+Fix \(\alpha,\beta\in\mathbb{R}\). We must show that for every \(\varepsilon>0\), there exists \(\delta>0\) such that whenever \(A\subseteq E\) is measurable and \(m(A)<\delta\), then for every \(n\in\mathbb{N}\),
+\[
+\int_A |\alpha f_n+\beta g_n|<\varepsilon.
+\]
+\\
+\\
+Let \(\varepsilon>0\) be given.
+\\
+\\
+If \(\alpha=0\) and \(\beta=0\), then
+\[
+\alpha f_n+\beta g_n=0
+\qquad \text{for all } n,
+\]
+so the conclusion is immediate.
+\\
+\\
+Assume now that at least one of \(\alpha,\beta\) is nonzero.
+\\
+\\
+Since \(\{f_n:n\in\mathbb{N}\}\) is uniformly integrable over \(E\), there exists \(\delta_1>0\) such that if \(A\subseteq E\) is measurable and \(m(A)<\delta_1\), then for every \(n\in\mathbb{N}\),
+\[
+\int_A |f_n|<
+\begin{cases}
+\dfrac{\varepsilon}{2|\alpha|}, & \alpha\neq 0,\\[1ex]
+\varepsilon, & \alpha=0.
+\end{cases}
+\]
+Similarly, since \(\{g_n:n\in\mathbb{N}\}\) is uniformly integrable over \(E\), there exists \(\delta_2>0\) such that if \(A\subseteq E\) is measurable and \(m(A)<\delta_2\), then for every \(n\in\mathbb{N}\),
+\[
+\int_A |g_n|<
+\begin{cases}
+\dfrac{\varepsilon}{2|\beta|}, & \beta\neq 0,\\[1ex]
+\varepsilon, & \beta=0.
+\end{cases}
+\]
+Let
+\[
+\delta=\min\{\delta_1,\delta_2\}.
+\]
+Now let \(A\subseteq E\) be measurable with \(m(A)<\delta\). Then for every \(n\in\mathbb{N}\), by the triangle inequality,
+\[
+|\alpha f_n+\beta g_n|
+\leq |\alpha||f_n|+|\beta||g_n|.
+\]
+Integrating over \(A\), we obtain
+\[
+\int_A |\alpha f_n+\beta g_n|
+\leq |\alpha|\int_A |f_n|+|\beta|\int_A |g_n|.
+\]
+If \(\alpha\neq 0\) and \(\beta\neq 0\), then
+\[
+\int_A |\alpha f_n+\beta g_n|
+<
+|\alpha|\frac{\varepsilon}{2|\alpha|}
++
+|\beta|\frac{\varepsilon}{2|\beta|}
+=
+\frac{\varepsilon}{2}+\frac{\varepsilon}{2}
+=
+\varepsilon.
+\]
+If \(\alpha=0\), then
+\[
+\int_A |\alpha f_n+\beta g_n|
+=
+\int_A |\beta g_n|
+=
+|\beta|\int_A |g_n|
+<
+\varepsilon.
+\]
+If \(\beta=0\), then
+\[
+\int_A |\alpha f_n+\beta g_n|
+=
+\int_A |\alpha f_n|
+=
+|\alpha|\int_A |f_n|
+<
+\varepsilon.
+\]
+Thus in all cases, whenever \(A\subseteq E\) is measurable and \(m(A)<\delta\), we have
+\[
+\int_A |\alpha f_n+\beta g_n|<\varepsilon
+\qquad \text{for every } n\in\mathbb{N}.
+\]
+Therefore, the family
+\[
+\{\alpha f_n+\beta g_n:n\in\mathbb{N}\}
+\]
+is uniformly integrable over \(E\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 4}
+Let \(\mathcal{F}\) be a family of functions, each of which is integrable over \(E\). Show that \(\mathcal{F}\) is uniformly integrable over \(E\) if and only if for every \(\varepsilon>0\) there exists \(\delta>0\) such that for each \(f\in\mathcal{F}\), if \(A\subseteq E\) is measurable and \(m(A)<\delta\), then
+\[
+\left|\int_A f\right|<\varepsilon.
+\]
+\subsection*{Proof}
+\((\Rightarrow)\) Suppose \(\mathcal{F}\) is uniformly integrable over \(E\). Then by definition, for every \(\varepsilon>0\) there exists \(\delta>0\) such that for each \(f\in\mathcal{F}\), if \(A\subseteq E\) is measurable and \(m(A)<\delta\), then
+\[
+\int_A |f|<\varepsilon.
+\]
+Now for any \(f\in\mathcal{F}\), we have
+\[
+\left|\int_A f\right|\leq \int_A |f|
+\]
+by the triangle inequality for the Lebesgue integral. Therefore, whenever \(m(A)<\delta\),
+\[
+\left|\int_A f\right|<\varepsilon.
+\]
+This proves the forward implication.
+\\
+\\
+\((\Leftarrow)\) Suppose that for every \(\varepsilon>0\) there exists \(\delta>0\) such that for each \(f\in\mathcal{F}\), if \(A\subseteq E\) is measurable and \(m(A)<\delta\), then
+\[
+\left|\int_A f\right|<\varepsilon.
+\]
+We must show that \(\mathcal{F}\) is uniformly integrable over \(E\), that is, for every \(\varepsilon>0\) there exists \(\delta>0\) such that for each \(f\in\mathcal{F}\), if \(A\subseteq E\) is measurable and \(m(A)<\delta\), then
+\[
+\int_A |f|<\varepsilon.
+\]
+Fix \(\varepsilon>0\). By hypothesis, there exists \(\delta>0\) such that for each \(f\in\mathcal{F}\), if \(A\subseteq E\) is measurable and \(m(A)<\delta\), then
+\[
+\left|\int_A f\right|<\frac{\varepsilon}{2}.
+\]
+Let \(f\in\mathcal{F}\) and let \(A\subseteq E\) be measurable with \(m(A)<\delta\). Define
+\[
+A^+ = A\cap \{x\in E : f(x)\geq 0\},
+\qquad
+A^- = A\cap \{x\in E : f(x)<0\}.
+\]
+Then \(A^+\) and \(A^-\) are measurable, disjoint, and
+\[
+A = A^+\cup A^-.
+\]
+Also, since \(A^+,A^-\subseteq A\), we have
+\[
+m(A^+)<\delta
+\qquad \text{and} \qquad
+m(A^-)<\delta.
+\]
+Now,
+\[
+\int_A |f|
+=
+\int_A (f^+ + f^-)
+=
+\int_A f^+ + \int_A f^-.
+\]
+Since \(f^+=f\) on \(\{f\geq 0\}\) and \(f^-= -f\) on \(\{f<0\}\), we obtain
+\[
+\int_A f^+ = \int_{A^+} f
+\qquad \text{and} \qquad
+\int_A f^- = \int_{A^-} (-f).
+\]
+Hence
+\[
+\int_A |f|
+=
+\int_{A^+} f + \int_{A^-} (-f)
+=
+\int_{A^+} f - \int_{A^-} f.
+\]
+Because \(f\geq 0\) on \(A^+\), we have
+\[
+\int_{A^+} f = \left|\int_{A^+} f\right|,
+\]
+and because \(f<0\) on \(A^-\), we have
+\[
+\int_{A^-} (-f) = \left|\int_{A^-} f\right|.
+\]
+Therefore,
+\[
+\int_A |f|
+=
+\left|\int_{A^+} f\right| + \left|\int_{A^-} f\right|.
+\]
+By the choice of \(\delta\), since \(m(A^+)<\delta\) and \(m(A^-)<\delta\),
+\[
+\left|\int_{A^+} f\right|<\frac{\varepsilon}{2}
+\qquad \text{and} \qquad
+\left|\int_{A^-} f\right|<\frac{\varepsilon}{2}.
+\]
+Thus
+\[
+\int_A |f|
+<
+\frac{\varepsilon}{2}+\frac{\varepsilon}{2}
+=
+\varepsilon.
+\]
+Since this holds for every \(f\in\mathcal{F}\) and every measurable \(A\subseteq E\) with \(m(A)<\delta\), it follows that \(\mathcal{F}\) is uniformly integrable over \(E\). \(\blacksquare\)
+
+\newpage
+\subsection*{Problem 5}
+Let \(f\) be integrable over \(E\) and let \(g\) be a bounded measurable function on \(E\). Show that \(f\cdot g\) is integrable over \(E\).
+\\
+\\
+\subsection*{Proof}
+Since \(g\) is bounded on \(E\), there exists \(M>0\) such that
+\[
+|g(x)| \le M
+\qquad \text{for all } x\in E.
+\]
+Because \(f\) and \(g\) are measurable on \(E\), their product \(fg\) is also measurable on \(E\).
+\\
+\\
+Moreover, for every \(x\in E\),
+\[
+|f(x)g(x)| = |f(x)|\,|g(x)| \le M|f(x)|.
+\]
+Since \(f\) is integrable over \(E\), we know that \(|f|\) is integrable over \(E\). Hence \(M|f|\) is integrable over \(E\) as well. Therefore,
+\[
+\int_E |fg|
+\le
+\int_E M|f|
+=
+M\int_E |f|
+<
+\infty.
+\]
+Thus \(fg\) is measurable and satisfies
+\[
+\int_E |fg| < \infty.
+\]
+Therefore, by definition, \(fg\) is integrable over \(E\). \(\blacksquare\)
+
+\end{document}
